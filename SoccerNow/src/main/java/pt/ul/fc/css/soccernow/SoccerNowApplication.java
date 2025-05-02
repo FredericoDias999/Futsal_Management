@@ -12,7 +12,6 @@ public class SoccerNowApplication {
 
     public static void main(String[] args) {
         SpringApplication.run(SoccerNowApplication.class, args);
-
     }
 
     @Bean
