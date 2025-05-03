@@ -9,8 +9,11 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import jakarta.persistence.EntityNotFoundException;
 
 import org.springframework.web.bind.annotation.RequestBody;
 import pt.ul.fc.css.soccernow.dto.ArbitroDto;
@@ -48,6 +51,14 @@ public class UtilizadorController {
         List<ArbitroDto> customers = utilizadorHandler.getAllRefs();
 
         return ResponseEntity.ok(customers);
+    }
+
+    @PutMapping("/utilizadores/{id}")
+    public ResponseEntity<UtilizadorDto> updateUser(@PathVariable Long id,@RequestBody UtilizadorDto dto) {
+        dto.setPkId(id);
+        UtilizadorDto updatedDto = utilizadorHandler.updateUtilizador(dto);
+        return updatedDto != null ?    ResponseEntity.ok(updatedDto) : 
+                                        ResponseEntity.status(HttpStatus.NOT_FOUND).build();
     }
 
     @DeleteMapping("/utilizadores/{id}")

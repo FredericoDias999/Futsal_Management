@@ -89,6 +89,21 @@ public class Utilizador_Handler {
         return name != null && !name.isEmpty();
     }
 
+    public UtilizadorDto updateUtilizador(UtilizadorDto user){
+        Optional<Utilizador> optional = utilizadorRepository.findById(user.getPkId());
+        if (optional.isPresent()) {
+            Utilizador u = optional.get();
+            u.setNome(user.getNome());
+            Utilizador updated = utilizadorRepository.save(u);
+
+            UtilizadorDto updatedDto = new UtilizadorDto();
+            updatedDto.setPkId(updated.getPkId());
+            updatedDto.setNome(updated.getNome());
+            return updatedDto;
+        }
+        return null;
+    }
+
     public UtilizadorDto removeUtilizador(Long pkid){
         Optional<Utilizador> userOpt = utilizadorRepository.findById(pkid);
         if (userOpt.isPresent()) {
