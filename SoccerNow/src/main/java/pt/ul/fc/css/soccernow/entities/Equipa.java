@@ -1,52 +1,54 @@
-package pt.ul.fc.css.soccernow;
+package pt.ul.fc.css.soccernow.entities;
 
 import java.util.List;
 
-import jakarta.persistence.*;
-import pt.ul.fc.css.soccernow.Interfaces.U_Equipa;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
+import pt.ul.fc.css.soccernow.entities.Interfaces.IEquipa;
 
-public class Equipa implements U_Equipa{
+@Entity
+public class Equipa implements IEquipa {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long pkId;
 
     private String nome;
 
-    // Todos os jogadores da equipa
     @ManyToMany
     @JoinTable(
-        name = "equipa_jogador",
+        name = "equipa_jogadores",
         joinColumns = @JoinColumn(name = "equipa_id"),
         inverseJoinColumns = @JoinColumn(name = "jogador_id")
     )
     private List<Jogador> jogadores;
 
-    // Titulares por jogo
-    @OneToMany(mappedBy = "equipa", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToOne(cascade = CascadeType.ALL)
     private Titular equipaInicial;
 
-
-    private List<Jogo> historicoJogo;
+    @OneToMany(mappedBy = "equipa", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Jogo> historicoJogos;
 
     @OneToMany(mappedBy = "equipa", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Conquista> conquistas;
+
+    public Equipa() {}
+
     public Equipa(String nome, List<Jogador> jogadores) {
         this.nome = nome;
         this.jogadores = jogadores;
     }
 
-    public Equipa(String nome, List<Jogador> jogadores, Titular equipaInicial) {
-        this.nome = nome;
-        this.jogadores = jogadores;
-        this.equipaInicial = equipaInicial;
-    }
-
     public Long getPkId() {
         return pkId;
-    }
-
-    public void setPkId(Long pkId) {
-        this.pkId = pkId;
     }
 
     public String getNome() {
@@ -65,20 +67,20 @@ public class Equipa implements U_Equipa{
         this.jogadores = jogadores;
     }
 
-    public Titular getTitulares() {
+    public Titular getEquipaInicial() {
         return equipaInicial;
     }
 
-    public void setTitulares(Titular equipaInicial) {
+    public void setEquipaInicial(Titular equipaInicial) {
         this.equipaInicial = equipaInicial;
     }
 
-    public List<Jogo> getHistoricoJogo() {
-        return historicoJogo;
+    public List<Jogo> getHistoricoJogos() {
+        return historicoJogos;
     }
 
-    public void setHistoricoJogo(List<Jogo> historicoJogo) {
-        this.historicoJogo = historicoJogo;
+    public void setHistoricoJogos(List<Jogo> historicoJogos) {
+        this.historicoJogos = historicoJogos;
     }
 
     public List<Conquista> getConquistas() {
@@ -88,7 +90,4 @@ public class Equipa implements U_Equipa{
     public void setConquistas(List<Conquista> conquistas) {
         this.conquistas = conquistas;
     }
-
-    
-
 }
