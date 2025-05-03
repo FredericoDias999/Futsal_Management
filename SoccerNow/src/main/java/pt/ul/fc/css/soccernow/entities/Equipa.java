@@ -1,5 +1,6 @@
 package pt.ul.fc.css.soccernow.entities;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import jakarta.persistence.CascadeType;
@@ -21,15 +22,14 @@ public class Equipa implements IEquipa {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long pkId;
 
+
     private String nome;
 
-    @ManyToMany
-    @JoinTable(
-        name = "equipa_jogadores",
-        joinColumns = @JoinColumn(name = "equipa_id"),
-        inverseJoinColumns = @JoinColumn(name = "jogador_id")
-    )
-    private List<Jogador> jogadores;
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+    @JoinColumn(name = "equipa_id") // cria a foreign key na tabela Jogador
+    private List<Jogador> jogadores = new ArrayList<>();
+
+
 
     @OneToOne(cascade = CascadeType.ALL)
     private Titular equipaInicial;

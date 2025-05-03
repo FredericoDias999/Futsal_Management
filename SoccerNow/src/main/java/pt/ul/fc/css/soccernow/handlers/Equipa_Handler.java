@@ -26,9 +26,12 @@ public class Equipa_Handler {
     public EquipaDto criarEquipa(String nome, List<JogadorDto> jogadores) {
         Equipa equipa = new Equipa();
         equipa.setNome(nome);
-        equipa.setJogadores(jogadores.stream().map(this::toEntity).collect(Collectors.toList())); // Converte JogadorDto para Jogador
-        Equipa savedEquipa = equipaRepository.save(equipa);
-        return toDto(savedEquipa); // Converte a entidade Equipa para DTO
+        equipa.setJogadores(
+                            jogadores.stream()
+                            .map(this::toEntity)
+                            .collect(Collectors.toList()));
+        equipaRepository.save(equipa);
+        return toDto(equipa); // Converte a entidade Equipa para DTO
     }
 
     // Verificar se uma equipa existe por ID
@@ -42,12 +45,22 @@ public class Equipa_Handler {
         if (optionalEquipa.isPresent()) {
             Equipa equipa = optionalEquipa.get();
             equipa.setNome(novoNome);
-            equipa.setJogadores(novosJogadores.stream().map(this::toEntity).collect(Collectors.toList())); // Convertendo JogadorDto para Jogador
+    
+            // Convertendo JogadorDto para Jogador e mantendo a referência correta
+            List<Jogador> jogadoresParaAtualizar = novosJogadores.stream()
+                .map(this::toEntity)  // Convertendo JogadorDto para Jogador
+                .collect(Collectors.toList());
+    
+            // Limpar a lista de jogadores antigos, se necessário
+            equipa.getJogadores().clear();
+            equipa.getJogadores().addAll(jogadoresParaAtualizar);
             Equipa updatedEquipa = equipaRepository.save(equipa);
-            return toDto(updatedEquipa); // Convertendo a entidade Equipa para DTO
+            
+            return toDto(updatedEquipa); // Converte a entidade Equipa para DTO
         }
         return null;
     }
+    
 
     // Remover uma equipa por ID
     public void removerEquipa(Long id) {
@@ -70,13 +83,19 @@ public class Equipa_Handler {
     // Método para converter de Equipa para EquipaDto
     public EquipaDto toDto(Equipa equipa) {
         if (equipa == null) return null;
+    
         EquipaDto equipaDto = new EquipaDto();
+        equipaDto.setPkId(equipa.getPkId()); // <-- ESTA LINHA É ESSENCIAL
         equipaDto.setNome(equipa.getNome());
-        equipaDto.setJogadores(equipa.getJogadores().stream()
-                                  .map(jogador -> utilizadorHandler.mapToDtoP(jogador)) // Usa mapToDto do Utilizador_Handler
-                                  .collect(Collectors.toList()));  // Converte Jogador para JogadorDto
+        equipaDto.setJogadores(
+            equipa.getJogadores().stream()
+                  .map(jogador -> utilizadorHandler.mapToDtoP(jogador))
+                  .collect(Collectors.toList())
+        );
+    
         return equipaDto;
     }
+    
 
     // Método para converter de JogadorDto para Jogador
     public Jogador toEntity(JogadorDto jogadorDto) {
