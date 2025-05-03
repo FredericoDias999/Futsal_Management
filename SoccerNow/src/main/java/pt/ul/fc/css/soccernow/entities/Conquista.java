@@ -1,3 +1,4 @@
+/*
 package pt.ul.fc.css.soccernow.entities;
 
 import jakarta.persistence.*;
@@ -51,3 +52,4 @@ public class Conquista {
         TERCEIRO
     }
 }
+*/

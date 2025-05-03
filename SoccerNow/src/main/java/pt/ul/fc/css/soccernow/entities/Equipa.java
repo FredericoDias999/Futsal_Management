@@ -34,12 +34,13 @@ public class Equipa implements IEquipa {
     @OneToOne(cascade = CascadeType.ALL)
     private Titular equipaInicial;
 
+    /*
     @OneToMany(mappedBy = "equipa", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Jogo> historicoJogos;
 
     @OneToMany(mappedBy = "equipa", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Conquista> conquistas;
-
+    */
     public Equipa() {}
 
     public Equipa(String nome, List<Jogador> jogadores) {
@@ -75,6 +76,7 @@ public class Equipa implements IEquipa {
         this.equipaInicial = equipaInicial;
     }
 
+    /*
     public List<Jogo> getHistoricoJogos() {
         return historicoJogos;
     }
@@ -90,4 +92,5 @@ public class Equipa implements IEquipa {
     public void setConquistas(List<Conquista> conquistas) {
         this.conquistas = conquistas;
     }
+    */
 }

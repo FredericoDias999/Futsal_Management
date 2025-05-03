@@ -1,44 +1,89 @@
-package pt.ul.fc.css.soccernow;
+package pt.ul.fc.css.soccernow.handlers;
 
-import java.util.ArrayList;
-import java.util.List;
-
-import pt.ul.fc.css.soccernow.entities.Jogador;
-
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
+import pt.ul.fc.css.soccernow.dto.EquipaDto;
+import pt.ul.fc.css.soccernow.dto.JogadorDto;
+import pt.ul.fc.css.soccernow.entities.Equipa;
+import pt.ul.fc.css.soccernow.entities.Jogador;	
 import pt.ul.fc.css.soccernow.repositories.EquipaRepository;
 
 @Service
 public class Equipa_Handler {
 
-    private final EquipaRepository equipaRepository;
+    @Autowired
+    private EquipaRepository equipaRepository;
 
-    public Equipa_Handler(EquipaRepository equipaRepository) {
-        this.equipaRepository = equipaRepository;
+    @Autowired
+    private Utilizador_Handler utilizadorHandler; 
+
+    // Método para criar uma nova equipa
+    public EquipaDto criarEquipa(String nome, List<JogadorDto> jogadores) {
+        Equipa equipa = new Equipa();
+        equipa.setNome(nome);
+        equipa.setJogadores(jogadores.stream().map(this::toEntity).collect(Collectors.toList())); // Converte JogadorDto para Jogador
+        Equipa savedEquipa = equipaRepository.save(equipa);
+        return toDto(savedEquipa); // Converte a entidade Equipa para DTO
     }
 
-    public Equipa criarEquipa(Equipa equipa) {
-        return equipaRepository.save(equipa);
+    // Verificar se uma equipa existe por ID
+    public boolean verificarEquipa(Long id) {
+        return equipaRepository.existsById(id);
     }
 
-    public List<Equipa> listarEquipas() {
-        return equipaRepository.findAll();
+    // Atualizar nome e jogadores da equipa
+    public EquipaDto atualizarEquipa(Long id, String novoNome, List<JogadorDto> novosJogadores) {
+        Optional<Equipa> optionalEquipa = equipaRepository.findById(id);
+        if (optionalEquipa.isPresent()) {
+            Equipa equipa = optionalEquipa.get();
+            equipa.setNome(novoNome);
+            equipa.setJogadores(novosJogadores.stream().map(this::toEntity).collect(Collectors.toList())); // Convertendo JogadorDto para Jogador
+            Equipa updatedEquipa = equipaRepository.save(equipa);
+            return toDto(updatedEquipa); // Convertendo a entidade Equipa para DTO
+        }
+        return null;
     }
 
-    public Optional<Equipa> obterEquipaPorId(Long id) {
-        return equipaRepository.findById(id);
-    }
-
+    // Remover uma equipa por ID
     public void removerEquipa(Long id) {
         equipaRepository.deleteById(id);
     }
 
-    public Equipa atualizarEquipa(Long id, String novoNome) {
-        Equipa equipa = equipaRepository.findById(id).orElseThrow();
-        equipa.setNome(novoNome);
-        return equipaRepository.save(equipa);
+    // Procurar equipa pelo nome
+    public EquipaDto procurarEquipaNome(String nome) {
+        Equipa equipa = equipaRepository.findByNome(nome);
+        return equipa != null ? toDto(equipa) : null; // Converte a entidade Equipa para DTO
+    }
+
+
+    public EquipaDto procurarEquipaId(Long id) {
+        Optional<Equipa> equipa = equipaRepository.findById(id);
+        return equipa.isPresent() ? toDto(equipa.get()) : null; // Converte a entidade Equipa para DTO
+    }
+    
+
+    // Método para converter de Equipa para EquipaDto
+    public EquipaDto toDto(Equipa equipa) {
+        if (equipa == null) return null;
+        EquipaDto equipaDto = new EquipaDto();
+        equipaDto.setNome(equipa.getNome());
+        equipaDto.setJogadores(equipa.getJogadores().stream()
+                                  .map(jogador -> utilizadorHandler.mapToDtoP(jogador)) // Usa mapToDto do Utilizador_Handler
+                                  .collect(Collectors.toList()));  // Converte Jogador para JogadorDto
+        return equipaDto;
+    }
+
+    // Método para converter de JogadorDto para Jogador
+    public Jogador toEntity(JogadorDto jogadorDto) {
+        if (jogadorDto == null) return null;
+        Jogador jogador = new Jogador();
+        jogador.setNome(jogadorDto.getNome());
+        jogador.setPosition(jogadorDto.getPosition());
+        return jogador;
     }
 }
