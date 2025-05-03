@@ -1,6 +1,7 @@
 # SoccerNow: Gestão de Jogos de Futsal
 
 Este trabalho foi realizado por:
+
 - Frederico Dias nº59807 (Conjunto de Casos C1)
 - Manuel Leitão nº59809 (Conjunto de Casos C2)
 - Tiago Gamboa nº59838 (Conjunto de Casos C3)
@@ -11,6 +12,7 @@ Relatório:
 - A razão pela qual está dividido assim deve-se a uma melhor deteção dos erros, bem como a sua respetiva correção; Uma maior organização, porque sabe-se sempre o que cada camada faz e o porquê, o que permite um maior entendimento do código e do raciocínio que foi levado para alcançar este projeto.
 - A decisão de colocar Utilizador, Equipa e Jogo e outras entities na pasta entities foi para a criação e identificação dos atributos que cada entity tem, bem como a sua relação para com outras entities.
 - O sistema oferece, em relação à lógica de negócio, a adição de um utilizador, jogador e arbitro, bem como a sua pesquisa através do seu id. A adição de um jogador, antes de ser criado o objeto, é a verificação do seu nome, sendo que a única verificação é se o nome existe e não foi simplesmente um erro a escrever (por exemplo não adicionar nome nenhum). Também é possível obter todos os utilizadores, arbitros e jogadores que estejam na base de dados, bem como a respetiva eliminação dos utilizadores, arbitros e jogadores, através do seu id, gerado automaticamente quando é criado a entidade respetiva.
+- Também é possível alterar o nome do jogador através da entrada do id do jogador.
 - Quanto às Equipas foram implementados os métodos de criação de uma equipa através do nome e de uma lista de jogadores, atualizar o nome e/ou os jogadores de uma equipa, procurar uma equipa pela base de dados tanto pelo id como pelo nome. Por último está também implementada o método para remover, no entanto ainda não está implementada a verificação de ser apenas possível realizar se não existirem mais jogos.
 
 # Esse ficheiro deve ser rescrito com base nas informações descritas no enunciado do projeto.
