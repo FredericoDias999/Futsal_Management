@@ -55,7 +55,7 @@ public class EquipaController {
                                 ResponseEntity.badRequest().build();
     }
 
-    @GetMapping("/equipa/id/{id}")
+    @GetMapping("/equipa/{id}")
     public ResponseEntity<EquipaDto> procurarEquipaPorId(@PathVariable Long id) {
         boolean existe = equipaHandler.verificarEquipa(id);
         if (!existe) {return ResponseEntity.notFound().build();}

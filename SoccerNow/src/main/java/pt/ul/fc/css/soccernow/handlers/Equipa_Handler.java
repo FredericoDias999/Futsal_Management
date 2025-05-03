@@ -1,5 +1,7 @@
 package pt.ul.fc.css.soccernow.handlers;
 
+import java.util.ArrayList;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -7,11 +9,13 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
+import jakarta.persistence.EntityNotFoundException;
 import pt.ul.fc.css.soccernow.dto.EquipaDto;
 import pt.ul.fc.css.soccernow.dto.JogadorDto;
 import pt.ul.fc.css.soccernow.entities.Equipa;
 import pt.ul.fc.css.soccernow.entities.Jogador;	
 import pt.ul.fc.css.soccernow.repositories.EquipaRepository;
+import pt.ul.fc.css.soccernow.repositories.JogadorRepository;
 
 @Service
 public class Equipa_Handler {
@@ -20,19 +24,36 @@ public class Equipa_Handler {
     private EquipaRepository equipaRepository;
 
     @Autowired
+    private JogadorRepository jogadorRepository;
+
+    @Autowired
     private Utilizador_Handler utilizadorHandler; 
 
     // Método para criar uma nova equipa
     public EquipaDto criarEquipa(String nome, List<JogadorDto> jogadores) {
+        // Criar uma nova entidade Equipa
         Equipa equipa = new Equipa();
         equipa.setNome(nome);
-        equipa.setJogadores(
-                            jogadores.stream()
-                            .map(this::toEntity)
-                            .collect(Collectors.toList()));
-        equipaRepository.save(equipa);
-        return toDto(equipa); // Converte a entidade Equipa para DTO
+    
+        List<Jogador> jogadoresAssociados = new ArrayList<>();
+    
+        for (JogadorDto jogadorDto : jogadores) {
+            if (jogadorDto.getPkId() == null) {
+                throw new IllegalArgumentException("Jogador precisa ter um ID para ser associado a uma equipa existente.");
+            }
+    
+            Jogador jogadorExistente = jogadorRepository.findById(jogadorDto.getPkId())
+                .orElseThrow(() -> new EntityNotFoundException("Jogador com ID " + jogadorDto.getPkId() + " não encontrado."));
+    
+            jogadoresAssociados.add(jogadorExistente);
+        }
+    
+        equipa.setJogadores(jogadoresAssociados);
+    
+        Equipa equipaGuardada = equipaRepository.save(equipa);
+        return toDto(equipaGuardada);
     }
+    
 
     // Verificar se uma equipa existe por ID
     public boolean verificarEquipa(Long id) {

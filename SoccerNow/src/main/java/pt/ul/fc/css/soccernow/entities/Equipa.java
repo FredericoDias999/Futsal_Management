@@ -25,8 +25,12 @@ public class Equipa implements IEquipa {
 
     private String nome;
 
-    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
-    @JoinColumn(name = "equipa_id") // cria a foreign key na tabela Jogador
+    @ManyToMany
+    @JoinTable(
+        name = "equipa_jogador",
+        joinColumns = @JoinColumn(name = "equipa_id"),
+        inverseJoinColumns = @JoinColumn(name = "jogador_id")
+    )
     private List<Jogador> jogadores = new ArrayList<>();
 
 
