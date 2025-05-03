@@ -5,9 +5,9 @@ import java.util.List;
 import pt.ul.fc.css.soccernow.Jogador;
 import pt.ul.fc.css.soccernow.Jogo;
 
-public interface E_Equipa {
+public interface U_Equipa {
     
-    public int getPkId();
+    public Long getPkId();
 
     public String getNome();
 
@@ -16,6 +16,10 @@ public interface E_Equipa {
     public List<Jogador> getJogadores();
     
     public void setJogadores(List<Jogador> jogadores);
+
+    public Titular getTitulares();
+
+    public void setTitulares(Titular equipaInicial);
 
     public List<Jogo> getHistoricoJogo();
 
