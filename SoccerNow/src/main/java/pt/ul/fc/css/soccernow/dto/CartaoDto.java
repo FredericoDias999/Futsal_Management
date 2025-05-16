@@ -4,19 +4,19 @@ import pt.ul.fc.css.soccernow.entities.CartaoTipo;
 
 public class CartaoDto {
 
-  private Long pkID;
+  private Long pkId;
   private CartaoTipo cartaoTipo;
   private Long jogador;
   private Long estatisticasId;
 
   public CartaoDto() {}
 
-  public Long getPkID() {
-    return pkID;
+  public Long getPkId() {
+    return pkId;
   }
 
-  public void setPkID(Long pkID) {
-    this.pkID = pkID;
+  public void setPkId(Long pkId) {
+    this.pkId = pkId;
   }
 
   public CartaoTipo getCartaoTipo() {

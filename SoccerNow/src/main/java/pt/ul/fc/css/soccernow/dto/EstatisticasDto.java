@@ -4,7 +4,7 @@ import java.util.List;
 
 public class EstatisticasDto {
 
-  private Long pkID;
+  private Long pkId;
   private JogoDto jogo;
   private List<GoloDto> golos;
   private List<CartaoDto> cartoes;
@@ -12,12 +12,12 @@ public class EstatisticasDto {
   private int golosCasa;
   private int golosFora;
 
-  public Long getPkID() {
-    return pkID;
+  public Long getPkId() {
+    return pkId;
   }
 
-  public void setPkID(Long pkID) {
-    this.pkID = pkID;
+  public void setPkId(Long pkId) {
+    this.pkId = pkId;
   }
 
   public JogoDto getJogo() {

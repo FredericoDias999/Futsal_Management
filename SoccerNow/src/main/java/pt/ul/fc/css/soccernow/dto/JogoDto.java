@@ -7,7 +7,7 @@ import pt.ul.fc.css.soccernow.entities.*;
 
 public class JogoDto {
 
-  private Long pkID;
+  private Long pkId;
   private LocalDate date;
   private LocalTime time;
 
@@ -20,12 +20,12 @@ public class JogoDto {
 
   // Getters e setters
 
-  public Long getPkID() {
-    return pkID;
+  public Long getPkId() {
+    return pkId;
   }
 
-  public void setPkID(Long pkID) {
-    this.pkID = pkID;
+  public void setPkId(Long pkId) {
+    this.pkId = pkId;
   }
 
   public LocalDate getDate() {

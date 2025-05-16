@@ -1,17 +1,17 @@
 package pt.ul.fc.css.soccernow.dto;
 
 public class GoloDto {
-  private Long pkID;
+  private Long pkId;
   private int minuteScored;
   private JogadorDto jogador;
   private EstatisticasDto estatisticas;
 
-  public void setPkID(Long pkID) {
-    this.pkID = pkID;
+  public void setPkId(Long pkId) {
+    this.pkId = pkId;
   }
 
-  public Long getId() {
-    return pkID;
+  public Long getPkId() {
+    return pkId;
   }
 
   public int getMinuteScored() {
@@ -22,19 +22,19 @@ public class GoloDto {
     this.minuteScored = minuteScored;
   }
 
-  public JogadorDto getJogadorId() {
+  public JogadorDto getJogador() {
     return jogador;
   }
 
-  public void setJogadorId(JogadorDto jogador) {
+  public void setJogador(JogadorDto jogador) {
     this.jogador = jogador;
   }
 
-  public EstatisticasDto getEstatisticasId() {
+  public EstatisticasDto getEstatisticas() {
     return estatisticas;
   }
 
-  public void setEstatisticasId(EstatisticasDto estatisticas) {
+  public void setEstatisticas(EstatisticasDto estatisticas) {
     this.estatisticas = estatisticas;
   }
 }
