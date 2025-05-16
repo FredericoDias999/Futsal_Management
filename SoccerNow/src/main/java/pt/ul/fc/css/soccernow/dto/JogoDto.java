@@ -18,12 +18,6 @@ public class JogoDto {
   private List<ArbitroDto> arbitros;
   private EstatisticasDto estatisticas;
 
-  public JogoDto() {}
-
-  public Jogo toEntity() {
-    return null;
-  }
-
   // Getters e setters
 
   public Long getPkID() {
