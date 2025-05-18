@@ -3,33 +3,31 @@ package pt.ul.fc.css.soccernow.dto;
 import java.util.List;
 
 public class TitularDto {
-    private Long pkId;
-    private List<JogadorDto> titulares;
-    private JogadorDto gk;
+  private Long id;
+  private List<Long> titularesIds;
+  private Long gkId;
 
-    public Long getPkId() {
-        return pkId;
-    }
+  public Long getId() {
+    return id;
+  }
 
-    public void setPkId(Long pkId) {
-        this.pkId = pkId;
-    }
+  public void setId(Long id) {
+    this.id = id;
+  }
 
-    public List<JogadorDto> getTitulares() {
-        return titulares;
-    }
+  public List<Long> getTitularesId() {
+    return titularesIds;
+  }
 
-    public void setTitulares(List<JogadorDto> titulares) {
-        this.titulares = titulares;
-    }
+  public void setTitularesId(List<Long> titularesIds) {
+    this.titularesIds = titularesIds;
+  }
 
-    public JogadorDto getGk() {
-        return gk;
-    }
-    
-    public void setGk(JogadorDto gk) {
-        this.gk = gk;
-    }
+  public Long getGkId() {
+    return gkId;
+  }
 
-
+  public void setGkId(Long gkId) {
+    this.gkId = gkId;
+  }
 }

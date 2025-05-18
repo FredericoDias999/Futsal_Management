@@ -4,32 +4,34 @@ import jakarta.persistence.*;
 import pt.ul.fc.css.soccernow.entities.Interfaces.U_Utilizador;
 
 @Entity
-public class Utilizador implements U_Utilizador{
-    
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long pkId;
+public class Utilizador implements U_Utilizador {
 
-    @Column(nullable = false)
-    String nome;
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  private Long id;
 
-    public Utilizador(String nome) {
-        this.nome = nome;
-    }
+  @Column(nullable = false)
+  private String nome;
 
-    public Utilizador() {}
+  public Utilizador(String nome) {
+    this.nome = nome;
+  }
 
-    public String getNome() {
-        return nome;
-    }
+  public Utilizador() {}
 
-    public void setNome(String nome) {
-        this.nome = nome;
-    }
+  public String getNome() {
+    return nome;
+  }
 
-    public Long getPkId() {
-        return pkId;
-    }
+  public void setNome(String nome) {
+    this.nome = nome;
+  }
 
-    
+  public Long getId() {
+    return id;
+  }
+
+  public void setId(Long id) {
+    this.id = id;
+  }
 }

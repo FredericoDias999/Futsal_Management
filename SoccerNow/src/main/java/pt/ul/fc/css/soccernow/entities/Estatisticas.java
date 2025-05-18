@@ -67,19 +67,19 @@ public class Estatisticas {
     this.vencedor = vencedor;
   }
 
-  public int getGolosA() {
+  public int getGolosCasa() {
     return golosCasa;
   }
 
-  public void setGolosA(int golosCasa) {
+  public void setGolosCasa(int golosCasa) {
     this.golosCasa = golosCasa;
   }
 
-  public int getGolosB() {
+  public int getGolosFora() {
     return golosFora;
   }
 
-  public void setGolosB(int golosFora) {
+  public void setGolosFora(int golosFora) {
     this.golosFora = golosFora;
   }
 }

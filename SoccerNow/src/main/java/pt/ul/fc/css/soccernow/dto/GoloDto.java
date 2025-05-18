@@ -1,17 +1,30 @@
 package pt.ul.fc.css.soccernow.dto;
 
-public class GoloDto {
-  private Long pkId;
-  private int minuteScored;
-  private JogadorDto jogador;
-  private EstatisticasDto estatisticas;
+import pt.ul.fc.css.soccernow.entities.Golo;
 
-  public void setPkId(Long pkId) {
-    this.pkId = pkId;
+public class GoloDto {
+  private Long id;
+  private int minuteScored;
+  private Long jogadorId;
+  private Long estatisticasId;
+
+  public GoloDto() {}
+
+  public static GoloDto fromEntity(Golo golo) {
+    GoloDto dto = new GoloDto();
+    dto.setId(golo.getId());
+    dto.setMinuteScored(golo.getMinuteScored());
+    dto.setJogadorId(golo.getJogador().getId());
+    dto.setEstatisticasId(golo.getEstatisticas().getId());
+    return dto;
   }
 
-  public Long getPkId() {
-    return pkId;
+  public void setId(Long id) {
+    this.id = id;
+  }
+
+  public Long getId() {
+    return id;
   }
 
   public int getMinuteScored() {
@@ -22,19 +35,19 @@ public class GoloDto {
     this.minuteScored = minuteScored;
   }
 
-  public JogadorDto getJogador() {
-    return jogador;
+  public Long getJogadorId() {
+    return jogadorId;
   }
 
-  public void setJogador(JogadorDto jogador) {
-    this.jogador = jogador;
+  public void setJogadorId(Long jogadorId) {
+    this.jogadorId = jogadorId;
   }
 
-  public EstatisticasDto getEstatisticas() {
-    return estatisticas;
+  public Long getEstatisticasId() {
+    return estatisticasId;
   }
 
-  public void setEstatisticas(EstatisticasDto estatisticas) {
-    this.estatisticas = estatisticas;
+  public void setEstatisticasId(Long estatisticasId) {
+    this.estatisticasId = estatisticasId;
   }
 }

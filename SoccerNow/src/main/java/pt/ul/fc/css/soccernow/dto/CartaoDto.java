@@ -1,22 +1,23 @@
 package pt.ul.fc.css.soccernow.dto;
 
+import pt.ul.fc.css.soccernow.entities.Cartao;
 import pt.ul.fc.css.soccernow.entities.CartaoTipo;
 
 public class CartaoDto {
 
-  private Long pkId;
+  private Long id;
   private CartaoTipo cartaoTipo;
-  private Long jogador;
+  private Long jogadorId;
   private Long estatisticasId;
 
   public CartaoDto() {}
 
-  public Long getPkId() {
-    return pkId;
+  public Long getId() {
+    return id;
   }
 
-  public void setPkId(Long pkId) {
-    this.pkId = pkId;
+  public void setId(Long id) {
+    this.id = id;
   }
 
   public CartaoTipo getCartaoTipo() {
@@ -28,11 +29,11 @@ public class CartaoDto {
   }
 
   public Long getJogadorId() {
-    return jogador;
+    return jogadorId;
   }
 
-  public void setJogadorId(Long jogador) {
-    this.jogador = jogador;
+  public void setJogadorId(Long jogadorId) {
+    this.jogadorId = jogadorId;
   }
 
   public Long getEstatisticasId() {
@@ -41,5 +42,14 @@ public class CartaoDto {
 
   public void setEstatisticasId(Long estatisticasId) {
     this.estatisticasId = estatisticasId;
+  }
+
+  public static CartaoDto fromEntity(Cartao cartao) {
+    CartaoDto dto = new CartaoDto();
+    dto.setId(cartao.getId());
+    dto.setCartaoTipo(cartao.getCartaoTipo());
+    dto.setJogadorId(cartao.getJogador().getId());
+    dto.setEstatisticasId(cartao.getEstatisticas().getId());
+    return dto;
   }
 }

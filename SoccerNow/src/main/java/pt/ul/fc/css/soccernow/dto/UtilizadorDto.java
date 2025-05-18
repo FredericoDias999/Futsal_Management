@@ -1,31 +1,30 @@
 package pt.ul.fc.css.soccernow.dto;
 
-public class UtilizadorDto{
-    
-    private Long pkId;
+public class UtilizadorDto {
 
-    private String nome;
+  private Long id;
 
-    public UtilizadorDto(String nome) {
-        this.nome = nome;
-    }
+  private String nome;
 
-    public UtilizadorDto() {}
+  public UtilizadorDto(String nome) {
+    this.nome = nome;
+  }
 
-    public String getNome() {
-        return nome;
-    }
+  public UtilizadorDto() {}
 
-    public void setNome(String nome) {
-        this.nome = nome;
-    }
+  public String getNome() {
+    return nome;
+  }
 
-    public Long getPkId() {
-        return pkId;
-    }
+  public void setNome(String nome) {
+    this.nome = nome;
+  }
 
-    public void setPkId(Long pkId) {
-        this.pkId = pkId;
-    }
+  public Long getId() {
+    return id;
+  }
+
+  public void setId(Long id) {
+    this.id = id;
+  }
 }
-

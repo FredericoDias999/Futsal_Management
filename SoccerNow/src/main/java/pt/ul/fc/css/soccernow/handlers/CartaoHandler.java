@@ -1,7 +1,5 @@
 package pt.ul.fc.css.soccernow.handlers;
 
-import jakarta.persistence.EntityNotFoundException;
-import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import pt.ul.fc.css.soccernow.dto.CartaoDto;
@@ -13,7 +11,7 @@ import pt.ul.fc.css.soccernow.repositories.EstatisticasRepository;
 import pt.ul.fc.css.soccernow.repositories.JogadorRepository;
 
 @Service
-public class CartaoHandler {
+public class CartaoHandler extends BaseHandler<Cartao, CartaoDto> {
 
   @Autowired private CartaoRepository cartaoRepository;
 
@@ -21,28 +19,24 @@ public class CartaoHandler {
 
   @Autowired private EstatisticasRepository estatisticasRepository;
 
-  // Criar novo cartão
-  public CartaoDto criarCartao(CartaoDto dto) {
-    Cartao cartao = toEntity(dto);
-    Cartao salvo = cartaoRepository.save(cartao);
-    return toDto(salvo);
+  @Override
+  protected CartaoRepository getRepository() {
+    return cartaoRepository;
   }
 
-  // Atualizar um cartão existente
-  public CartaoDto atualizarCartao(Long id, CartaoDto dto) {
-    Optional<Cartao> optionalCartao = cartaoRepository.findById(id);
-    if (optionalCartao.isEmpty()) {
-      throw new EntityNotFoundException("Cartão com ID " + id + " não encontrado.");
-    }
+  @Override
+  protected CartaoDto toDto(Cartao entity) {
+    return CartaoDto.fromEntity(entity);
+  }
 
-    Cartao cartao = optionalCartao.get();
-
+  @Override
+  protected Cartao toEntity(CartaoDto dto) {
     Jogador jogador =
         jogadorRepository
             .findById(dto.getJogadorId())
             .orElseThrow(
                 () ->
-                    new EntityNotFoundException(
+                    new IllegalArgumentException(
                         "Jogador com ID " + dto.getJogadorId() + " não encontrado."));
 
     Estatisticas estatisticas =
@@ -50,64 +44,21 @@ public class CartaoHandler {
             .findById(dto.getEstatisticasId())
             .orElseThrow(
                 () ->
-                    new EntityNotFoundException(
-                        "Estatísticas com ID " + dto.getEstatisticasId() + " não encontradas."));
-
-    cartao.setCartaoTipo(dto.getCartaoTipo());
-    cartao.setJogador(jogador);
-    cartao.setEstatisticas(estatisticas);
-
-    Cartao atualizado = cartaoRepository.save(cartao);
-    return toDto(atualizado);
-  }
-
-  // Remover cartão por ID
-  public void removerCartao(Long id) {
-    cartaoRepository.deleteById(id);
-  }
-
-  // Obter cartão por ID
-  public CartaoDto procurarCartao(Long id) {
-    return cartaoRepository.findById(id).map(this::toDto).orElse(null);
-  }
-
-  // Converte entidade para DTO
-  public CartaoDto toDto(Cartao cartao) {
-    if (cartao == null) return null;
-    CartaoDto dto = new CartaoDto();
-    dto.setPkId(cartao.getId());
-    dto.setCartaoTipo(cartao.getCartaoTipo());
-    dto.setJogadorId(cartao.getJogador().getPkId());
-    dto.setEstatisticasId(cartao.getEstatisticas().getId());
-    return dto;
-  }
-
-  // Converte DTO para entidade
-  public Cartao toEntity(CartaoDto dto) {
-    if (dto == null) return null;
-
-    Jogador jogador =
-        jogadorRepository
-            .findById(dto.getJogadorId())
-            .orElseThrow(
-                () ->
-                    new EntityNotFoundException(
-                        "Jogador com ID " + dto.getJogadorId() + " não encontrado."));
-
-    Estatisticas estatisticas =
-        estatisticasRepository
-            .findById(dto.getEstatisticasId())
-            .orElseThrow(
-                () ->
-                    new EntityNotFoundException(
-                        "Estatísticas com ID " + dto.getEstatisticasId() + " não encontradas."));
+                    new IllegalArgumentException(
+                        "Estatisticas com ID " + dto.getEstatisticasId() + " não encontrado."));
 
     Cartao cartao = new Cartao();
-    cartao.setId(dto.getPkId()); // Pode ser null para criar novo
-    cartao.setCartaoTipo(dto.getCartaoTipo());
+    cartao.setId(dto.getId());
     cartao.setJogador(jogador);
     cartao.setEstatisticas(estatisticas);
+    cartao.setCartaoTipo(dto.getCartaoTipo());
 
     return cartao;
+  }
+
+  @Override
+  protected void updateEntityFields(Cartao cartao, CartaoDto dto) {
+    cartao.setCartaoTipo(dto.getCartaoTipo());
+    cartao.setJogador(jogadorRepository.getReferenceById(dto.getJogadorId()));
   }
 }

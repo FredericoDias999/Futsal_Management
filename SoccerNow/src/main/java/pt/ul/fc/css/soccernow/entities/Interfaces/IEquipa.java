@@ -1,31 +1,33 @@
 package pt.ul.fc.css.soccernow.entities.Interfaces;
 
-import pt.ul.fc.css.soccernow.entities.Jogador;
-//import pt.ul.fc.css.soccernow.entities.Jogo;
-//import pt.ul.fc.css.soccernow.entities.Conquista;
-import pt.ul.fc.css.soccernow.entities.Titular;
-
 import java.util.List;
+import pt.ul.fc.css.soccernow.entities.Jogador;
+// import pt.ul.fc.css.soccernow.entities.Jogo;
+// import pt.ul.fc.css.soccernow.entities.Conquista;
+import pt.ul.fc.css.soccernow.entities.Titular;
 
 public interface IEquipa {
 
-    Long getPkId();
+  Long getId();
 
-    String getNome();
-    void setNome(String nome);
+  String getNome();
 
-    List<Jogador> getJogadores();
-    void setJogadores(List<Jogador> jogadores);
+  void setNome(String nome);
 
-    Titular getEquipaInicial();
-    void setEquipaInicial(Titular equipaInicial);
+  List<Jogador> getJogadores();
 
-    /*
-    List<Jogo> getHistoricoJogos();
-    void setHistoricoJogos(List<Jogo> historicoJogos);
+  void setJogadores(List<Jogador> jogadores);
 
-    
-    List<Conquista> getConquistas();
-    void setConquistas(List<Conquista> conquistas);
-    */
+  Titular getEquipaInicial();
+
+  void setEquipaInicial(Titular equipaInicial);
+
+  /*
+  List<Jogo> getHistoricoJogos();
+  void setHistoricoJogos(List<Jogo> historicoJogos);
+
+
+  List<Conquista> getConquistas();
+  void setConquistas(List<Conquista> conquistas);
+  */
 }

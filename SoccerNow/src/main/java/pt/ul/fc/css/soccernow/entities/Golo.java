@@ -6,7 +6,7 @@ import jakarta.persistence.*;
 public class Golo {
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
-  private Long pkId;
+  private Long id;
 
   private int minuteScored;
 
@@ -18,12 +18,12 @@ public class Golo {
   @JoinColumn(name = "estatisticas_id")
   private Estatisticas estatisticas;
 
-  public Long getPkId() {
-    return pkId;
+  public Long getId() {
+    return id;
   }
 
-  public void setPkId(Long pkId) {
-    this.pkId = pkId;
+  public void setId(Long id) {
+    this.id = id;
   }
 
   public int getMinuteScored() {
