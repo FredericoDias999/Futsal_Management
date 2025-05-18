@@ -1,4 +1,3 @@
-/*
 package pt.ul.fc.css.soccernow.integration;
 
 import static org.hamcrest.Matchers.*;
@@ -20,89 +19,91 @@ import pt.ul.fc.css.soccernow.repositories.EquipaRepository;
 @AutoConfigureMockMvc
 public class EquipaIntegrationTest {
 
-    @Autowired private MockMvc mockMvc;
+  @Autowired private MockMvc mockMvc;
 
-    @Autowired private ObjectMapper objectMapper;
+  @Autowired private ObjectMapper objectMapper;
 
-    @Autowired private EquipaRepository equipaRepository;
+  @Autowired private EquipaRepository equipaRepository;
 
-    private Long createdEquipaId;
+  private Long createdEquipaId;
 
-    @BeforeEach
-    public void setup() {
-        equipaRepository.deleteAll();
+  @BeforeEach
+  public void setup() {
+    equipaRepository.deleteAll();
 
-        EquipaDto equipa = new EquipaDto();
-        equipa.setNome("Benfica");
+    EquipaDto equipa = new EquipaDto();
+    equipa.setNome("Benfica");
 
-        try {
-            String json = objectMapper.writeValueAsString(equipa);
-            String response =
-                    mockMvc
-                            .perform(post("/api/equipas/equipa").contentType(MediaType.APPLICATION_JSON).content(json))
-                            .andExpect(status().isCreated())
-                            .andReturn()
-                            .getResponse()
-                            .getContentAsString();
-            EquipaDto created = objectMapper.readValue(response, EquipaDto.class);
-            createdEquipaId = created.getId();
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
+    try {
+      String json = objectMapper.writeValueAsString(equipa);
+      String response =
+          mockMvc
+              .perform(
+                  post("/api/equipas/equipa").contentType(MediaType.APPLICATION_JSON).content(json))
+              .andExpect(status().isCreated())
+              .andReturn()
+              .getResponse()
+              .getContentAsString();
+      EquipaDto created = objectMapper.readValue(response, EquipaDto.class);
+      createdEquipaId = created.getId();
+    } catch (Exception e) {
+      throw new RuntimeException(e);
     }
+  }
 
-    @Test
-    public void testGetAllEquipas() throws Exception {
-        mockMvc
-                .perform(get("/api/equipas/equipa"))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$", hasSize(1)))
-                .andExpect(jsonPath("$[0].nome", is("Benfica")));
-    }
+  @Test
+  public void testGetAllEquipas() throws Exception {
+    mockMvc
+        .perform(get("/api/equipas"))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$", hasSize(1)))
+        .andExpect(jsonPath("$[0].nome", is("Benfica")));
+  }
 
-    @Test
-    public void testGetEquipaById() throws Exception {
-        mockMvc
-                .perform(get("/api/equipas/equipa/" + createdEquipaId))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.id", is(createdEquipaId.intValue())))
-                .andExpect(jsonPath("$.nome", is("Benfica")));
-    }
+  @Test
+  public void testGetEquipaById() throws Exception {
+    mockMvc
+        .perform(get("/api/equipas/equipa/" + createdEquipaId))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.id", is(createdEquipaId.intValue())))
+        .andExpect(jsonPath("$.nome", is("Benfica")));
+  }
 
-    @Test
-    public void testCreateEquipa() throws Exception {
-        EquipaDto newEquipa = new EquipaDto();
-        newEquipa.setNome("Porto");
+  @Test
+  public void testCreateEquipa() throws Exception {
+    EquipaDto newEquipa = new EquipaDto();
+    newEquipa.setNome("Porto");
 
-        mockMvc
-                .perform(
-                        post("/api/equipas/equipa")a
-                                .contentType(MediaType.APPLICATION_JSON)
-                                .content(objectMapper.writeValueAsString(newEquipa)))
-                .andExpect(status().isCreated())
-                .andExpect(jsonPath("$.nome", is("Porto")));
-    }
+    mockMvc
+        .perform(
+            post("/api/equipas/equipa")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(newEquipa)))
+        .andExpect(status().isCreated())
+        .andExpect(jsonPath("$.nome", is("Porto")));
+  }
 
-    @Test
-    public void testUpdateEquipa() throws Exception {
-        EquipaDto updateDto = new EquipaDto();
-        updateDto.setNome("Sporting");
+  @Test
+  public void testUpdateEquipa() throws Exception {
+    EquipaDto updateDto = new EquipaDto();
+    updateDto.setNome("Sporting");
 
-        mockMvc
-                .perform(
-                        put("/api/equipas/equipa/" + createdEquipaId)
-                                .contentType(MediaType.APPLICATION_JSON)
-                                .content(objectMapper.writeValueAsString(updateDto)))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.id", is(createdEquipaId.intValue())))
-                .andExpect(jsonPath("$.nome", is("Sporting")));
-    }
+    mockMvc
+        .perform(
+            put("/api/equipas/equipa/" + createdEquipaId)
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(updateDto)))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.id", is(createdEquipaId.intValue())))
+        .andExpect(jsonPath("$.nome", is("Sporting")));
+  }
 
-    @Test
-    public void testDeleteEquipa() throws Exception {
-        mockMvc.perform(delete("/api/equipas/equipa/" + createdEquipaId)).andExpect(status().isNoContent());
+  @Test
+  public void testDeleteEquipa() throws Exception {
+    mockMvc
+        .perform(delete("/api/equipas/equipa/" + createdEquipaId))
+        .andExpect(status().isNoContent());
 
-        mockMvc.perform(get("/api/equipas/equipa/" + createdEquipaId)).andExpect(status().isNotFound());
-    }
+    mockMvc.perform(get("/api/equipas/equipa/" + createdEquipaId)).andExpect(status().isNotFound());
+  }
 }
-*/

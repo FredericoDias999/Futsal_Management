@@ -64,7 +64,7 @@ public class UtilizadorHandler {
   public ArbitroDto registarArbitro(ArbitroDto refDto) {
     Arbitro ref = new Arbitro();
     ref.setNome(refDto.getNome());
-    ref.setCertificado(refDto.isHas_certificado());
+    ref.setCertificado(refDto.isCertificado());
     Arbitro savedRef = arbitroRepository.save(ref);
     refDto.setId(savedRef.getId());
     return refDto;
@@ -147,6 +147,7 @@ public class UtilizadorHandler {
     JogadorDto JogadorDto = new JogadorDto();
     JogadorDto.setId(jogador.getId());
     JogadorDto.setNome(jogador.getNome());
+    JogadorDto.setPosition(jogador.getPosition());
     return JogadorDto;
   }
 
@@ -154,6 +155,7 @@ public class UtilizadorHandler {
     ArbitroDto arbitroDto = new ArbitroDto();
     arbitroDto.setId(arbitro.getId());
     arbitroDto.setNome(arbitro.getNome());
+    arbitroDto.setCertificado(arbitro.isCertificado());
     return arbitroDto;
   }
 }

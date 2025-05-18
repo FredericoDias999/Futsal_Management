@@ -60,4 +60,8 @@ public class IntegrationTestUtils {
 
     return jogo;
   }
+
+  public static Utilizador createTestUtilizador(String nome) {
+    return new Utilizador(nome);
+  }
 }

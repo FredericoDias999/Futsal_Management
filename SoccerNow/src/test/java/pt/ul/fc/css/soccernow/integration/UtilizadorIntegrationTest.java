@@ -1,4 +1,3 @@
-/*
 package pt.ul.fc.css.soccernow.integration;
 
 import static org.hamcrest.Matchers.*;
@@ -12,85 +11,83 @@ import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMock
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
-import pt.ul.fc.css.soccernow.entities.*;
-import pt.ul.fc.css.soccernow.repositories.JogadorRepository;
+import pt.ul.fc.css.soccernow.entities.Utilizador;
+import pt.ul.fc.css.soccernow.repositories.UtilizadorRepository;
 
 @SpringBootTest
 @AutoConfigureMockMvc
 public class UtilizadorIntegrationTest {
-    @Autowired private MockMvc mockMvc;
 
-    @Autowired private ObjectMapper objectMapper;
+  @Autowired private MockMvc mockMvc;
+  @Autowired private ObjectMapper objectMapper;
+  @Autowired private UtilizadorRepository utilizadorRepository;
 
-    @Autowired private JogadorRepository jogadorRepository;
+  @Test
+  void testPostUtilizador() throws Exception {
+    Utilizador utilizador = new Utilizador("Cristiano Ronaldo");
 
-    @Test
-    void testPostJogador() throws Exception {
-        Jogador jogador = new Jogador();
-        jogador.setNome("Cristiano Ronaldo");
-        jogador.setPosition(false);
+    String utilizadorJson = objectMapper.writeValueAsString(utilizador);
 
-        String jogadorJson = objectMapper.writeValueAsString(jogador);
+    mockMvc
+        .perform(
+            post("/api/utilizadores/utilizador")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(utilizadorJson))
+        .andExpect(status().isCreated())
+        .andExpect(jsonPath("$.nome").value("Cristiano Ronaldo"));
 
-        mockMvc
-                .perform(
-                        post("/api/utilizadores").contentType(MediaType.APPLICATION_JSON).content(jogadorJson))
-                .andExpect(status().isCreated())
-                .andExpect(jsonPath("$.nome").value("Cristiano Ronaldo"))
-                .andExpect(jsonPath("$.position").value(false));
+    assert utilizadorRepository.findAll().stream()
+        .anyMatch(u -> u.getNome().equals("Cristiano Ronaldo"));
+  }
 
-        assert jogadorRepository.findAll().stream()
-                .anyMatch(j -> j.getNome().equals("Cristiano Ronaldo"));
-    }
+  @Test
+  void testGetAllUtilizadores() throws Exception {
+    Utilizador utilizador = IntegrationTestUtils.createTestUtilizador("Kylian Mbappé");
+    utilizadorRepository.save(utilizador);
 
-    @Test
-    void testGetAllJogadores() throws Exception {
-        Jogador jogador = IntegrationTestUtils.createTestJogador("Kylian Mbappé");
-        jogadorRepository.save(jogador);
+    mockMvc
+        .perform(get("/api/utilizadores/utilizadores"))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.[*].nome", hasItem("Kylian Mbappé")));
+  }
 
-        mockMvc
-                .perform(get("/api/utilizadores"))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.[*].nome", hasItem("Kylian Mbappé")));
-    }
+  @Test
+  void testGetUtilizadorById() throws Exception {
+    Utilizador utilizador = IntegrationTestUtils.createTestUtilizador("Neymar Jr");
+    utilizadorRepository.save(utilizador);
 
-    @Test
-    void testGetJogadorById() throws Exception {
-        Jogador jogador = IntegrationTestUtils.createTestJogador("Neymar Jr");
-        jogadorRepository.save(jogador);
+    mockMvc
+        .perform(get("/api/utilizadores/utilizadores/" + utilizador.getId()))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.nome").value("Neymar Jr"));
+  }
 
-        mockMvc
-                .perform(get("/api/utilizadores/" + jogador.getId()))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.nome").value("Neymar Jr"))
-                .andExpect(jsonPath("$.position").value(false));
-    }
+  @Test
+  void testPutUtilizador() throws Exception {
+    Utilizador utilizador = IntegrationTestUtils.createTestUtilizador("Bruno Fernandes");
+    utilizadorRepository.save(utilizador);
+    utilizador.setNome("Bruno F."); // simulate update
 
-    @Test
-    void testPutJogador() throws Exception {
-        Jogador jogador = IntegrationTestUtils.createTestJogador("Bruno Fernandes");
-        jogadorRepository.save(jogador);
-        jogador.setPosition(true); // new value
+    String updatedJson = objectMapper.writeValueAsString(utilizador);
 
-        String updatedJson = objectMapper.writeValueAsString(jogador);
+    mockMvc
+        .perform(
+            put("/api/utilizadores/utilizadores/" + utilizador.getId())
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(updatedJson))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.nome").value("Bruno F."));
+  }
 
-        mockMvc
-                .perform(
-                        put("/api/utilizadores/" + jogador.getId())
-                                .contentType(MediaType.APPLICATION_JSON)
-                                .content(updatedJson))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.position").value(true));
-    }
+  @Test
+  void testDeleteUtilizador() throws Exception {
+    Utilizador utilizador = IntegrationTestUtils.createTestUtilizador("João Félix");
+    utilizadorRepository.save(utilizador);
 
-    @Test
-    void testDeleteJogador() throws Exception {
-        Jogador jogador = IntegrationTestUtils.createTestJogador("João Félix");
-        jogadorRepository.save(jogador);
+    mockMvc
+        .perform(delete("/api/utilizadores/utilizadores/" + utilizador.getId()))
+        .andExpect(status().isOk());
 
-        mockMvc.perform(delete("/api/utilizadores/" + jogador.getId())).andExpect(status().isNoContent());
-
-        assert jogadorRepository.findById(jogador.getId()).isEmpty();
-    }
+    assert utilizadorRepository.findById(utilizador.getId()).isEmpty();
+  }
 }
-*/

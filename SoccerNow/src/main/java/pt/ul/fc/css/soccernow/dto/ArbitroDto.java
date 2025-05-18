@@ -1,21 +1,21 @@
 package pt.ul.fc.css.soccernow.dto;
 
-public class ArbitroDto extends UtilizadorDto{
-   
-    boolean has_certificado;
-    
-    public ArbitroDto(String nome, boolean has_certificado) {
-        super(nome);
-        this.has_certificado = has_certificado;
-    }
-    public ArbitroDto() {}
+public class ArbitroDto extends UtilizadorDto {
 
-    public boolean isHas_certificado() {
-        return has_certificado;
-    }
+  boolean certificado;
 
-    public void setHas_certificado(boolean has_certificado) {
-        this.has_certificado = has_certificado;
-    }
+  public ArbitroDto(String nome, boolean certificado) {
+    super(nome);
+    this.certificado = certificado;
+  }
+
+  public ArbitroDto() {}
+
+  public boolean isCertificado() {
+    return certificado;
+  }
+
+  public void setCertificado(boolean certificado) {
+    this.certificado = certificado;
+  }
 }
-

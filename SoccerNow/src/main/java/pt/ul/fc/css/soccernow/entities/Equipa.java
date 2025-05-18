@@ -29,7 +29,7 @@ public class Equipa implements IEquipa {
       inverseJoinColumns = @JoinColumn(name = "jogador_id"))
   private List<Jogador> jogadores = new ArrayList<>();
 
-  @OneToOne(cascade = CascadeType.ALL)
+  @OneToOne(mappedBy = "equipa", cascade = CascadeType.ALL)
   private Titular equipaInicial;
 
   /*

@@ -1,5 +1,6 @@
 package pt.ul.fc.css.soccernow.dto;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class EquipaDto {
@@ -11,7 +12,9 @@ public class EquipaDto {
   // private List<JogoDto> historicoJogos;
   // private List<ConquistaDto> conquistas;
 
-  public EquipaDto() {}
+  public EquipaDto() {
+    this.jogadores = new ArrayList<>();
+  }
 
   public EquipaDto(String nome, List<JogadorDto> jogadores) {
     this.nome = nome;

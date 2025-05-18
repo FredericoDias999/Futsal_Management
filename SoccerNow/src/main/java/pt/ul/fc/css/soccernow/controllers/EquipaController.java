@@ -1,5 +1,7 @@
 package pt.ul.fc.css.soccernow.controllers;
 
+import io.swagger.annotations.ApiOperation;
+import java.net.URI;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -29,7 +31,10 @@ public class EquipaController {
   public ResponseEntity<EquipaDto> criarEquipa(@RequestBody EquipaDto equipaDto) {
     EquipaDto novaEquipa = equipaHandler.criarEquipa(equipaDto.getNome(), equipaDto.getJogadores());
 
-    return novaEquipa != null ? ResponseEntity.ok(novaEquipa) : ResponseEntity.badRequest().build();
+    return novaEquipa != null
+        ? ResponseEntity.created(URI.create("/api/equipas/equipa" + novaEquipa.getId()))
+            .body(novaEquipa)
+        : ResponseEntity.badRequest().build();
   }
 
   @PutMapping("/equipa/{id}")
@@ -42,6 +47,12 @@ public class EquipaController {
     return equipaAtualizada != null
         ? ResponseEntity.ok(equipaAtualizada)
         : ResponseEntity.badRequest().build();
+  }
+
+  @GetMapping
+  @ApiOperation(value = "Get all equipas", notes = "Returns a list of all equipas.")
+  public ResponseEntity<List<EquipaDto>> getAllEquipas() {
+    return ResponseEntity.ok(equipaHandler.getAll());
   }
 
   @GetMapping("/equipa/nome/{nome}")

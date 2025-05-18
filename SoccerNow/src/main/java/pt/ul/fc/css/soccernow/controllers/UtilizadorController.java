@@ -1,5 +1,6 @@
 package pt.ul.fc.css.soccernow.controllers;
 
+import java.net.URI;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -90,7 +91,9 @@ public class UtilizadorController {
     UtilizadorDto registeredUser = utilizadorHandler.registarUtilizador(userDto);
 
     return registeredUser != null
-        ? ResponseEntity.ok(registeredUser)
+        ? ResponseEntity.created(
+                URI.create("/api/utilizadores/utilizador" + registeredUser.getId()))
+            .body(registeredUser)
         : ResponseEntity.badRequest().build();
   }
 
@@ -99,7 +102,8 @@ public class UtilizadorController {
     JogadorDto registeredUser = utilizadorHandler.registarJogador(jDto);
 
     return registeredUser != null
-        ? ResponseEntity.ok(registeredUser)
+        ? ResponseEntity.created(URI.create("/api/utilizadores/jogador" + registeredUser.getId()))
+            .body(registeredUser)
         : ResponseEntity.badRequest().build();
   }
 
@@ -108,7 +112,8 @@ public class UtilizadorController {
     ArbitroDto registeredUser = utilizadorHandler.registarArbitro(refDto);
 
     return registeredUser != null
-        ? ResponseEntity.ok(registeredUser)
+        ? ResponseEntity.created(URI.create("/api/utilizadores/arbitro" + registeredUser.getId()))
+            .body(registeredUser)
         : ResponseEntity.badRequest().build();
   }
 

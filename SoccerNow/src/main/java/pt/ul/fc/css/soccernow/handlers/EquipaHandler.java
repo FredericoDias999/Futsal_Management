@@ -121,4 +121,9 @@ public class EquipaHandler {
     jogador.setPosition(jogadorDto.getPosition());
     return jogador;
   }
+
+  public List<EquipaDto> getAll() {
+    List<Equipa> equipas = equipaRepository.findAll();
+    return equipas.stream().map(this::toDto).toList();
+  }
 }
