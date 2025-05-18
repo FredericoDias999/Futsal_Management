@@ -15,15 +15,15 @@ import org.springframework.web.bind.annotation.RestController;
 import pt.ul.fc.css.soccernow.dto.ArbitroDto;
 import pt.ul.fc.css.soccernow.dto.JogadorDto;
 import pt.ul.fc.css.soccernow.dto.UtilizadorDto;
-import pt.ul.fc.css.soccernow.handlers.Utilizador_Handler;
+import pt.ul.fc.css.soccernow.handlers.UtilizadorHandler;
 
 @RestController
 @RequestMapping("/api/utilizadores")
 public class UtilizadorController {
 
-  @Autowired private final Utilizador_Handler utilizadorHandler;
+  @Autowired private final UtilizadorHandler utilizadorHandler;
 
-  public UtilizadorController(Utilizador_Handler utilizadorHandler) {
+  public UtilizadorController(UtilizadorHandler utilizadorHandler) {
     this.utilizadorHandler = utilizadorHandler;
   }
 

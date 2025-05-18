@@ -15,13 +15,13 @@ import pt.ul.fc.css.soccernow.repositories.EquipaRepository;
 import pt.ul.fc.css.soccernow.repositories.JogadorRepository;
 
 @Service
-public class Equipa_Handler {
+public class EquipaHandler {
 
   @Autowired private EquipaRepository equipaRepository;
 
   @Autowired private JogadorRepository jogadorRepository;
 
-  @Autowired private Utilizador_Handler utilizadorHandler;
+  @Autowired private UtilizadorHandler utilizadorHandler;
 
   // Método para criar uma nova equipa
   public EquipaDto criarEquipa(String nome, List<JogadorDto> jogadores) {

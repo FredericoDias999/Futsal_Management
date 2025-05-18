@@ -16,7 +16,7 @@ import pt.ul.fc.css.soccernow.repositories.JogadorRepository;
 import pt.ul.fc.css.soccernow.repositories.UtilizadorRepository;
 
 @Service
-public class Utilizador_Handler {
+public class UtilizadorHandler {
 
   @Autowired private UtilizadorRepository utilizadorRepository;
   @Autowired private ArbitroRepository arbitroRepository;

@@ -19,11 +19,11 @@ public class Jogo {
 
   @OneToOne
   @JoinColumn(name = "equipa_casa_id", referencedColumnName = "id")
-  private Titular equipaCasa;
+  private Equipa equipaCasa;
 
   @OneToOne
   @JoinColumn(name = "equipa_fora_id", referencedColumnName = "id")
-  private Titular equipaFora;
+  private Equipa equipaFora;
 
   @ManyToOne
   @JoinColumn(name = "arbitro_principal_id")
@@ -59,19 +59,19 @@ public class Jogo {
     this.date = date;
   }
 
-  public Titular getEquipaCasa() {
+  public Equipa getEquipaCasa() {
     return equipaCasa;
   }
 
-  public void setEquipaCasa(Titular equipaCasa) {
+  public void setEquipaCasa(Equipa equipaCasa) {
     this.equipaCasa = equipaCasa;
   }
 
-  public Titular getEquipaFora() {
+  public Equipa getEquipaFora() {
     return equipaFora;
   }
 
-  public void setEquipaFora(Titular equipaFora) {
+  public void setEquipaFora(Equipa equipaFora) {
     this.equipaFora = equipaFora;
   }
 

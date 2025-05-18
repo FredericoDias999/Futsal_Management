@@ -17,7 +17,7 @@ public class JogoHandler extends BaseHandler<Jogo, JogoDto> {
 
   @Autowired private ArbitroRepository arbitroRepository;
 
-  @Autowired private EquipaRepository TitularRepository; // mudar para equipaDeJogoRepositpory
+  @Autowired private EquipaRepository EquipaRepository;
 
   public JogoHandler(JogoRepository jogoRepository) {
     this.jogoRepository = jogoRepository;
@@ -44,26 +44,21 @@ public class JogoHandler extends BaseHandler<Jogo, JogoDto> {
             .findById(dto.getArbitroPrincipalId())
             .orElseThrow(() -> new IllegalArgumentException("Árbitro principal não encontrado"));
 
-    /*
-    EquipaDeJogo equipaA = TitularRepository.findById(dto.getEquipaA().getId())
-        .orElseThrow(() -> new IllegalArgumentException("Equipa A não encontrada"));
+    Equipa equipaCasa =
+        EquipaRepository.findById(dto.getEquipaCasaId())
+            .orElseThrow(() -> new IllegalArgumentException("Equipa A não encontrada"));
 
-    EquipaDeJogo equipaB = TitularRepository.findById(dto.getEquipaB().getId())
-        .orElseThrow(() -> new IllegalArgumentException("Equipa B não encontrada"));
-    */
+    Equipa equipaFora =
+        EquipaRepository.findById(dto.getEquipaForaId())
+            .orElseThrow(() -> new IllegalArgumentException("Equipa B não encontrada"));
 
     jogo.setDate(dto.getDate());
 
-    /*
-    jogo.setEquipaA(new EquipaDeJogo(dto.getEquipaA().getId()));
-    jogo.setEquipaB(new EquipaDeJogo(dto.getEquipaB().getId()));
-     */
-
     jogo.setArbitroPrincipal(arbitroPrincipal);
-    /*
-    jogo.setEquipaA(equipaA);
-    jogo.setEquipaB(equipaB);
-    */
+
+    jogo.setEquipaCasa(equipaCasa);
+    jogo.setEquipaFora(equipaFora);
+
     List<Arbitro> arbitros =
         dto.getArbitrosIds().stream()
             .map(
@@ -89,6 +84,8 @@ public class JogoHandler extends BaseHandler<Jogo, JogoDto> {
   protected void updateEntityFields(Jogo jogo, JogoDto dto) {
     jogo.setDate(dto.getDate());
 
+    jogo.setAmigavel(dto.isAmigavel());
+
     Arbitro arbitroPrincipal =
         arbitroRepository
             .findById(dto.getArbitroPrincipalId())
@@ -106,14 +103,14 @@ public class JogoHandler extends BaseHandler<Jogo, JogoDto> {
             .collect(Collectors.toList());
     jogo.setArbitros(arbitros);
 
-    /*
-    EquipaDeJogo equipaA = TitularRepository.findById(dto.getEquipaA().getId())
-        .orElseThrow(() -> new IllegalArgumentException("Equipa A não encontrada"));
-    EquipaDeJogo equipaB = TitularRepository.findById(dto.getEquipaB().getId())
-        .orElseThrow(() -> new IllegalArgumentException("Equipa B não encontrada"));
+    Equipa equipaCasa =
+        EquipaRepository.findById(dto.getEquipaCasaId())
+            .orElseThrow(() -> new IllegalArgumentException("Equipa Casa não encontrada"));
+    Equipa equipaFora =
+        EquipaRepository.findById(dto.getEquipaForaId())
+            .orElseThrow(() -> new IllegalArgumentException("Equipa Fora não encontrada"));
 
-    jogo.setEquipaA(equipaA);
-    jogo.setEquipaB(equipaB);
-    */
+    jogo.setEquipaCasa(equipaCasa);
+    jogo.setEquipaFora(equipaFora);
   }
 }

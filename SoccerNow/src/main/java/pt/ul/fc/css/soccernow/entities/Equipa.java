@@ -39,7 +39,9 @@ public class Equipa implements IEquipa {
   @OneToMany(mappedBy = "equipa", cascade = CascadeType.ALL, orphanRemoval = true)
   private List<Conquista> conquistas;
   */
-  public Equipa() {}
+  public Equipa() {
+    this.jogadores = new ArrayList<>();
+  }
 
   public Equipa(String nome, List<Jogador> jogadores) {
     this.nome = nome;
