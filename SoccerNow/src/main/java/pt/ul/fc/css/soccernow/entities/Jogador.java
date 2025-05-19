@@ -3,6 +3,7 @@ package pt.ul.fc.css.soccernow.entities;
 import jakarta.persistence.*;
 
 @Entity
+@DiscriminatorValue("JOGADOR")
 public class Jogador extends Utilizador {
 
   private boolean is_Gk;

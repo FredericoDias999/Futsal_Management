@@ -11,8 +11,10 @@ import pt.ul.fc.css.soccernow.dto.EquipaDto;
 import pt.ul.fc.css.soccernow.dto.JogadorDto;
 import pt.ul.fc.css.soccernow.entities.Equipa;
 import pt.ul.fc.css.soccernow.entities.Jogador;
+import pt.ul.fc.css.soccernow.entities.Titular;
 import pt.ul.fc.css.soccernow.repositories.EquipaRepository;
 import pt.ul.fc.css.soccernow.repositories.JogadorRepository;
+import pt.ul.fc.css.soccernow.repositories.JogoRepository;
 
 @Service
 public class EquipaHandler {
@@ -20,6 +22,7 @@ public class EquipaHandler {
   @Autowired private EquipaRepository equipaRepository;
 
   @Autowired private JogadorRepository jogadorRepository;
+  @Autowired private JogoRepository jogoRepository;
 
   @Autowired private UtilizadorHandler utilizadorHandler;
 
@@ -84,7 +87,21 @@ public class EquipaHandler {
 
   // Remover uma equipa por ID
   public void removerEquipa(Long id) {
-    equipaRepository.deleteById(id);
+    Equipa equipa =
+        equipaRepository
+            .findById(id)
+            .orElseThrow(() -> new EntityNotFoundException("Equipa not found"));
+
+    Titular titular = equipa.getEquipaInicial();
+
+    if (titular != null && jogoRepository.existsByTitularCasaOrTitularFora(titular, titular)) {
+      throw new IllegalStateException("This team has participated in games and cannot be deleted.");
+    }
+
+    // Disassociate jogadores
+    equipa.getJogadores().clear();
+
+    equipaRepository.delete(equipa);
   }
 
   // Procurar equipa pelo nome

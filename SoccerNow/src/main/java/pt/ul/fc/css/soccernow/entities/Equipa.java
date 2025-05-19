@@ -27,9 +27,9 @@ public class Equipa implements IEquipa {
       name = "equipa_jogador",
       joinColumns = @JoinColumn(name = "equipa_id"),
       inverseJoinColumns = @JoinColumn(name = "jogador_id"))
-  private List<Jogador> jogadores = new ArrayList<>();
+  private List<Jogador> jogadores;
 
-  @OneToOne(mappedBy = "equipa", cascade = CascadeType.ALL)
+  @OneToOne(mappedBy = "equipa", cascade = CascadeType.ALL, orphanRemoval = true)
   private Titular equipaInicial;
 
   /*
@@ -39,6 +39,7 @@ public class Equipa implements IEquipa {
   @OneToMany(mappedBy = "equipa", cascade = CascadeType.ALL, orphanRemoval = true)
   private List<Conquista> conquistas;
   */
+
   public Equipa() {
     this.jogadores = new ArrayList<>();
   }

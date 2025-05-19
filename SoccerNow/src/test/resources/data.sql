@@ -1,0 +1,98 @@
+-- -----------------------
+-- Utilizadores
+-- -----------------------
+INSERT INTO utilizador (nome, DTYPE, certificado, deleted) VALUES ('João Arbitro', 'ARBITRO', TRUE, FALSE);
+
+INSERT INTO utilizador (nome, DTYPE, is_gk, deleted) VALUES
+                                                ('Pedro GK', 'JOGADOR', TRUE, FALSE),
+                                                ('Carlos Jogador1', 'JOGADOR', FALSE, FALSE),
+                                                ('Rui Jogador2', 'JOGADOR', FALSE, FALSE);
+
+-- -----------------------
+-- Equipas
+-- -----------------------
+INSERT INTO equipa (nome) VALUES ('Benfica'), ('Sporting');
+
+-- -----------------------
+-- Equipa_Jogador mapping
+-- -----------------------
+INSERT INTO equipa_jogador (equipa_id, jogador_id) VALUES
+                                                       ((SELECT id FROM equipa WHERE nome = 'Benfica'), (SELECT id FROM utilizador WHERE nome = 'Pedro GK')),
+                                                       ((SELECT id FROM equipa WHERE nome = 'Benfica'), (SELECT id FROM utilizador WHERE nome = 'Carlos Jogador1')),
+                                                       ((SELECT id FROM equipa WHERE nome = 'Sporting'), (SELECT id FROM utilizador WHERE nome = 'Pedro GK')),
+                                                       ((SELECT id FROM equipa WHERE nome = 'Sporting'), (SELECT id FROM utilizador WHERE nome = 'Rui Jogador2'));
+
+-- -----------------------
+-- Titulares
+-- -----------------------
+INSERT INTO titular (id_equipa, gk_id) VALUES
+                                           ((SELECT id FROM equipa WHERE nome = 'Benfica'), (SELECT id FROM utilizador WHERE nome = 'Pedro GK')),
+                                           ((SELECT id FROM equipa WHERE nome = 'Sporting'), (SELECT id FROM utilizador WHERE nome = 'Pedro GK'));
+
+-- -----------------------
+-- Titular_Jogadores mapping
+-- -----------------------
+INSERT INTO titular_jogadores (titular_id, jogador_id) VALUES
+                                                           (
+                                                               (SELECT t.id FROM titular t JOIN equipa e ON t.id_equipa = e.id WHERE e.nome = 'Benfica'),
+                                                               (SELECT id FROM utilizador WHERE nome = 'Carlos Jogador1')
+                                                           ),
+                                                           (
+                                                               (SELECT t.id FROM titular t JOIN equipa e ON t.id_equipa = e.id WHERE e.nome = 'Benfica'),
+                                                               (SELECT id FROM utilizador WHERE nome = 'Pedro GK')
+                                                           ),
+                                                           (
+                                                               (SELECT t.id FROM titular t JOIN equipa e ON t.id_equipa = e.id WHERE e.nome = 'Sporting'),
+                                                               (SELECT id FROM utilizador WHERE nome = 'Rui Jogador2')
+                                                           ),
+                                                           (
+                                                               (SELECT t.id FROM titular t JOIN equipa e ON t.id_equipa = e.id WHERE e.nome = 'Sporting'),
+                                                               (SELECT id FROM utilizador WHERE nome = 'Pedro GK')
+                                                           );
+
+-- -----------------------
+-- Jogo
+-- -----------------------
+INSERT INTO jogo (date, is_amigavel, titular_casa_id, titular_fora_id, arbitro_principal_id) VALUES
+    (
+                CURRENT_DATE,
+                FALSE,
+                (SELECT t.id FROM titular t JOIN equipa e ON t.id_equipa = e.id WHERE e.nome = 'Benfica'),
+                (SELECT t.id FROM titular t JOIN equipa e ON t.id_equipa = e.id WHERE e.nome = 'Sporting'),
+                (SELECT id FROM utilizador WHERE nome = 'João Arbitro')
+    );
+
+-- -----------------------
+-- Jogo_Arbitros mapping
+-- -----------------------
+INSERT INTO jogo_arbitros (jogo_id, arbitro_id) VALUES
+    (
+        (SELECT j.id FROM jogo j WHERE j.date = CURRENT_DATE),
+        (SELECT id FROM utilizador WHERE nome = 'João Arbitro')
+    );
+
+-- -----------------------
+-- Estatisticas
+-- -----------------------
+INSERT INTO estatisticas (jogo_id, vencedor_id, golos_casa, golos_fora) VALUES
+    (
+        (SELECT j.id FROM jogo j WHERE j.date = CURRENT_DATE),
+        (SELECT t.id FROM titular t JOIN equipa e ON t.id_equipa = e.id WHERE e.nome = 'Benfica'),
+        2,
+        1
+    );
+
+-- -----------------------
+-- Golos
+-- -----------------------
+INSERT INTO golo (minute_scored, jogador_id, estatisticas_id) VALUES
+                                                                  (15, (SELECT id FROM utilizador WHERE nome = 'Carlos Jogador1'), (SELECT id FROM estatisticas)),
+                                                                  (43, (SELECT id FROM utilizador WHERE nome = 'Rui Jogador2'), (SELECT id FROM estatisticas)),
+                                                                  (75, (SELECT id FROM utilizador WHERE nome = 'Carlos Jogador1'), (SELECT id FROM estatisticas));
+
+-- -----------------------
+-- Cartoes
+-- -----------------------
+INSERT INTO cartao (cartao_tipo, jogador_id, estatisticas_id) VALUES
+                                                                  ('AMARELO', (SELECT id FROM utilizador WHERE nome = 'Carlos Jogador1'), (SELECT id FROM estatisticas)),
+                                                                  ('VERMELHO', (SELECT id FROM utilizador WHERE nome = 'Rui Jogador2'), (SELECT id FROM estatisticas));

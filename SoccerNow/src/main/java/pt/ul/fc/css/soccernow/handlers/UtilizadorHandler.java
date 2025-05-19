@@ -8,12 +8,8 @@ import org.springframework.transaction.annotation.Transactional;
 import pt.ul.fc.css.soccernow.dto.ArbitroDto;
 import pt.ul.fc.css.soccernow.dto.JogadorDto;
 import pt.ul.fc.css.soccernow.dto.UtilizadorDto;
-import pt.ul.fc.css.soccernow.entities.Arbitro;
-import pt.ul.fc.css.soccernow.entities.Jogador;
-import pt.ul.fc.css.soccernow.entities.Utilizador;
-import pt.ul.fc.css.soccernow.repositories.ArbitroRepository;
-import pt.ul.fc.css.soccernow.repositories.JogadorRepository;
-import pt.ul.fc.css.soccernow.repositories.UtilizadorRepository;
+import pt.ul.fc.css.soccernow.entities.*;
+import pt.ul.fc.css.soccernow.repositories.*;
 
 @Service
 public class UtilizadorHandler {
@@ -21,6 +17,11 @@ public class UtilizadorHandler {
   @Autowired private UtilizadorRepository utilizadorRepository;
   @Autowired private ArbitroRepository arbitroRepository;
   @Autowired private JogadorRepository jogadorRepository;
+
+  @Autowired private CartaoRepository cartaoRepository;
+  @Autowired private GoloRepository goloRepository;
+  @Autowired private EquipaRepository equipaRepository;
+  @Autowired private TitularRepository titularRepository;
 
   public List<UtilizadorDto> getAllUsers() {
     List<Utilizador> customers = utilizadorRepository.findAll();
@@ -91,64 +92,72 @@ public class UtilizadorHandler {
     return null;
   }
 
-  public UtilizadorDto removeUtilizador(Long pkid) {
-    Optional<Utilizador> userOpt = utilizadorRepository.findById(pkid);
+  @Transactional
+  public UtilizadorDto removeUtilizador(Long id) {
+    Optional<Utilizador> userOpt = utilizadorRepository.findById(id);
     if (userOpt.isPresent()) {
-      UtilizadorDto dto = mapToDto(userOpt.get());
-      utilizadorRepository.deleteById(pkid);
-      return dto;
+      Utilizador utilizador = userOpt.get();
+      utilizador.setDeleted(true); // Soft delete
+      utilizadorRepository.save(utilizador);
+      return mapToDto(utilizador);
     }
     return null;
   }
 
-  public JogadorDto removeJogador(Long pkid) {
-    Optional<Jogador> userOpt = jogadorRepository.findById(pkid);
+  @Transactional
+  public JogadorDto removeJogador(Long id) {
+    Optional<Jogador> userOpt = jogadorRepository.findById(id);
     if (userOpt.isPresent()) {
-      JogadorDto dto = mapToDtoP(userOpt.get());
-      utilizadorRepository.deleteById(pkid);
-      return dto;
+      Jogador jogador = userOpt.get();
+      jogador.setDeleted(true); // Soft delete
+      jogadorRepository.save(jogador);
+      return mapToDtoP(jogador);
     }
     return null;
   }
 
-  public ArbitroDto removeArbitro(Long pkid) {
-    Optional<Arbitro> userOpt = arbitroRepository.findById(pkid);
+  @Transactional
+  public ArbitroDto removeArbitro(Long id) {
+    Optional<Arbitro> userOpt = arbitroRepository.findById(id);
     if (userOpt.isPresent()) {
-      ArbitroDto dto = mapToDtoA(userOpt.get());
-      utilizadorRepository.deleteById(pkid);
-      return dto;
+      Arbitro arbitro = userOpt.get();
+      arbitro.setDeleted(true); // Soft delete
+      arbitroRepository.save(arbitro);
+      return mapToDtoA(arbitro);
     }
     return null;
   }
 
-  public UtilizadorDto searchUtilizador(Long pkid) {
-    Optional<Utilizador> userOpt = utilizadorRepository.findById(pkid);
+  public UtilizadorDto searchUtilizador(Long id) {
+    Optional<Utilizador> userOpt = utilizadorRepository.findById(id);
     return userOpt.isEmpty() ? null : mapToDto(userOpt.get());
   }
 
-  public JogadorDto searchPlayer(Long pkid) {
-    Optional<Jogador> userOpt = jogadorRepository.findById(pkid);
+  public JogadorDto searchPlayer(Long id) {
+    Optional<Jogador> userOpt = jogadorRepository.findById(id);
     return userOpt.isEmpty() ? null : mapToDtoP(userOpt.get());
   }
 
-  public ArbitroDto searchArbitro(Long pkid) {
-    Optional<Arbitro> userOpt = arbitroRepository.findById(pkid);
+  public ArbitroDto searchArbitro(Long id) {
+    Optional<Arbitro> userOpt = arbitroRepository.findById(id);
     return userOpt.isEmpty() ? null : mapToDtoA(userOpt.get());
   }
 
   public UtilizadorDto mapToDto(Utilizador utilizador) {
-    UtilizadorDto UtilizadorDto = new UtilizadorDto();
-    UtilizadorDto.setId(utilizador.getId());
-    UtilizadorDto.setNome(utilizador.getNome());
-    return UtilizadorDto;
+    UtilizadorDto utilizadorDto = new UtilizadorDto();
+    utilizadorDto.setId(utilizador.getId());
+    utilizadorDto.setNome(utilizador.getNome());
+    utilizadorDto.setDeleted(utilizador.isDeleted());
+    return utilizadorDto;
   }
 
   public JogadorDto mapToDtoP(Jogador jogador) {
-    JogadorDto JogadorDto = new JogadorDto();
-    JogadorDto.setId(jogador.getId());
-    JogadorDto.setNome(jogador.getNome());
-    JogadorDto.setPosition(jogador.getPosition());
-    return JogadorDto;
+    JogadorDto jogadorDto = new JogadorDto();
+    jogadorDto.setId(jogador.getId());
+    jogadorDto.setNome(jogador.getNome());
+    jogadorDto.setPosition(jogador.getPosition());
+    jogadorDto.setDeleted(jogador.isDeleted());
+    return jogadorDto;
   }
 
   public ArbitroDto mapToDtoA(Arbitro arbitro) {
@@ -156,6 +165,7 @@ public class UtilizadorHandler {
     arbitroDto.setId(arbitro.getId());
     arbitroDto.setNome(arbitro.getNome());
     arbitroDto.setCertificado(arbitro.isCertificado());
+    arbitroDto.setDeleted(arbitro.isDeleted());
     return arbitroDto;
   }
 }

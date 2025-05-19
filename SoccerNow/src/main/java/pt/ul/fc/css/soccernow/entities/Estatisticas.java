@@ -1,6 +1,7 @@
 package pt.ul.fc.css.soccernow.entities;
 
 import jakarta.persistence.*;
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -26,6 +27,11 @@ public class Estatisticas {
 
   private int golosCasa;
   private int golosFora;
+
+  public Estatisticas() {
+    this.cartoes = new ArrayList<>();
+    this.golos = new ArrayList<>();
+  }
 
   public Long getId() {
     return id;
@@ -57,6 +63,10 @@ public class Estatisticas {
 
   public void setCartoes(List<Cartao> cartoes) {
     this.cartoes = cartoes;
+  }
+
+  public boolean addCartao(Cartao cartao) {
+    return cartoes.add(cartao);
   }
 
   public Titular getVencedor() {

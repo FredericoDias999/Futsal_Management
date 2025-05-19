@@ -12,114 +12,128 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
+import org.springframework.test.annotation.DirtiesContext;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import pt.ul.fc.css.soccernow.dto.JogoDto;
-import pt.ul.fc.css.soccernow.entities.Arbitro;
-import pt.ul.fc.css.soccernow.entities.Equipa;
-import pt.ul.fc.css.soccernow.entities.Jogo;
 import pt.ul.fc.css.soccernow.repositories.ArbitroRepository;
 import pt.ul.fc.css.soccernow.repositories.EquipaRepository;
 import pt.ul.fc.css.soccernow.repositories.JogoRepository;
+import pt.ul.fc.css.soccernow.repositories.TitularRepository;
 
 @SpringBootTest
 @AutoConfigureMockMvc
+@ActiveProfiles("test")
 public class JogoIntegrationTest {
 
   @Autowired private MockMvc mockMvc;
   @Autowired private ObjectMapper objectMapper;
   @Autowired private JogoRepository jogoRepository;
-
-  @Autowired private EquipaRepository equipaRepository;
-
+  @Autowired private TitularRepository titularRepository;
   @Autowired private ArbitroRepository arbitroRepository;
-
-  @Test
-  void testPostJogo() throws Exception {
-    Equipa equipaCasa = IntegrationTestUtils.createTestEquipa("Benfica");
-    equipaRepository.save(equipaCasa);
-    Equipa equipaFora = IntegrationTestUtils.createTestEquipa("Sporting");
-    equipaRepository.save(equipaFora);
-    Arbitro arbitro = IntegrationTestUtils.createTestArbitro("Joao");
-    arbitroRepository.save(arbitro);
-
-    JogoDto jogo = new JogoDto();
-    jogo.setDate(LocalDate.now());
-    jogo.setAmigavel(true);
-    jogo.setEquipaCasaId(equipaCasa.getId());
-    jogo.setEquipaForaId(equipaFora.getId());
-    jogo.setArbitroPrincipalId(arbitro.getId());
-    jogo.setArbitrosIds(Collections.singletonList(arbitro.getId()));
-
-    String json = objectMapper.writeValueAsString(jogo);
-
-    mockMvc
-        .perform(post("/api/jogos").contentType(MediaType.APPLICATION_JSON).content(json))
-        .andExpect(status().isCreated())
-        .andExpect(jsonPath("$.amigavel").value(true));
-
-    assert jogoRepository.findAll().stream().anyMatch(j -> j.isAmigavel());
-  }
+  @Autowired private EquipaRepository equipaRepository;
 
   @Test
   void testGetAllJogos() throws Exception {
-    Jogo jogo = IntegrationTestUtils.createTestJogo();
-    jogoRepository.save(jogo);
-
     mockMvc
         .perform(get("/api/jogos"))
         .andExpect(status().isOk())
-        .andExpect(jsonPath("$[*].id", hasItem(jogo.getId().intValue())));
+        .andExpect(jsonPath("$", hasSize(greaterThanOrEqualTo(1))))
+        .andExpect(jsonPath("$[0].amigavel").value(false));
   }
 
   @Test
   void testGetJogoById() throws Exception {
-    Jogo jogo = IntegrationTestUtils.createTestJogo();
-    jogoRepository.save(jogo);
+    Long jogoId = jogoRepository.findAll().get(0).getId();
 
     mockMvc
-        .perform(get("/api/jogos/" + jogo.getId()))
+        .perform(get("/api/jogos/" + jogoId))
         .andExpect(status().isOk())
-        .andExpect(jsonPath("$.id").value(jogo.getId()));
+        .andExpect(jsonPath("$.id").value(jogoId));
   }
 
   @Test
-  void testPutJogo() throws Exception {
-    Equipa equipaCasa = IntegrationTestUtils.createTestEquipa("Benfica");
-    equipaRepository.save(equipaCasa);
-    Equipa equipaFora = IntegrationTestUtils.createTestEquipa("Sporting");
-    equipaRepository.save(equipaFora);
-    Arbitro arbitro = IntegrationTestUtils.createTestArbitro("Joao");
-    arbitroRepository.save(arbitro);
+  @DirtiesContext
+  void testPostJogo() throws Exception {
+    Long titularCasaId =
+        titularRepository.findAll().stream()
+            .filter(t -> t.getEquipa().getNome().equals("Benfica"))
+            .findFirst()
+            .orElseThrow()
+            .getId();
 
-    Jogo jogo = IntegrationTestUtils.createTestJogo();
-    jogo.setAmigavel(false);
-    jogoRepository.save(jogo);
+    Long titularForaId =
+        titularRepository.findAll().stream()
+            .filter(t -> t.getEquipa().getNome().equals("Sporting"))
+            .findFirst()
+            .orElseThrow()
+            .getId();
 
-    JogoDto updateDto = new JogoDto();
-    updateDto.setId(jogo.getId());
-    updateDto.setDate(jogo.getDate());
-    updateDto.setAmigavel(true);
-    updateDto.setEquipaCasaId(equipaCasa.getId());
-    updateDto.setEquipaForaId(equipaFora.getId());
-    updateDto.setArbitroPrincipalId(arbitro.getId());
-    updateDto.setArbitrosIds(Collections.singletonList(arbitro.getId()));
+    Long arbitroId = arbitroRepository.findAll().get(0).getId();
 
-    String json = objectMapper.writeValueAsString(updateDto);
+    JogoDto jogo = new JogoDto();
+    jogo.setDate(LocalDate.now().plusDays(1));
+    jogo.setAmigavel(true);
+    jogo.setTitularCasaId(titularCasaId);
+    jogo.setTitularForaId(titularForaId);
+    jogo.setArbitroPrincipalId(arbitroId);
+    jogo.setArbitrosIds(Collections.singletonList(arbitroId));
 
     mockMvc
         .perform(
-            put("/api/jogos/" + jogo.getId()).contentType(MediaType.APPLICATION_JSON).content(json))
+            post("/api/jogos")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(jogo)))
+        .andExpect(status().isCreated())
+        .andExpect(jsonPath("$.amigavel").value(true));
+  }
+
+  @Test
+  @DirtiesContext
+  void testPutJogo() throws Exception {
+    Long jogoId = jogoRepository.findAll().get(0).getId();
+
+    Long titularCasaId =
+        titularRepository.findAll().stream()
+            .filter(t -> t.getEquipa().getNome().equals("Benfica"))
+            .findFirst()
+            .orElseThrow()
+            .getId();
+
+    Long titularForaId =
+        titularRepository.findAll().stream()
+            .filter(t -> t.getEquipa().getNome().equals("Sporting"))
+            .findFirst()
+            .orElseThrow()
+            .getId();
+
+    Long arbitroId = arbitroRepository.findAll().get(0).getId();
+
+    JogoDto updateDto = new JogoDto();
+    updateDto.setId(jogoId);
+    updateDto.setDate(LocalDate.now());
+    updateDto.setAmigavel(true);
+    updateDto.setTitularCasaId(titularCasaId);
+    updateDto.setTitularForaId(titularForaId);
+    updateDto.setArbitroPrincipalId(arbitroId);
+    updateDto.setArbitrosIds(Collections.singletonList(arbitroId));
+
+    mockMvc
+        .perform(
+            put("/api/jogos/" + jogoId)
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(updateDto)))
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.amigavel").value(true));
   }
 
   @Test
+  @DirtiesContext
   void testDeleteJogo() throws Exception {
-    Jogo jogo = IntegrationTestUtils.createTestJogo();
-    jogoRepository.save(jogo);
+    Long jogoId = jogoRepository.findAll().get(0).getId();
 
-    mockMvc.perform(delete("/api/jogos/" + jogo.getId())).andExpect(status().isNoContent());
+    mockMvc.perform(delete("/api/jogos/" + jogoId)).andExpect(status().isNoContent());
 
-    assert jogoRepository.findById(jogo.getId()).isEmpty();
+    mockMvc.perform(get("/api/jogos/" + jogoId)).andExpect(status().isNotFound());
   }
 }

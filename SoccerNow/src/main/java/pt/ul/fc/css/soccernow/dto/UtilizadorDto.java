@@ -6,6 +6,8 @@ public class UtilizadorDto {
 
   private String nome;
 
+  private boolean deleted;
+
   public UtilizadorDto(String nome) {
     this.nome = nome;
   }
@@ -26,5 +28,13 @@ public class UtilizadorDto {
 
   public void setId(Long id) {
     this.id = id;
+  }
+
+  public boolean isDeleted() {
+    return deleted;
+  }
+
+  public void setDeleted(boolean deleted) {
+    this.deleted = deleted;
   }
 }

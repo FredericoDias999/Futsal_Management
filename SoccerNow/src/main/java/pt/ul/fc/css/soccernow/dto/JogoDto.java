@@ -9,8 +9,8 @@ public class JogoDto {
   private Long id;
   private LocalDate date;
   private boolean isAmigavel;
-  private Long equipaCasaId;
-  private Long equipaForaId;
+  private Long titularCasaId;
+  private Long titularForaId;
   private Long arbitroPrincipalId;
   private List<Long> arbitrosIds;
   private Long estatisticasId;
@@ -22,7 +22,11 @@ public class JogoDto {
     dto.setId(jogo.getId());
     dto.setDate(jogo.getDate());
     dto.setAmigavel(jogo.isAmigavel());
-
+    dto.setTitularCasaId(jogo.getTitularCasa().getId());
+    dto.setTitularForaId(jogo.getTitularFora().getId());
+    dto.setArbitroPrincipalId(jogo.getArbitroPrincipal().getId());
+    // dto.setArbitrosIds(jogo.getArbitros()); mapear arbitros to arbitors ID
+    dto.setEstatisticasId(jogo.getEstatisticas().getId());
     return dto;
   }
 
@@ -56,20 +60,20 @@ public class JogoDto {
     isAmigavel = amigavel;
   }
 
-  public Long getEquipaCasaId() {
-    return equipaCasaId;
+  public Long getTitularCasaId() {
+    return titularCasaId;
   }
 
-  public void setEquipaCasaId(Long equipaCasaId) {
-    this.equipaCasaId = equipaCasaId;
+  public void setTitularCasaId(Long titularCasaId) {
+    this.titularCasaId = titularCasaId;
   }
 
-  public Long getEquipaForaId() {
-    return equipaForaId;
+  public Long getTitularForaId() {
+    return titularForaId;
   }
 
-  public void setEquipaForaId(Long equipaForaId) {
-    this.equipaForaId = equipaForaId;
+  public void setTitularForaId(Long titularForaId) {
+    this.titularForaId = titularForaId;
   }
 
   public Long getArbitroPrincipalId() {

@@ -3,9 +3,10 @@ package pt.ul.fc.css.soccernow.entities;
 import jakarta.persistence.*;
 
 @Entity
+@DiscriminatorValue("ARBITRO")
 public class Arbitro extends Utilizador {
 
-  boolean certificado;
+  private boolean certificado;
 
   public Arbitro(String nome, boolean certificado) {
     super(nome);

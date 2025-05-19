@@ -19,8 +19,7 @@ public class Cartao {
   @JoinColumn(name = "estatisticas_id")
   private Estatisticas estatisticas;
 
-  public Cartao() { // Construtor vazio exigido pelo JPA
-  }
+  public Cartao() {}
 
   @Enumerated(EnumType.STRING)
   public CartaoTipo getCartaoTipo() {

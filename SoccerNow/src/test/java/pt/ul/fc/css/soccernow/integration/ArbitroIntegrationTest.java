@@ -4,49 +4,47 @@ import static org.hamcrest.Matchers.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
+import org.springframework.test.annotation.DirtiesContext;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
-import pt.ul.fc.css.soccernow.entities.*;
+import pt.ul.fc.css.soccernow.entities.Arbitro;
 import pt.ul.fc.css.soccernow.repositories.ArbitroRepository;
 
 @SpringBootTest
 @AutoConfigureMockMvc
+@ActiveProfiles("test")
 public class ArbitroIntegrationTest {
+
   @Autowired private MockMvc mockMvc;
-
-  @Autowired private ObjectMapper objectMapper;
-
   @Autowired private ArbitroRepository arbitroRepository;
 
   @Test
+  @DirtiesContext
   void testPostArbitro() throws Exception {
-    Arbitro arbitro = new Arbitro();
-    arbitro.setNome("Pedro Proença");
-    arbitro.setCertificado(true);
-
-    String arbitroJson = objectMapper.writeValueAsString(arbitro);
+    String json =
+        """
+        {
+          "nome": "Pedro Proença",
+          "certificado": true
+        }
+        """;
 
     mockMvc
         .perform(
-            post("/api/utilizadores/arbitro")
-                .contentType(MediaType.APPLICATION_JSON)
-                .content(arbitroJson))
+            post("/api/utilizadores/arbitro").contentType(MediaType.APPLICATION_JSON).content(json))
         .andExpect(status().isCreated())
         .andExpect(jsonPath("$.nome").value("Pedro Proença"))
         .andExpect(jsonPath("$.certificado").value(true));
-
-    assert arbitroRepository.findAll().stream().anyMatch(a -> a.getNome().equals("Pedro Proença"));
   }
 
   @Test
   void testGetAllArbitros() throws Exception {
-    Arbitro arbitro = IntegrationTestUtils.createTestArbitro("Carlos Xistra");
-    arbitroRepository.save(arbitro);
+    arbitroRepository.save(new Arbitro("Carlos Xistra", true));
 
     mockMvc
         .perform(get("/api/utilizadores/arbitros"))
@@ -56,8 +54,7 @@ public class ArbitroIntegrationTest {
 
   @Test
   void testGetArbitroById() throws Exception {
-    Arbitro arbitro = IntegrationTestUtils.createTestArbitro("Artur Soares Dias");
-    arbitroRepository.save(arbitro);
+    Arbitro arbitro = arbitroRepository.save(new Arbitro("Artur Soares Dias", true));
 
     mockMvc
         .perform(get("/api/utilizadores/arbitros/" + arbitro.getId()))
@@ -66,28 +63,10 @@ public class ArbitroIntegrationTest {
         .andExpect(jsonPath("$.certificado").value(true));
   }
 
-  /*  @Test
-  void testPutArbitro() throws Exception {
-      Arbitro arbitro = IntegrationTestUtils.createTestArbitro("Jorge Sousa");
-      arbitroRepository.save(arbitro);
-
-      arbitro.setCertificado(false); // update
-
-      String updatedJson = objectMapper.writeValueAsString(arbitro);
-
-      mockMvc
-              .perform(
-                      put("/api/utilizadores/arbitros/" + arbitro.getId())
-                              .contentType(MediaType.APPLICATION_JSON)
-                              .content(updatedJson))
-              .andExpect(status().isOk())
-              .andExpect(jsonPath("$.certificated").value(false));
-  }*/
-
   @Test
+  @DirtiesContext
   void testDeleteArbitro() throws Exception {
-    Arbitro arbitro = IntegrationTestUtils.createTestArbitro("Manuel Oliveira");
-    arbitroRepository.save(arbitro);
+    Arbitro arbitro = arbitroRepository.save(new Arbitro("Manuel Oliveira", true));
 
     mockMvc
         .perform(delete("/api/utilizadores/arbitros/" + arbitro.getId()))

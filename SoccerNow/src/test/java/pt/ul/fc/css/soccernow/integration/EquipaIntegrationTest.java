@@ -5,74 +5,51 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
+import org.springframework.test.annotation.DirtiesContext;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import pt.ul.fc.css.soccernow.dto.EquipaDto;
 import pt.ul.fc.css.soccernow.repositories.EquipaRepository;
 
 @SpringBootTest
 @AutoConfigureMockMvc
+@ActiveProfiles("test")
 public class EquipaIntegrationTest {
 
   @Autowired private MockMvc mockMvc;
-
   @Autowired private ObjectMapper objectMapper;
-
   @Autowired private EquipaRepository equipaRepository;
-
-  private Long createdEquipaId;
-
-  @BeforeEach
-  public void setup() {
-    equipaRepository.deleteAll();
-
-    EquipaDto equipa = new EquipaDto();
-    equipa.setNome("Benfica");
-
-    try {
-      String json = objectMapper.writeValueAsString(equipa);
-      String response =
-          mockMvc
-              .perform(
-                  post("/api/equipas/equipa").contentType(MediaType.APPLICATION_JSON).content(json))
-              .andExpect(status().isCreated())
-              .andReturn()
-              .getResponse()
-              .getContentAsString();
-      EquipaDto created = objectMapper.readValue(response, EquipaDto.class);
-      createdEquipaId = created.getId();
-    } catch (Exception e) {
-      throw new RuntimeException(e);
-    }
-  }
 
   @Test
   public void testGetAllEquipas() throws Exception {
     mockMvc
         .perform(get("/api/equipas"))
         .andExpect(status().isOk())
-        .andExpect(jsonPath("$", hasSize(1)))
-        .andExpect(jsonPath("$[0].nome", is("Benfica")));
+        .andExpect(jsonPath("$", hasSize(greaterThanOrEqualTo(2))))
+        .andExpect(jsonPath("$[*].nome", hasItems("Benfica", "Sporting")));
   }
 
   @Test
   public void testGetEquipaById() throws Exception {
+    Long benficaId = equipaRepository.findByNome("Benfica").getId();
+
     mockMvc
-        .perform(get("/api/equipas/equipa/" + createdEquipaId))
+        .perform(get("/api/equipas/equipa/" + benficaId))
         .andExpect(status().isOk())
-        .andExpect(jsonPath("$.id", is(createdEquipaId.intValue())))
+        .andExpect(jsonPath("$.id", is(benficaId.intValue())))
         .andExpect(jsonPath("$.nome", is("Benfica")));
   }
 
   @Test
+  @DirtiesContext
   public void testCreateEquipa() throws Exception {
     EquipaDto newEquipa = new EquipaDto();
-    newEquipa.setNome("Porto");
+    newEquipa.setNome("Braga");
 
     mockMvc
         .perform(
@@ -80,30 +57,35 @@ public class EquipaIntegrationTest {
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(objectMapper.writeValueAsString(newEquipa)))
         .andExpect(status().isCreated())
-        .andExpect(jsonPath("$.nome", is("Porto")));
+        .andExpect(jsonPath("$.nome", is("Braga")));
   }
 
   @Test
+  @DirtiesContext
   public void testUpdateEquipa() throws Exception {
+    Long sportingId = equipaRepository.findByNome("Sporting").getId();
+
     EquipaDto updateDto = new EquipaDto();
-    updateDto.setNome("Sporting");
+    updateDto.setNome("Sporting CP");
 
     mockMvc
         .perform(
-            put("/api/equipas/equipa/" + createdEquipaId)
+            put("/api/equipas/equipa/" + sportingId)
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(objectMapper.writeValueAsString(updateDto)))
         .andExpect(status().isOk())
-        .andExpect(jsonPath("$.id", is(createdEquipaId.intValue())))
-        .andExpect(jsonPath("$.nome", is("Sporting")));
+        .andExpect(jsonPath("$.id", is(sportingId.intValue())))
+        .andExpect(jsonPath("$.nome", is("Sporting CP")));
   }
 
   @Test
-  public void testDeleteEquipa() throws Exception {
-    mockMvc
-        .perform(delete("/api/equipas/equipa/" + createdEquipaId))
-        .andExpect(status().isNoContent());
+  @DirtiesContext
+  public void testDeleteEquipaWithJogoParticipationFails() throws Exception {
+    Long sportingId = equipaRepository.findByNome("Sporting").getId();
 
-    mockMvc.perform(get("/api/equipas/equipa/" + createdEquipaId)).andExpect(status().isNotFound());
+    mockMvc
+        .perform(delete("/api/equipas/equipa/" + sportingId))
+        .andExpect(status().isBadRequest())
+        .andExpect(content().string("This team has participated in games and cannot be deleted."));
   }
 }

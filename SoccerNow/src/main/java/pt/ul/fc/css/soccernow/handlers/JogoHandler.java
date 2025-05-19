@@ -7,8 +7,9 @@ import org.springframework.stereotype.Component;
 import pt.ul.fc.css.soccernow.dto.*;
 import pt.ul.fc.css.soccernow.entities.*;
 import pt.ul.fc.css.soccernow.repositories.ArbitroRepository;
-import pt.ul.fc.css.soccernow.repositories.EquipaRepository;
+import pt.ul.fc.css.soccernow.repositories.EstatisticasRepository;
 import pt.ul.fc.css.soccernow.repositories.JogoRepository;
+import pt.ul.fc.css.soccernow.repositories.TitularRepository;
 
 @Component
 public class JogoHandler extends BaseHandler<Jogo, JogoDto> {
@@ -17,7 +18,9 @@ public class JogoHandler extends BaseHandler<Jogo, JogoDto> {
 
   @Autowired private ArbitroRepository arbitroRepository;
 
-  @Autowired private EquipaRepository EquipaRepository;
+  @Autowired private TitularRepository titularRepository;
+
+  @Autowired private EstatisticasRepository estatisticasRepository;
 
   public JogoHandler(JogoRepository jogoRepository) {
     this.jogoRepository = jogoRepository;
@@ -44,20 +47,25 @@ public class JogoHandler extends BaseHandler<Jogo, JogoDto> {
             .findById(dto.getArbitroPrincipalId())
             .orElseThrow(() -> new IllegalArgumentException("Árbitro principal não encontrado"));
 
-    Equipa equipaCasa =
-        EquipaRepository.findById(dto.getEquipaCasaId())
-            .orElseThrow(() -> new IllegalArgumentException("Equipa A não encontrada"));
+    Titular titularCasa =
+        titularRepository
+            .findById(dto.getTitularCasaId())
+            .orElseThrow(() -> new IllegalArgumentException("Titular casa não encontrada"));
 
-    Equipa equipaFora =
-        EquipaRepository.findById(dto.getEquipaForaId())
-            .orElseThrow(() -> new IllegalArgumentException("Equipa B não encontrada"));
+    Titular titularFora =
+        titularRepository
+            .findById(dto.getTitularForaId())
+            .orElseThrow(() -> new IllegalArgumentException("Titular fora não encontrada"));
+
+    Estatisticas estatisticas = new Estatisticas();
+    jogo.setEstatisticas(estatisticas);
 
     jogo.setDate(dto.getDate());
 
     jogo.setArbitroPrincipal(arbitroPrincipal);
 
-    jogo.setEquipaCasa(equipaCasa);
-    jogo.setEquipaFora(equipaFora);
+    jogo.setTitularCasa(titularCasa);
+    jogo.setTitularFora(titularFora);
 
     List<Arbitro> arbitros =
         dto.getArbitrosIds().stream()
@@ -103,14 +111,16 @@ public class JogoHandler extends BaseHandler<Jogo, JogoDto> {
             .collect(Collectors.toList());
     jogo.setArbitros(arbitros);
 
-    Equipa equipaCasa =
-        EquipaRepository.findById(dto.getEquipaCasaId())
-            .orElseThrow(() -> new IllegalArgumentException("Equipa Casa não encontrada"));
-    Equipa equipaFora =
-        EquipaRepository.findById(dto.getEquipaForaId())
-            .orElseThrow(() -> new IllegalArgumentException("Equipa Fora não encontrada"));
+    Titular equipaCasa =
+        titularRepository
+            .findById(dto.getTitularCasaId())
+            .orElseThrow(() -> new IllegalArgumentException("Titular Casa não encontrada"));
+    Titular titularFora =
+        titularRepository
+            .findById(dto.getTitularForaId())
+            .orElseThrow(() -> new IllegalArgumentException("Titular Fora não encontrada"));
 
-    jogo.setEquipaCasa(equipaCasa);
-    jogo.setEquipaFora(equipaFora);
+    jogo.setTitularCasa(equipaCasa);
+    jogo.setTitularFora(titularFora);
   }
 }

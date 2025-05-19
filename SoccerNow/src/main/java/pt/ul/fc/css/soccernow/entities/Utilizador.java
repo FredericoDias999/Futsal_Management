@@ -1,9 +1,15 @@
 package pt.ul.fc.css.soccernow.entities;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.SQLDelete;
+import org.hibernate.annotations.Where;
 import pt.ul.fc.css.soccernow.entities.Interfaces.U_Utilizador;
 
 @Entity
+@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
+@DiscriminatorColumn(name = "DTYPE")
+@SQLDelete(sql = "UPDATE utilizador SET deleted = true WHERE id = ?")
+@Where(clause = "deleted = false")
 public class Utilizador implements U_Utilizador {
 
   @Id
@@ -12,6 +18,9 @@ public class Utilizador implements U_Utilizador {
 
   @Column(nullable = false)
   private String nome;
+
+  @Column(nullable = false)
+  private boolean deleted = false;
 
   public Utilizador(String nome) {
     this.nome = nome;
@@ -33,5 +42,13 @@ public class Utilizador implements U_Utilizador {
 
   public void setId(Long id) {
     this.id = id;
+  }
+
+  public boolean isDeleted() {
+    return deleted;
+  }
+
+  public void setDeleted(boolean deleted) {
+    this.deleted = deleted;
   }
 }

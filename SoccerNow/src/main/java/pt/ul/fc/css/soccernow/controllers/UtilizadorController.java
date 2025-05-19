@@ -70,7 +70,7 @@ public class UtilizadorController {
 
   @DeleteMapping("/jogadores/{id}")
   public ResponseEntity<UtilizadorDto> deletePlayer(@PathVariable Long id) {
-    UtilizadorDto deletedUser = utilizadorHandler.removeUtilizador(id);
+    UtilizadorDto deletedUser = utilizadorHandler.removeJogador(id);
 
     return deletedUser != null
         ? ResponseEntity.ok(deletedUser)

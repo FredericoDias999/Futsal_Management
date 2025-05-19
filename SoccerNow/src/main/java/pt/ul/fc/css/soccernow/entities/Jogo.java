@@ -17,12 +17,12 @@ public class Jogo {
   private boolean isAmigavel;
 
   @OneToOne
-  @JoinColumn(name = "equipa_casa_id", referencedColumnName = "id")
-  private Equipa equipaCasa;
+  @JoinColumn(name = "titular_casa_id", referencedColumnName = "id")
+  private Titular titularCasa;
 
   @OneToOne
-  @JoinColumn(name = "equipa_fora_id", referencedColumnName = "id")
-  private Equipa equipaFora;
+  @JoinColumn(name = "titular_fora_id", referencedColumnName = "id")
+  private Titular titularFora;
 
   @ManyToOne
   @JoinColumn(name = "arbitro_principal_id")
@@ -35,7 +35,7 @@ public class Jogo {
       inverseJoinColumns = @JoinColumn(name = "arbitro_id"))
   private List<Arbitro> arbitros;
 
-  @OneToOne(mappedBy = "jogo")
+  @OneToOne(mappedBy = "jogo", cascade = CascadeType.ALL, orphanRemoval = true)
   private Estatisticas estatisticas;
 
   public Jogo() {
@@ -58,20 +58,20 @@ public class Jogo {
     this.date = date;
   }
 
-  public Equipa getEquipaCasa() {
-    return equipaCasa;
+  public Titular getTitularCasa() {
+    return titularCasa;
   }
 
-  public void setEquipaCasa(Equipa equipaCasa) {
-    this.equipaCasa = equipaCasa;
+  public void setTitularCasa(Titular titularCasa) {
+    this.titularCasa = titularCasa;
   }
 
-  public Equipa getEquipaFora() {
-    return equipaFora;
+  public Titular getTitularFora() {
+    return titularFora;
   }
 
-  public void setEquipaFora(Equipa equipaFora) {
-    this.equipaFora = equipaFora;
+  public void setTitularFora(Titular titularFora) {
+    this.titularFora = titularFora;
   }
 
   public Arbitro getArbitroPrincipal() {
