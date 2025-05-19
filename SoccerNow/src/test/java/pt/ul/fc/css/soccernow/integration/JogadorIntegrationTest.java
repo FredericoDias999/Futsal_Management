@@ -26,7 +26,7 @@ public class JogadorIntegrationTest {
   @Test
   void testGetJogadorById() throws Exception {
     mockMvc
-        .perform(get("/api/utilizadores/jogadores/3"))
+        .perform(get("/api/jogadores/3"))
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.nome").value("Carlos Jogador1"))
         .andExpect(jsonPath("$.position").value(false));
@@ -35,7 +35,7 @@ public class JogadorIntegrationTest {
   @Test
   void testGetAllJogadores() throws Exception {
     mockMvc
-        .perform(get("/api/utilizadores/jogadores"))
+        .perform(get("/api/jogadores"))
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.[*].nome", hasItems("Pedro GK", "Carlos Jogador1", "Rui Jogador2")));
   }
@@ -53,9 +53,7 @@ public class JogadorIntegrationTest {
 
     mockMvc
         .perform(
-            post("/api/utilizadores/jogador")
-                .contentType(MediaType.APPLICATION_JSON)
-                .content(jogadorJson))
+            post("/api/jogadores").contentType(MediaType.APPLICATION_JSON).content(jogadorJson))
         .andExpect(status().isCreated())
         .andExpect(jsonPath("$.nome").value("Cristiano Ronaldo"))
         .andExpect(jsonPath("$.position").value(false));
@@ -68,7 +66,7 @@ public class JogadorIntegrationTest {
   @Test
   @DirtiesContext
   void testDeleteJogador() throws Exception {
-    mockMvc.perform(delete("/api/utilizadores/jogadores/4")).andExpect(status().isOk());
+    mockMvc.perform(delete("/api/jogadores/4")).andExpect(status().isNoContent());
 
     assert jogadorRepository.findById(4L).isEmpty();
   }

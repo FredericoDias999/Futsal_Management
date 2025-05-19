@@ -8,7 +8,8 @@ public class UtilizadorDto {
 
   private boolean deleted;
 
-  public UtilizadorDto(String nome) {
+  public UtilizadorDto(Long id, String nome) {
+    this.id = id;
     this.nome = nome;
   }
 

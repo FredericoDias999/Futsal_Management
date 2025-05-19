@@ -10,7 +10,7 @@ import pt.ul.fc.css.soccernow.entities.Interfaces.U_Utilizador;
 @DiscriminatorColumn(name = "DTYPE")
 @SQLDelete(sql = "UPDATE utilizador SET deleted = true WHERE id = ?")
 @Where(clause = "deleted = false")
-public class Utilizador implements U_Utilizador {
+public abstract class Utilizador implements U_Utilizador {
 
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)

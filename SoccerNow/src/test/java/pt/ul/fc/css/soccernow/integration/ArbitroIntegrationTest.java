@@ -35,8 +35,7 @@ public class ArbitroIntegrationTest {
         """;
 
     mockMvc
-        .perform(
-            post("/api/utilizadores/arbitro").contentType(MediaType.APPLICATION_JSON).content(json))
+        .perform(post("/api/arbitros").contentType(MediaType.APPLICATION_JSON).content(json))
         .andExpect(status().isCreated())
         .andExpect(jsonPath("$.nome").value("Pedro Proença"))
         .andExpect(jsonPath("$.certificado").value(true));
@@ -47,7 +46,7 @@ public class ArbitroIntegrationTest {
     arbitroRepository.save(new Arbitro("Carlos Xistra", true));
 
     mockMvc
-        .perform(get("/api/utilizadores/arbitros"))
+        .perform(get("/api/arbitros"))
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.[*].nome", hasItem("Carlos Xistra")));
   }
@@ -57,7 +56,7 @@ public class ArbitroIntegrationTest {
     Arbitro arbitro = arbitroRepository.save(new Arbitro("Artur Soares Dias", true));
 
     mockMvc
-        .perform(get("/api/utilizadores/arbitros/" + arbitro.getId()))
+        .perform(get("/api/arbitros/" + arbitro.getId()))
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.nome").value("Artur Soares Dias"))
         .andExpect(jsonPath("$.certificado").value(true));
@@ -68,9 +67,7 @@ public class ArbitroIntegrationTest {
   void testDeleteArbitro() throws Exception {
     Arbitro arbitro = arbitroRepository.save(new Arbitro("Manuel Oliveira", true));
 
-    mockMvc
-        .perform(delete("/api/utilizadores/arbitros/" + arbitro.getId()))
-        .andExpect(status().isOk());
+    mockMvc.perform(delete("/api/arbitros/" + arbitro.getId())).andExpect(status().isNoContent());
 
     assert arbitroRepository.findById(arbitro.getId()).isEmpty();
   }
