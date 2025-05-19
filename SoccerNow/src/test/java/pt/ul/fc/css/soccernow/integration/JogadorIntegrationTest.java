@@ -4,6 +4,7 @@ import static org.hamcrest.Matchers.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -12,6 +13,7 @@ import org.springframework.http.MediaType;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
+import pt.ul.fc.css.soccernow.dto.JogadorDto;
 import pt.ul.fc.css.soccernow.repositories.JogadorRepository;
 
 @SpringBootTest
@@ -20,7 +22,7 @@ import pt.ul.fc.css.soccernow.repositories.JogadorRepository;
 public class JogadorIntegrationTest {
 
   @Autowired private MockMvc mockMvc;
-
+  @Autowired private ObjectMapper objectMapper;
   @Autowired private JogadorRepository jogadorRepository;
 
   @Test
@@ -61,7 +63,24 @@ public class JogadorIntegrationTest {
 
   @Test
   @DirtiesContext
-  void testPutJogador() throws Exception {}
+  void testPutJogador() throws Exception {
+
+    Long jogadorId = jogadorRepository.findAll().get(0).getId();
+
+    JogadorDto updateDto = new JogadorDto();
+    updateDto.setId(jogadorId);
+    updateDto.setNome("Artur");
+    updateDto.setPosition(true);
+
+    mockMvc
+        .perform(
+            put("/api/jogadores/" + jogadorId)
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(updateDto)))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.position").value(true))
+        .andExpect(jsonPath("$.nome").value("Artur"));
+  }
 
   @Test
   @DirtiesContext
