@@ -1,6 +1,7 @@
 package pt.ul.fc.css.soccernow.handlers;
 
 import java.util.*;
+import java.util.stream.Collectors;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import pt.ul.fc.css.soccernow.dto.CampeonatoPontosDto;
@@ -41,7 +42,7 @@ public class CampeonatoPontosHandler extends BaseHandler<CampeonatoPontos, Campe
     CampeonatoPontos campeonato = new CampeonatoPontos();
 
     List<Equipa> equipas =
-        dto.getEquipaIds().stream()
+        dto.getEquipasIds().stream()
             .map(
                 id ->
                     equipaRepository
@@ -54,7 +55,7 @@ public class CampeonatoPontosHandler extends BaseHandler<CampeonatoPontos, Campe
     campeonato.setEquipas(equipas);
 
     List<Jogo> jogos =
-        dto.getJogoIds().stream()
+        dto.getJogosIds().stream()
             .map(
                 id ->
                     jogoRepository
@@ -89,7 +90,7 @@ public class CampeonatoPontosHandler extends BaseHandler<CampeonatoPontos, Campe
   @Override
   protected void updateEntityFields(CampeonatoPontos campeonato, CampeonatoPontosDto dto) {
     List<Equipa> equipas =
-        dto.getEquipaIds().stream()
+        dto.getEquipasIds().stream()
             .map(
                 id ->
                     equipaRepository
@@ -98,11 +99,11 @@ public class CampeonatoPontosHandler extends BaseHandler<CampeonatoPontos, Campe
                             () ->
                                 new IllegalArgumentException(
                                     "Equipa com ID " + id + " não encontrada")))
-            .toList();
+            .collect(Collectors.toCollection(ArrayList::new));
     campeonato.setEquipas(equipas);
 
     List<Jogo> jogos =
-        dto.getJogoIds().stream()
+        dto.getJogosIds().stream()
             .map(
                 id ->
                     jogoRepository
@@ -111,7 +112,7 @@ public class CampeonatoPontosHandler extends BaseHandler<CampeonatoPontos, Campe
                             () ->
                                 new IllegalArgumentException(
                                     "Jogo com ID " + id + " não encontrado")))
-            .toList();
+            .collect(Collectors.toCollection(ArrayList::new));
     campeonato.setJogos(jogos);
 
     List<Pontuacao> pontuacoes = new ArrayList<>();

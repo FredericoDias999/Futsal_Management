@@ -14,13 +14,6 @@ import pt.ul.fc.css.soccernow.repositories.*;
 public class UtilizadorHandler {
 
   @Autowired private UtilizadorRepository utilizadorRepository;
-  @Autowired private ArbitroRepository arbitroRepository;
-  @Autowired private JogadorRepository jogadorRepository;
-
-  @Autowired private CartaoRepository cartaoRepository;
-  @Autowired private GoloRepository goloRepository;
-  @Autowired private EquipaRepository equipaRepository;
-  @Autowired private TitularRepository titularRepository;
 
   public List<UtilizadorDto> getAll() {
     List<Utilizador> customers = utilizadorRepository.findAll();

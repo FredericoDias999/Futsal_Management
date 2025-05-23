@@ -96,3 +96,22 @@ INSERT INTO golo (minute_scored, jogador_id, estatisticas_id) VALUES
 INSERT INTO cartao (cartao_tipo, jogador_id, estatisticas_id) VALUES
                                                                   ('AMARELO', (SELECT id FROM utilizador WHERE nome = 'Carlos Jogador1'), (SELECT id FROM estatisticas)),
                                                                   ('VERMELHO', (SELECT id FROM utilizador WHERE nome = 'Rui Jogador2'), (SELECT id FROM estatisticas));
+
+-- -----------------------
+-- CampeonatoPontos (inherits from Campeonato)
+-- -----------------------
+
+-- Insert the base CampeonatoPontos entity
+INSERT INTO campeonato (id, dtype) VALUES (999, 'CampeonatoPontos');
+
+-- Link teams to the CampeonatoPontos
+INSERT INTO campeonato_equipa (campeonato_id, equipa_id)
+VALUES
+    (999, (SELECT id FROM equipa WHERE nome = 'Benfica')),
+    (999, (SELECT id FROM equipa WHERE nome = 'Sporting'));
+
+-- Insert Pontuacoes for each team
+INSERT INTO pontuacoes (campeonato_id, equipa_id, pontos)
+VALUES
+    (999, (SELECT id FROM equipa WHERE nome = 'Benfica'), 33),
+    (999, (SELECT id FROM equipa WHERE nome = 'Sporting'), 27);

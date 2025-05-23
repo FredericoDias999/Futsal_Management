@@ -10,8 +10,8 @@ import pt.ul.fc.css.soccernow.dto.CampeonatoPontosDto;
 import pt.ul.fc.css.soccernow.handlers.CampeonatoPontosHandler;
 
 @RestController
-@RequestMapping("/api/campeonatos")
-public class CampeonatoController {
+@RequestMapping("/api/campeonatoPontos")
+public class CampeonatoPontosController {
 
   @Autowired private CampeonatoPontosHandler campeonatoHandler;
 
@@ -42,7 +42,7 @@ public class CampeonatoController {
   public ResponseEntity<CampeonatoPontosDto> createCampeonato(
       @RequestBody CampeonatoPontosDto dto) {
     CampeonatoPontosDto createdCampeonato = campeonatoHandler.add(dto);
-    return ResponseEntity.created(URI.create("/api/campeonatos/" + createdCampeonato.getId()))
+    return ResponseEntity.created(URI.create("/api/campeonatoPontos/" + createdCampeonato.getId()))
         .body(createdCampeonato);
   }
 
