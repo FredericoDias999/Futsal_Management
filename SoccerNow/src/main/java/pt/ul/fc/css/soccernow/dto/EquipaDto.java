@@ -9,8 +9,8 @@ public class EquipaDto {
   private List<JogadorDto> jogadores;
   private TitularDto equipaInicial;
 
-  // private List<JogoDto> historicoJogos;
-  // private List<ConquistaDto> conquistas;
+  private List<JogoDto> historicoJogos;
+  private List<ConquistaDto> conquistas;
 
   public EquipaDto() {
     this.jogadores = new ArrayList<>();
@@ -53,21 +53,19 @@ public class EquipaDto {
     this.equipaInicial = equipaInicial;
   }
 
-  /*
   public List<JogoDto> getHistoricoJogos() {
-      return historicoJogos;
+    return historicoJogos;
   }
 
   public void setHistoricoJogos(List<JogoDto> historicoJogos) {
-      this.historicoJogos = historicoJogos;
+    this.historicoJogos = historicoJogos;
   }
 
   public List<ConquistaDto> getConquistas() {
-      return conquistas;
+    return conquistas;
   }
 
   public void setConquistas(List<ConquistaDto> conquistas) {
-      this.conquistas = conquistas;
-  }*/
-
+    this.conquistas = conquistas;
+  }
 }

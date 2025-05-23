@@ -1,14 +1,6 @@
 package pt.ul.fc.css.soccernow.entities;
 
-import jakarta.persistence.CascadeType;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.JoinTable;
-import jakarta.persistence.ManyToMany;
-import jakarta.persistence.OneToOne;
+import jakarta.persistence.*;
 import java.util.ArrayList;
 import java.util.List;
 import pt.ul.fc.css.soccernow.entities.Interfaces.IEquipa;
@@ -32,13 +24,11 @@ public class Equipa implements IEquipa {
   @OneToOne(mappedBy = "equipa", cascade = CascadeType.ALL, orphanRemoval = true)
   private Titular equipaInicial;
 
-  /*
-  @OneToMany(mappedBy = "equipa", cascade = CascadeType.ALL, orphanRemoval = true)
+  @OneToMany(mappedBy = "equipa")
   private List<Jogo> historicoJogos;
 
-  @OneToMany(mappedBy = "equipa", cascade = CascadeType.ALL, orphanRemoval = true)
+  @OneToMany(mappedBy = "equipa")
   private List<Conquista> conquistas;
-  */
 
   public Equipa() {
     this.jogadores = new ArrayList<>();
@@ -77,21 +67,19 @@ public class Equipa implements IEquipa {
     this.equipaInicial = equipaInicial;
   }
 
-  /*
   public List<Jogo> getHistoricoJogos() {
-      return historicoJogos;
+    return historicoJogos;
   }
 
   public void setHistoricoJogos(List<Jogo> historicoJogos) {
-      this.historicoJogos = historicoJogos;
+    this.historicoJogos = historicoJogos;
   }
 
   public List<Conquista> getConquistas() {
-      return conquistas;
+    return conquistas;
   }
 
   public void setConquistas(List<Conquista> conquistas) {
-      this.conquistas = conquistas;
+    this.conquistas = conquistas;
   }
-  */
 }

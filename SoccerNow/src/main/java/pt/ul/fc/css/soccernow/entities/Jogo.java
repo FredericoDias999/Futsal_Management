@@ -16,11 +16,17 @@ public class Jogo {
 
   private boolean isAmigavel;
 
-  @OneToOne
+  private String campo;
+
+  @ManyToOne
+  @JoinColumn(name = "equipa_id")
+  private Equipa equipa;
+
+  @OneToOne // (optional = false) ad later
   @JoinColumn(name = "titular_casa_id", referencedColumnName = "id")
   private Titular titularCasa;
 
-  @OneToOne
+  @OneToOne // (optional = false)
   @JoinColumn(name = "titular_fora_id", referencedColumnName = "id")
   private Titular titularFora;
 
