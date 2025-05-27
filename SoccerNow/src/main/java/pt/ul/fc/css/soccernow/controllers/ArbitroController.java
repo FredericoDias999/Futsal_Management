@@ -62,4 +62,36 @@ public class ArbitroController {
     arbitroHandler.delete(id);
     return ResponseEntity.noContent().build();
   }
+
+  // Filters
+
+  @GetMapping("/filtrar/nome")
+  public ResponseEntity<List<ArbitroDto>> filtrarPorNome(@RequestParam String nome) {
+    List<ArbitroDto> arbitros = arbitroHandler.filtrarPorNome(nome);
+
+    if (arbitros == null) {
+      return ResponseEntity.notFound().build();
+    }
+    return ResponseEntity.ok(arbitros);
+  }
+
+  @GetMapping("/filtrar/jogos")
+  public ResponseEntity<List<ArbitroDto>> filtrarPorJogos(@RequestParam long numJogos) {
+    List<ArbitroDto> arbitros = arbitroHandler.filtrarPorJogos(numJogos);
+
+    if (arbitros == null) {
+      return ResponseEntity.notFound().build();
+    }
+    return ResponseEntity.ok(arbitros);
+  }
+
+  @GetMapping("/filtrar/cartoes")
+  public ResponseEntity<List<ArbitroDto>> filtrarPorCartoes(@RequestParam long numCartoes) {
+    List<ArbitroDto> arbitros = arbitroHandler.filtrarPorCartoes(numCartoes);
+
+    if (arbitros == null) {
+      return ResponseEntity.notFound().build();
+    }
+    return ResponseEntity.ok(arbitros);
+  }
 }

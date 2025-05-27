@@ -1,5 +1,6 @@
 package pt.ul.fc.css.soccernow.handlers;
 
+import java.util.List;
 import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -45,5 +46,21 @@ public class ArbitroHandler extends BaseHandler<Arbitro, ArbitroDto> {
       return true;
     }
     return false;
+  }
+
+  // Filter
+  public List<ArbitroDto> filtrarPorNome(String nome) {
+    List<Arbitro> arbitros = arbitroRepository.findByNomeContainingIgnoreCase(nome);
+    return arbitros == null ? null : arbitros.stream().map(ArbitroDto::fromEntity).toList();
+  }
+
+  public List<ArbitroDto> filtrarPorJogos(long numJogos) {
+    List<Arbitro> arbitros = arbitroRepository.findByNumeroJogosOficiados(numJogos);
+    return arbitros == null ? null : arbitros.stream().map(ArbitroDto::fromEntity).toList();
+  }
+
+  public List<ArbitroDto> filtrarPorCartoes(long numCartoes) {
+    List<Arbitro> arbitros = arbitroRepository.findByNumeroCartoesMostrados(numCartoes);
+    return arbitros == null ? null : arbitros.stream().map(ArbitroDto::fromEntity).toList();
   }
 }

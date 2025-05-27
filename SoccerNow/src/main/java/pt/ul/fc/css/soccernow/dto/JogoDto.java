@@ -15,6 +15,12 @@ public class JogoDto {
   private List<Long> arbitrosIds;
   private Long estatisticasId;
 
+  private Campo campo;
+
+  private Turno turno;
+
+  private boolean concluido;
+
   public JogoDto() {}
 
   public static JogoDto fromEntity(Jogo jogo) {
@@ -22,9 +28,12 @@ public class JogoDto {
     dto.setId(jogo.getId());
     dto.setDate(jogo.getDate());
     dto.setAmigavel(jogo.isAmigavel());
+    dto.setTurno(jogo.getTurno());
+    dto.setCampo(jogo.getCampo());
     dto.setTitularCasaId(jogo.getTitularCasa().getId());
     dto.setTitularForaId(jogo.getTitularFora().getId());
     dto.setArbitroPrincipalId(jogo.getArbitroPrincipal().getId());
+    dto.setConcluido(jogo.getConcluido());
     // dto.setArbitrosIds(jogo.getArbitros()); mapear arbitros to arbitors ID
     dto.setEstatisticasId(jogo.getEstatisticas().getId());
     return dto;
@@ -98,5 +107,29 @@ public class JogoDto {
 
   public void setEstatisticasId(Long estatisticasId) {
     this.estatisticasId = estatisticasId;
+  }
+
+  public boolean getConcluido() {
+    return concluido;
+  }
+
+  public void setConcluido(boolean concluido) {
+    this.concluido = concluido;
+  }
+
+  public Campo getCampo() {
+    return campo;
+  }
+
+  public void setCampo(Campo campo) {
+    this.campo = campo;
+  }
+
+  public Turno getTurno() {
+    return turno;
+  }
+
+  public void setTurno(Turno turno) {
+    this.turno = turno;
   }
 }

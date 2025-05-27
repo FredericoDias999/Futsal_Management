@@ -8,6 +8,8 @@ public class CartaoDto {
   private Long id;
   private CartaoTipo cartaoTipo;
   private Long jogadorId;
+
+  private Long arbitroId;
   private Long estatisticasId;
 
   public CartaoDto() {}
@@ -44,11 +46,20 @@ public class CartaoDto {
     this.estatisticasId = estatisticasId;
   }
 
+  public Long getArbitroId() {
+    return arbitroId;
+  }
+
+  public void setArbitroId(Long arbitroId) {
+    this.arbitroId = arbitroId;
+  }
+
   public static CartaoDto fromEntity(Cartao cartao) {
     CartaoDto dto = new CartaoDto();
     dto.setId(cartao.getId());
     dto.setCartaoTipo(cartao.getCartaoTipo());
     dto.setJogadorId(cartao.getJogador().getId());
+    dto.setArbitroId(cartao.getArbitro().getId());
     dto.setEstatisticasId(cartao.getEstatisticas().getId());
     return dto;
   }

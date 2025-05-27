@@ -16,6 +16,8 @@ import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import pt.ul.fc.css.soccernow.dto.JogoDto;
+import pt.ul.fc.css.soccernow.entities.Campo;
+import pt.ul.fc.css.soccernow.entities.Turno;
 import pt.ul.fc.css.soccernow.repositories.ArbitroRepository;
 import pt.ul.fc.css.soccernow.repositories.EquipaRepository;
 import pt.ul.fc.css.soccernow.repositories.JogoRepository;
@@ -74,11 +76,13 @@ public class JogoIntegrationTest {
     JogoDto jogo = new JogoDto();
     jogo.setDate(LocalDate.now().plusDays(1));
     jogo.setAmigavel(true);
+    jogo.setCampo(Campo.CAMPO_B);
+    jogo.setTurno(Turno.DIA);
+    jogo.setConcluido(false);
     jogo.setTitularCasaId(titularCasaId);
     jogo.setTitularForaId(titularForaId);
     jogo.setArbitroPrincipalId(arbitroId);
     jogo.setArbitrosIds(Collections.singletonList(arbitroId));
-
     mockMvc
         .perform(
             post("/api/jogos")

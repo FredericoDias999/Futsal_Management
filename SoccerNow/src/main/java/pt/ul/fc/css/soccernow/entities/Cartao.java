@@ -15,6 +15,10 @@ public class Cartao {
   @JoinColumn(name = "jogador_id")
   private Jogador jogador;
 
+  @ManyToOne
+  @JoinColumn(name = "arbitro_id")
+  private Arbitro arbitro;
+
   @ManyToOne()
   @JoinColumn(name = "estatisticas_id")
   private Estatisticas estatisticas;
@@ -52,5 +56,13 @@ public class Cartao {
 
   public void setEstatisticas(Estatisticas estatisticas) {
     this.estatisticas = estatisticas;
+  }
+
+  public Arbitro getArbitro() {
+    return arbitro;
+  }
+
+  public void setArbitro(Arbitro arbitro) {
+    this.arbitro = arbitro;
   }
 }

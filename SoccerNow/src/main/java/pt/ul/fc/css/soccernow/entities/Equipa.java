@@ -24,8 +24,7 @@ public class Equipa implements IEquipa {
   @OneToOne(mappedBy = "equipa", cascade = CascadeType.ALL, orphanRemoval = true)
   private Titular equipaInicial;
 
-  @OneToMany(mappedBy = "equipa")
-  private List<Jogo> historicoJogos;
+  @OneToMany() private List<Jogo> historicoJogos;
 
   @OneToMany(mappedBy = "equipa")
   private List<Conquista> conquistas;

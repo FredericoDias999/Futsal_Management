@@ -38,41 +38,55 @@ public class JogoHandler extends BaseHandler<Jogo, JogoDto> {
 
   @Override
   protected Jogo toEntity(JogoDto dto) {
-    Jogo jogo = new Jogo();
+    Jogo jogo;
+
+    if (dto.getId() != null) {
+      jogo = jogoRepository.findById(dto.getId()).orElse(new Jogo());
+    } else {
+      jogo = new Jogo();
+
+      Estatisticas novaEstatisticas = new Estatisticas();
+      estatisticasRepository.save(novaEstatisticas);
+      jogo.setEstatisticas(novaEstatisticas);
+    }
+
+    if (dto.getEstatisticasId() != null && jogo.getEstatisticas() == null) {
+      Estatisticas estatisticas =
+          estatisticasRepository
+              .findById(dto.getEstatisticasId())
+              .orElseThrow(() -> new IllegalArgumentException("Estatísticas não encontradas"));
+      jogo.setEstatisticas(estatisticas);
+    }
 
     jogo.setAmigavel(dto.isAmigavel());
+    jogo.setDate(dto.getDate());
+    jogo.setCampo(dto.getCampo());
+    jogo.setTurno(dto.getTurno());
 
     Arbitro arbitroPrincipal =
         arbitroRepository
             .findById(dto.getArbitroPrincipalId())
             .orElseThrow(() -> new IllegalArgumentException("Árbitro principal não encontrado"));
+    jogo.setArbitroPrincipal(arbitroPrincipal);
 
     Titular titularCasa =
         titularRepository
             .findById(dto.getTitularCasaId())
             .orElseThrow(() -> new IllegalArgumentException("Titular casa não encontrada"));
+    jogo.setTitularCasa(titularCasa);
 
     Titular titularFora =
         titularRepository
             .findById(dto.getTitularForaId())
             .orElseThrow(() -> new IllegalArgumentException("Titular fora não encontrada"));
-
-    Estatisticas estatisticas = new Estatisticas();
-    jogo.setEstatisticas(estatisticas);
-
-    jogo.setDate(dto.getDate());
-
-    jogo.setArbitroPrincipal(arbitroPrincipal);
-
-    jogo.setTitularCasa(titularCasa);
     jogo.setTitularFora(titularFora);
 
     List<Arbitro> arbitros =
         dto.getArbitrosIds().stream()
             .map(
-                arbitroDto ->
+                id ->
                     arbitroRepository
-                        .findById(arbitroDto)
+                        .findById(id)
                         .orElseThrow(
                             () -> new IllegalArgumentException("Árbitro auxiliar não encontrado")))
             .toList();

@@ -32,6 +32,21 @@ INSERT INTO titular (id_equipa, gk_id) VALUES
 -- -----------------------
 -- Titular_Jogadores mapping
 -- -----------------------
+INSERT INTO jogo (date, is_amigavel, turno, campo , concluido, titular_casa_id, titular_fora_id, arbitro_principal_id) VALUES
+    (
+                CURRENT_DATE,
+                FALSE,
+                'DIA',
+                'CAMPO_A',
+                FALSE,
+                (SELECT t.id FROM titular t JOIN equipa e ON t.id_equipa = e.id WHERE e.nome = 'Benfica'),
+                (SELECT t.id FROM titular t JOIN equipa e ON t.id_equipa = e.id WHERE e.nome = 'Sporting'),
+                (SELECT id FROM utilizador WHERE nome = 'João Arbitro')
+    );
+
+-- -----------------------
+-- Jogo Falta adicionar campo/turno/arbitros
+-- -----------------------
 INSERT INTO titular_jogadores (titular_id, jogador_id) VALUES
                                                            (
                                                                (SELECT t.id FROM titular t JOIN equipa e ON t.id_equipa = e.id WHERE e.nome = 'Benfica'),
@@ -49,18 +64,6 @@ INSERT INTO titular_jogadores (titular_id, jogador_id) VALUES
                                                                (SELECT t.id FROM titular t JOIN equipa e ON t.id_equipa = e.id WHERE e.nome = 'Sporting'),
                                                                (SELECT id FROM utilizador WHERE nome = 'Pedro GK')
                                                            );
-
--- -----------------------
--- Jogo
--- -----------------------
-INSERT INTO jogo (date, is_amigavel, titular_casa_id, titular_fora_id, arbitro_principal_id) VALUES
-    (
-                CURRENT_DATE,
-                FALSE,
-                (SELECT t.id FROM titular t JOIN equipa e ON t.id_equipa = e.id WHERE e.nome = 'Benfica'),
-                (SELECT t.id FROM titular t JOIN equipa e ON t.id_equipa = e.id WHERE e.nome = 'Sporting'),
-                (SELECT id FROM utilizador WHERE nome = 'João Arbitro')
-    );
 
 -- -----------------------
 -- Jogo_Arbitros mapping
@@ -93,9 +96,9 @@ INSERT INTO golo (minute_scored, jogador_id, estatisticas_id) VALUES
 -- -----------------------
 -- Cartoes
 -- -----------------------
-INSERT INTO cartao (cartao_tipo, jogador_id, estatisticas_id) VALUES
-                                                                  ('AMARELO', (SELECT id FROM utilizador WHERE nome = 'Carlos Jogador1'), (SELECT id FROM estatisticas)),
-                                                                  ('VERMELHO', (SELECT id FROM utilizador WHERE nome = 'Rui Jogador2'), (SELECT id FROM estatisticas));
+INSERT INTO cartao (cartao_tipo, arbitro_id, jogador_id, estatisticas_id) VALUES
+                                                                  ('AMARELO', (SELECT id FROM utilizador WHERE nome = 'João Arbitro'), (SELECT id FROM utilizador WHERE nome = 'Carlos Jogador1'), (SELECT id FROM estatisticas)),
+                                                                  ('VERMELHO', (SELECT id FROM utilizador WHERE nome = 'João Arbitro'),(SELECT id FROM utilizador WHERE nome = 'Rui Jogador2'), (SELECT id FROM estatisticas));
 
 -- -----------------------
 -- CampeonatoPontos (inherits from Campeonato)

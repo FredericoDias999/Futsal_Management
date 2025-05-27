@@ -48,6 +48,7 @@ public class JogadorHandler extends BaseHandler<Jogador, JogadorDto> {
     return false;
   }
 
+  // Filters
   public List<JogadorDto> filtrarPorNome(String nome) {
     List<Jogador> jogadores = jogadorRepository.findByNomeContainingIgnoreCase(nome);
     return jogadores == null ? null : jogadores.stream().map(JogadorDto::fromEntity).toList();
