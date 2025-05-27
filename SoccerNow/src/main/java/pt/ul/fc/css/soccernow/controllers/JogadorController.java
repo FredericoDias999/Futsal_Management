@@ -62,4 +62,56 @@ public class JogadorController {
     jogadorHandler.delete(id);
     return ResponseEntity.noContent().build();
   }
+
+  // Filtros
+
+  @GetMapping("/filtrar/nome")
+  public ResponseEntity<List<JogadorDto>> filtrarPorNome(@RequestParam String nome) {
+    List<JogadorDto> jogadores = jogadorHandler.filtrarPorNome(nome);
+
+    if (jogadores == null) {
+      return ResponseEntity.notFound().build();
+    }
+    return ResponseEntity.ok(jogadores);
+  }
+
+  @GetMapping("/filtrar/posicao")
+  public ResponseEntity<List<JogadorDto>> filtrarPorPosicao(@RequestParam boolean isGk) {
+    List<JogadorDto> jogadores = jogadorHandler.filtrarPorPosicao(isGk);
+
+    if (jogadores == null) {
+      return ResponseEntity.notFound().build();
+    }
+    return ResponseEntity.ok(jogadores);
+  }
+
+  @GetMapping("/filtrar/golos")
+  public ResponseEntity<List<JogadorDto>> filtrarPorGolos(@RequestParam long numGolos) {
+    List<JogadorDto> jogadores = jogadorHandler.filtrarPorNumGolos(numGolos);
+
+    if (jogadores == null) {
+      return ResponseEntity.notFound().build();
+    }
+    return ResponseEntity.ok(jogadores);
+  }
+
+  @GetMapping("/filtrar/cartoes")
+  public ResponseEntity<List<JogadorDto>> filtrarPorCartoes(@RequestParam long numCartoes) {
+    List<JogadorDto> jogadores = jogadorHandler.filtrarPorNumCartoes(numCartoes);
+
+    if (jogadores == null) {
+      return ResponseEntity.notFound().build();
+    }
+    return ResponseEntity.ok(jogadores);
+  }
+
+  @GetMapping("/filtrar/jogos")
+  public ResponseEntity<List<JogadorDto>> filtrarPorJogos(@RequestParam long numJogos) {
+    List<JogadorDto> jogadores = jogadorHandler.filtrarPorNumJogosRealizados(numJogos);
+
+    if (jogadores == null) {
+      return ResponseEntity.notFound().build();
+    }
+    return ResponseEntity.ok(jogadores);
+  }
 }
