@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html th:replace="~{layout :: layout(~{::section})}">
+  <body>
+    <section>
+      <h2>Add new Utilizador:</h2>
+
+      <div class="error" th:text="${error}"></div>
+
+      <form
+        action="#"
+        th:action="@{/utilizador/new}"
+        th:object="${utilizador}"
+        method="post"
+      >
+        <label for="name">Nome:</label
+        ><input name="nome" th:field="*{nome}" /><br />
+        <input type="submit" value="Add" />
+      </form>
+    </section>
+  </body>
+</html>
