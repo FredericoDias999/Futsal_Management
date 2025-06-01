@@ -77,6 +77,7 @@ public class CampeonatoPontosIntegrationTest {
             .collect(Collectors.toList());
 
     CampeonatoPontosDto dto = new CampeonatoPontosDto();
+    dto.setNome("Taça");
     dto.setEquipasIds(List.of(equipas.get(0).getId(), equipas.get(1).getId()));
     dto.setPontuacoes(
         List.of(
@@ -90,6 +91,7 @@ public class CampeonatoPontosIntegrationTest {
                 .content(objectMapper.writeValueAsString(dto)))
         .andExpect(status().isCreated())
         .andExpect(jsonPath("$.pontuacoes", hasSize(2)))
+        .andExpect(jsonPath("$.nome").value("Taça"))
         .andExpect(jsonPath("$.equipasIds", hasSize(2)));
   }
 

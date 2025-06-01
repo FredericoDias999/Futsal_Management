@@ -41,6 +41,7 @@ public class CampeonatoPontosHandler extends BaseHandler<CampeonatoPontos, Campe
   protected CampeonatoPontos toEntity(CampeonatoPontosDto dto) {
     CampeonatoPontos campeonato = new CampeonatoPontos();
 
+    campeonato.setNome(dto.getNome());
     List<Equipa> equipas =
         dto.getEquipasIds().stream()
             .map(
@@ -131,5 +132,36 @@ public class CampeonatoPontosHandler extends BaseHandler<CampeonatoPontos, Campe
       pontuacoes.add(p);
     }
     campeonato.setPontuacoes(pontuacoes);
+  }
+
+  // Filters
+
+  public List<CampeonatoPontosDto> filtrarPorNome(String nome) {
+    List<CampeonatoPontos> campeonatos =
+        campeonatoPontosRepository.findByNomeContainingIgnoreCase(nome);
+    return campeonatos == null
+        ? null
+        : campeonatos.stream().map(CampeonatoPontosDto::fromEntity).toList();
+  }
+
+  public List<CampeonatoPontosDto> filtrarPorEquipa(String equipaNome) {
+    List<CampeonatoPontos> campeonatos = campeonatoPontosRepository.findByEquipa(equipaNome);
+    return campeonatos == null
+        ? null
+        : campeonatos.stream().map(CampeonatoPontosDto::fromEntity).toList();
+  }
+
+  public List<CampeonatoPontosDto> filtrarPorNumJogosRealizados(long num) {
+    List<CampeonatoPontos> campeonatos = campeonatoPontosRepository.findByNumJogosRealizados(num);
+    return campeonatos == null
+        ? null
+        : campeonatos.stream().map(CampeonatoPontosDto::fromEntity).toList();
+  }
+
+  public List<CampeonatoPontosDto> filtrarPorNumJogosPorRealizar(long num) {
+    List<CampeonatoPontos> campeonatos = campeonatoPontosRepository.findByNumJogosPorRealizar(num);
+    return campeonatos == null
+        ? null
+        : campeonatos.stream().map(CampeonatoPontosDto::fromEntity).toList();
   }
 }

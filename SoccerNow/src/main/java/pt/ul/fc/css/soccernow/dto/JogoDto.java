@@ -3,6 +3,7 @@ package pt.ul.fc.css.soccernow.dto;
 import java.time.LocalDate;
 import java.util.List;
 import pt.ul.fc.css.soccernow.entities.*;
+import pt.ul.fc.css.soccernow.mappers.EstatisticasMapper;
 
 public class JogoDto {
 
@@ -13,7 +14,7 @@ public class JogoDto {
   private Long titularForaId;
   private Long arbitroPrincipalId;
   private List<Long> arbitrosIds;
-  private Long estatisticasId;
+  private EstatisticasDto estatisticas;
 
   private Campo campo;
 
@@ -35,7 +36,7 @@ public class JogoDto {
     dto.setArbitroPrincipalId(jogo.getArbitroPrincipal().getId());
     dto.setConcluido(jogo.getConcluido());
     // dto.setArbitrosIds(jogo.getArbitros()); mapear arbitros to arbitors ID
-    dto.setEstatisticasId(jogo.getEstatisticas().getId());
+    dto.setEstatisticas(EstatisticasMapper.toDto(jogo.getEstatisticas()));
     return dto;
   }
 
@@ -101,15 +102,15 @@ public class JogoDto {
     this.arbitrosIds = arbitrosIds;
   }
 
-  public Long getEstatisticasId() {
-    return estatisticasId;
+  public EstatisticasDto getEstatisticas() {
+    return estatisticas;
   }
 
-  public void setEstatisticasId(Long estatisticasId) {
-    this.estatisticasId = estatisticasId;
+  public void setEstatisticas(EstatisticasDto estatisticas) {
+    this.estatisticas = estatisticas;
   }
 
-  public boolean getConcluido() {
+  public boolean isConcluido() {
     return concluido;
   }
 

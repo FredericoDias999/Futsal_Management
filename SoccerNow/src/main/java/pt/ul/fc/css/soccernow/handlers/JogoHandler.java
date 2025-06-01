@@ -1,21 +1,23 @@
 package pt.ul.fc.css.soccernow.handlers;
 
+import jakarta.persistence.EntityNotFoundException;
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import pt.ul.fc.css.soccernow.dto.*;
 import pt.ul.fc.css.soccernow.entities.*;
-import pt.ul.fc.css.soccernow.repositories.ArbitroRepository;
-import pt.ul.fc.css.soccernow.repositories.EstatisticasRepository;
-import pt.ul.fc.css.soccernow.repositories.JogoRepository;
-import pt.ul.fc.css.soccernow.repositories.TitularRepository;
+import pt.ul.fc.css.soccernow.exceptions.JogoInUseException;
+import pt.ul.fc.css.soccernow.mappers.EstatisticasMapper;
+import pt.ul.fc.css.soccernow.repositories.*;
 
 @Component
 public class JogoHandler extends BaseHandler<Jogo, JogoDto> {
 
   private final JogoRepository jogoRepository;
 
+  @Autowired private CampeonatoPontosRepository campeonatoPontosRepository;
   @Autowired private ArbitroRepository arbitroRepository;
 
   @Autowired private TitularRepository titularRepository;
@@ -50,11 +52,9 @@ public class JogoHandler extends BaseHandler<Jogo, JogoDto> {
       jogo.setEstatisticas(novaEstatisticas);
     }
 
-    if (dto.getEstatisticasId() != null && jogo.getEstatisticas() == null) {
-      Estatisticas estatisticas =
-          estatisticasRepository
-              .findById(dto.getEstatisticasId())
-              .orElseThrow(() -> new IllegalArgumentException("Estatísticas não encontradas"));
+    if (dto.getEstatisticas() != null && jogo.getEstatisticas() == null) {
+      Estatisticas estatisticas = EstatisticasMapper.toEntity(dto.getEstatisticas());
+
       jogo.setEstatisticas(estatisticas);
     }
 
@@ -136,5 +136,53 @@ public class JogoHandler extends BaseHandler<Jogo, JogoDto> {
 
     jogo.setTitularCasa(equipaCasa);
     jogo.setTitularFora(titularFora);
+  }
+
+  @Override
+  public boolean delete(Long id) {
+    Optional<Jogo> jogoOpt = jogoRepository.findById(id);
+    if (jogoOpt.isEmpty()) {
+      throw new EntityNotFoundException("Jogo not found");
+    }
+
+    Jogo jogo = jogoOpt.get();
+
+    boolean isInUse =
+        campeonatoPontosRepository.findAll().stream()
+            .anyMatch(c -> c.getJogos().stream().anyMatch(j -> j.getId().equals(id)));
+
+    if (isInUse) {
+      throw new JogoInUseException("Cannot delete Jogo because it is used in a Campeonato");
+    }
+
+    jogoRepository.delete(jogo);
+    return true;
+  }
+
+  // Filters
+
+  public List<JogoDto> filtrarJogosRealizados() {
+    List<Jogo> jogos = jogoRepository.findByConcluidoTrue();
+    return jogos == null ? null : jogos.stream().map(JogoDto::fromEntity).toList();
+  }
+
+  public List<JogoDto> filtrarJogosPorRealizar() {
+    List<Jogo> jogos = jogoRepository.findByConcluidoFalse();
+    return jogos == null ? null : jogos.stream().map(JogoDto::fromEntity).toList();
+  }
+
+  public List<JogoDto> filtrarPorNumGolos(int numGolos) {
+    List<Jogo> jogos = jogoRepository.findByTotalGolos(numGolos);
+    return jogos == null ? null : jogos.stream().map(JogoDto::fromEntity).toList();
+  }
+
+  public List<JogoDto> filtrarPorCampo(Campo campo) {
+    List<Jogo> jogos = jogoRepository.findByCampo(campo);
+    return jogos == null ? null : jogos.stream().map(JogoDto::fromEntity).toList();
+  }
+
+  public List<JogoDto> filtrarPorTurno(Turno turno) {
+    List<Jogo> jogos = jogoRepository.findByTurno(turno);
+    return jogos == null ? null : jogos.stream().map(JogoDto::fromEntity).toList();
   }
 }

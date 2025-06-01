@@ -68,4 +68,32 @@ public class CampeonatoPontosController {
     boolean removed = campeonatoHandler.delete(id);
     return removed ? ResponseEntity.noContent().build() : ResponseEntity.notFound().build();
   }
+
+  // Filters
+
+  @GetMapping("/filtrar/nome")
+  public ResponseEntity<List<CampeonatoPontosDto>> filtrarPorNome(@RequestParam String nome) {
+    List<CampeonatoPontosDto> result = campeonatoHandler.filtrarPorNome(nome);
+    return result == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(result);
+  }
+
+  @GetMapping("/filtrar/equipa")
+  public ResponseEntity<List<CampeonatoPontosDto>> filtrarPorEquipa(@RequestParam String equipa) {
+    List<CampeonatoPontosDto> result = campeonatoHandler.filtrarPorEquipa(equipa);
+    return result == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(result);
+  }
+
+  @GetMapping("/filtrar/jogos-realizados")
+  public ResponseEntity<List<CampeonatoPontosDto>> filtrarPorJogosRealizados(
+      @RequestParam long num) {
+    List<CampeonatoPontosDto> result = campeonatoHandler.filtrarPorNumJogosRealizados(num);
+    return result == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(result);
+  }
+
+  @GetMapping("/filtrar/jogos-por-realizar")
+  public ResponseEntity<List<CampeonatoPontosDto>> filtrarPorJogosPorRealizar(
+      @RequestParam long num) {
+    List<CampeonatoPontosDto> result = campeonatoHandler.filtrarPorNumJogosPorRealizar(num);
+    return result == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(result);
+  }
 }

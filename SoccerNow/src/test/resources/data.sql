@@ -38,7 +38,7 @@ INSERT INTO jogo (date, is_amigavel, turno, campo , concluido, titular_casa_id, 
                 FALSE,
                 'DIA',
                 'CAMPO_A',
-                FALSE,
+                TRUE,
                 (SELECT t.id FROM titular t JOIN equipa e ON t.id_equipa = e.id WHERE e.nome = 'Benfica'),
                 (SELECT t.id FROM titular t JOIN equipa e ON t.id_equipa = e.id WHERE e.nome = 'Sporting'),
                 (SELECT id FROM utilizador WHERE nome = 'João Arbitro')
@@ -105,7 +105,7 @@ INSERT INTO cartao (cartao_tipo, arbitro_id, jogador_id, estatisticas_id) VALUES
 -- -----------------------
 
 -- Insert the base CampeonatoPontos entity
-INSERT INTO campeonato (id, dtype) VALUES (999, 'CampeonatoPontos');
+INSERT INTO campeonato (id, nome, dtype) VALUES (999, 'Liga', 'CampeonatoPontos');
 
 -- Link teams to the CampeonatoPontos
 INSERT INTO campeonato_equipa (campeonato_id, equipa_id)
@@ -118,3 +118,9 @@ INSERT INTO pontuacoes (campeonato_id, equipa_id, pontos)
 VALUES
     (999, (SELECT id FROM equipa WHERE nome = 'Benfica'), 33),
     (999, (SELECT id FROM equipa WHERE nome = 'Sporting'), 27);
+
+INSERT INTO campeonato_jogo (campeonato_id, jogo_id)
+VALUES (
+           (SELECT id FROM campeonato WHERE nome = 'Liga'),
+           (SELECT id FROM jogo WHERE date = CURRENT_DATE)
+    );

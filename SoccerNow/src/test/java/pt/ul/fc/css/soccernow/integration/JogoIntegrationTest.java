@@ -133,11 +133,13 @@ public class JogoIntegrationTest {
 
   @Test
   @DirtiesContext
-  void testDeleteJogo() throws Exception {
+  void testDeleteJogoInUse() throws Exception {
     Long jogoId = jogoRepository.findAll().get(0).getId();
 
-    mockMvc.perform(delete("/api/jogos/" + jogoId)).andExpect(status().isNoContent());
-
-    mockMvc.perform(get("/api/jogos/" + jogoId)).andExpect(status().isNotFound());
+    mockMvc
+        .perform(delete("/api/jogos/" + jogoId))
+        .andExpect(status().isConflict())
+        .andExpect(
+            jsonPath("$.error").value("Cannot delete Jogo because it is used in a Campeonato"));
   }
 }

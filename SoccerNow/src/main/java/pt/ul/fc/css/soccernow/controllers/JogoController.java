@@ -10,7 +10,9 @@ import pt.ul.fc.css.soccernow.dto.CartaoDto;
 import pt.ul.fc.css.soccernow.dto.EstatisticasDto;
 import pt.ul.fc.css.soccernow.dto.GoloDto;
 import pt.ul.fc.css.soccernow.dto.JogoDto;
+import pt.ul.fc.css.soccernow.entities.Campo;
 import pt.ul.fc.css.soccernow.entities.Estatisticas;
+import pt.ul.fc.css.soccernow.entities.Turno;
 import pt.ul.fc.css.soccernow.handlers.EstatisticasHandler;
 import pt.ul.fc.css.soccernow.handlers.JogoHandler;
 
@@ -101,5 +103,36 @@ public class JogoController {
       @PathVariable Long jogoId, @RequestBody List<CartaoDto> cartoesDto) {
     Estatisticas estatisticas = estatisticasHandler.addCartoes(jogoId, cartoesDto);
     return ResponseEntity.ok(estatisticasHandler.convertToDto(estatisticas));
+  }
+
+  // Filter
+  @GetMapping("/filtrar/realizados")
+  public ResponseEntity<List<JogoDto>> filtrarJogosRealizados() {
+    List<JogoDto> jogos = jogoHandler.filtrarJogosRealizados();
+    return jogos == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(jogos);
+  }
+
+  @GetMapping("/filtrar/por-realizar")
+  public ResponseEntity<List<JogoDto>> filtrarJogosPorRealizar() {
+    List<JogoDto> jogos = jogoHandler.filtrarJogosPorRealizar();
+    return jogos == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(jogos);
+  }
+
+  @GetMapping("/filtrar/golos")
+  public ResponseEntity<List<JogoDto>> filtrarPorNumGolos(@RequestParam int numGolos) {
+    List<JogoDto> jogos = jogoHandler.filtrarPorNumGolos(numGolos);
+    return jogos == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(jogos);
+  }
+
+  @GetMapping("/filtrar/campo")
+  public ResponseEntity<List<JogoDto>> filtrarPorCampo(@RequestParam Campo campo) {
+    List<JogoDto> jogos = jogoHandler.filtrarPorCampo(campo);
+    return jogos == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(jogos);
+  }
+
+  @GetMapping("/filtrar/turno")
+  public ResponseEntity<List<JogoDto>> filtrarPorTurno(@RequestParam Turno turno) {
+    List<JogoDto> jogos = jogoHandler.filtrarPorTurno(turno);
+    return jogos == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(jogos);
   }
 }
