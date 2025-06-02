@@ -146,7 +146,7 @@ public class Jogo {
     this.campo = campo;
   }
 
-  public boolean getConcluido() {
+  public boolean isConcluido() {
     return concluido;
   }
 

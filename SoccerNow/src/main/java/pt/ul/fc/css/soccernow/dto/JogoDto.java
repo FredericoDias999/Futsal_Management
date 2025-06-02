@@ -10,16 +10,13 @@ public class JogoDto {
   private Long id;
   private LocalDate date;
   private boolean isAmigavel;
-  private Long titularCasaId;
-  private Long titularForaId;
-  private Long arbitroPrincipalId;
-  private List<Long> arbitrosIds;
+  private TitularDto titularCasa;
+  private TitularDto titularFora;
+  private ArbitroDto arbitroPrincipal;
+  private List<ArbitroDto> arbitros;
   private EstatisticasDto estatisticas;
-
   private Campo campo;
-
   private Turno turno;
-
   private boolean concluido;
 
   public JogoDto() {}
@@ -31,10 +28,7 @@ public class JogoDto {
     dto.setAmigavel(jogo.isAmigavel());
     dto.setTurno(jogo.getTurno());
     dto.setCampo(jogo.getCampo());
-    dto.setTitularCasaId(jogo.getTitularCasa().getId());
-    dto.setTitularForaId(jogo.getTitularFora().getId());
-    dto.setArbitroPrincipalId(jogo.getArbitroPrincipal().getId());
-    dto.setConcluido(jogo.getConcluido());
+    dto.setConcluido(jogo.isConcluido());
     // dto.setArbitrosIds(jogo.getArbitros()); mapear arbitros to arbitors ID
     dto.setEstatisticas(EstatisticasMapper.toDto(jogo.getEstatisticas()));
     return dto;
@@ -70,36 +64,36 @@ public class JogoDto {
     isAmigavel = amigavel;
   }
 
-  public Long getTitularCasaId() {
-    return titularCasaId;
+  public TitularDto getTitularCasa() {
+    return titularCasa;
   }
 
-  public void setTitularCasaId(Long titularCasaId) {
-    this.titularCasaId = titularCasaId;
+  public void setTitularCasa(TitularDto titularCasa) {
+    this.titularCasa = titularCasa;
   }
 
-  public Long getTitularForaId() {
-    return titularForaId;
+  public TitularDto getTitularFora() {
+    return titularFora;
   }
 
-  public void setTitularForaId(Long titularForaId) {
-    this.titularForaId = titularForaId;
+  public void setTitularFora(TitularDto titularFora) {
+    this.titularFora = titularFora;
   }
 
-  public Long getArbitroPrincipalId() {
-    return arbitroPrincipalId;
+  public ArbitroDto getArbitroPrincipal() {
+    return arbitroPrincipal;
   }
 
-  public void setArbitroPrincipalId(Long arbitroPrincipalId) {
-    this.arbitroPrincipalId = arbitroPrincipalId;
+  public void setArbitroPrincipal(ArbitroDto arbitroPrincipal) {
+    this.arbitroPrincipal = arbitroPrincipal;
   }
 
-  public List<Long> getArbitrosIds() {
-    return arbitrosIds;
+  public List<ArbitroDto> getArbitros() {
+    return arbitros;
   }
 
-  public void setArbitrosIds(List<Long> arbitrosIds) {
-    this.arbitrosIds = arbitrosIds;
+  public void setArbitros(List<ArbitroDto> arbitros) {
+    this.arbitros = arbitros;
   }
 
   public EstatisticasDto getEstatisticas() {

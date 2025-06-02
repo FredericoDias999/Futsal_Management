@@ -12,7 +12,6 @@ public class CampeonatoPontosDto {
   private List<Long> equipasIds = new ArrayList<>();
   private List<Long> jogosIds = new ArrayList<>();
   private List<Long> conquistasIds = new ArrayList<>();
-
   private List<PontuacaoDto> pontuacoes = new ArrayList<>();
 
   // Constructors

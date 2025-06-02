@@ -42,20 +42,42 @@ public class EquipaIntegrationTest {
         .perform(get("/api/equipas/equipa/" + benficaId))
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.id", is(benficaId.intValue())))
-        .andExpect(jsonPath("$.nome", is("Benfica")));
+        .andExpect(jsonPath("$.nome", is("Benfica")))
+        .andExpect(jsonPath("$.jogadores", hasSize(2)))
+        .andExpect(
+            jsonPath("$.jogadores[*].nome", containsInAnyOrder("Pedro GK", "Carlos Jogador1")))
+        .andExpect(jsonPath("$.equipaInicial").exists())
+        .andExpect(jsonPath("$.equipaInicial.gk.nome", is("Pedro GK")))
+        .andExpect(jsonPath("$.equipaInicial.jogadores", hasSize(2)))
+        .andExpect(
+            jsonPath(
+                "$.equipaInicial.jogadores[*].nome",
+                containsInAnyOrder("Pedro GK", "Carlos Jogador1")))
+        .andExpect(jsonPath("$.conquistas", hasSize(1)))
+        .andExpect(jsonPath("$.conquistas[0].posicao", is("PRIMEIRO")))
+        .andExpect(jsonPath("$.conquistas[0].campeonatoId", is(999)));
+    /*.andExpect(jsonPath("$.historicoJogos", hasSize(greaterThanOrEqualTo(1))))
+    .andExpect(jsonPath("$.historicoJogos[0].campo", is("CAMPO_A")))
+    .andExpect(jsonPath("$.historicoJogos[0].turno", is("DIA")))
+    .andExpect(jsonPath("$.historicoJogos[0].concluido", is(true)))*/
+  }
+
+  @Test
+  public void testGetEquipaByIdNotFound() throws Exception {
+    mockMvc.perform(get("/api/equipas/equipa/6")).andExpect(status().isNotFound());
   }
 
   @Test
   @DirtiesContext
   public void testCreateEquipa() throws Exception {
-    EquipaDto newEquipa = new EquipaDto();
-    newEquipa.setNome("Braga");
+    EquipaDto equipaDto = new EquipaDto();
+    equipaDto.setNome("Braga");
 
     mockMvc
         .perform(
             post("/api/equipas/equipa")
                 .contentType(MediaType.APPLICATION_JSON)
-                .content(objectMapper.writeValueAsString(newEquipa)))
+                .content(objectMapper.writeValueAsString(equipaDto)))
         .andExpect(status().isCreated())
         .andExpect(jsonPath("$.nome", is("Braga")));
   }

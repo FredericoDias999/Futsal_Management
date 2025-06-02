@@ -8,12 +8,7 @@ import org.springframework.stereotype.Service;
 import pt.ul.fc.css.soccernow.dto.CartaoDto;
 import pt.ul.fc.css.soccernow.dto.EstatisticasDto;
 import pt.ul.fc.css.soccernow.dto.GoloDto;
-import pt.ul.fc.css.soccernow.entities.Cartao;
-import pt.ul.fc.css.soccernow.entities.Estatisticas;
-import pt.ul.fc.css.soccernow.entities.Golo;
-import pt.ul.fc.css.soccernow.entities.Jogador;
-import pt.ul.fc.css.soccernow.entities.Jogo;
-import pt.ul.fc.css.soccernow.entities.Titular;
+import pt.ul.fc.css.soccernow.entities.*;
 import pt.ul.fc.css.soccernow.repositories.EstatisticasRepository;
 import pt.ul.fc.css.soccernow.repositories.JogadorRepository;
 import pt.ul.fc.css.soccernow.repositories.JogoRepository;
@@ -121,7 +116,7 @@ public class EstatisticasHandler extends BaseHandler<Estatisticas, EstatisticasD
     }
   }
 
-  public Estatisticas setVencedor(Long jogoId, Long vencedorId) {
+  public Estatisticas serResultado(Long jogoId, ResultadoJogo resultado) {
     Optional<Jogo> jogoOpt = jogoRepository.findById(jogoId);
     if (jogoOpt.isPresent()) {
       Jogo jogo = jogoOpt.get();
@@ -129,15 +124,9 @@ public class EstatisticasHandler extends BaseHandler<Estatisticas, EstatisticasD
       if (estatisticas == null) {
         throw new IllegalStateException("Estatísticas não encontradas para este jogo.");
       }
-      Optional<Titular> vencedorOpt = equipaDeJogoRepository.findById(vencedorId);
-      if (vencedorOpt.isPresent()) {
-        Titular vencedor = vencedorOpt.get();
-        estatisticas.setVencedor(vencedor);
-        estatisticasRepository.save(estatisticas);
-        return estatisticas;
-      } else {
-        throw new IllegalArgumentException("Equipa vencedora não encontrada.");
-      }
+      estatisticas.setResultado(resultado);
+      estatisticasRepository.save(estatisticas);
+      return estatisticas;
     } else {
       throw new IllegalArgumentException("Jogo não encontrado com id: " + jogoId);
     }
@@ -214,11 +203,7 @@ public class EstatisticasHandler extends BaseHandler<Estatisticas, EstatisticasD
             .toList();
     entity.setCartoes(cartoes);
 
-    Titular vencedor =
-        equipaDeJogoRepository
-            .findById(dto.getVencedorId())
-            .orElseThrow(() -> new IllegalArgumentException("Equipa vencedora não encontrada."));
-    entity.setVencedor(vencedor);
+    entity.setResultado(dto.getResultado());
 
     Jogo jogo =
         jogoRepository

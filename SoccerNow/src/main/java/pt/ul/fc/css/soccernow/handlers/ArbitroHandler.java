@@ -1,5 +1,6 @@
 package pt.ul.fc.css.soccernow.handlers;
 
+import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -7,6 +8,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import pt.ul.fc.css.soccernow.dto.ArbitroDto;
 import pt.ul.fc.css.soccernow.entities.Arbitro;
+import pt.ul.fc.css.soccernow.mappers.ArbitroMapper;
 import pt.ul.fc.css.soccernow.repositories.ArbitroRepository;
 
 @Service
@@ -21,12 +23,12 @@ public class ArbitroHandler extends BaseHandler<Arbitro, ArbitroDto> {
 
   @Override
   protected ArbitroDto toDto(Arbitro arbitro) {
-    return ArbitroDto.fromEntity(arbitro);
+    return ArbitroMapper.toDto(arbitro);
   }
 
   @Override
   protected Arbitro toEntity(ArbitroDto dto) {
-    return dto.toEntity();
+    return ArbitroMapper.toEntity(dto);
   }
 
   @Override
@@ -51,16 +53,25 @@ public class ArbitroHandler extends BaseHandler<Arbitro, ArbitroDto> {
   // Filter
   public List<ArbitroDto> filtrarPorNome(String nome) {
     List<Arbitro> arbitros = arbitroRepository.findByNomeContainingIgnoreCase(nome);
-    return arbitros == null ? null : arbitros.stream().map(ArbitroDto::fromEntity).toList();
+
+    return arbitros == null
+        ? Collections.emptyList()
+        : arbitros.stream().map(ArbitroMapper::toDto).toList();
   }
 
   public List<ArbitroDto> filtrarPorJogos(long numJogos) {
     List<Arbitro> arbitros = arbitroRepository.findByNumeroJogosOficiados(numJogos);
-    return arbitros == null ? null : arbitros.stream().map(ArbitroDto::fromEntity).toList();
+
+    return arbitros == null
+        ? Collections.emptyList()
+        : arbitros.stream().map(ArbitroMapper::toDto).toList();
   }
 
   public List<ArbitroDto> filtrarPorCartoes(long numCartoes) {
     List<Arbitro> arbitros = arbitroRepository.findByNumeroCartoesMostrados(numCartoes);
-    return arbitros == null ? null : arbitros.stream().map(ArbitroDto::fromEntity).toList();
+
+    return arbitros == null
+        ? Collections.emptyList()
+        : arbitros.stream().map(ArbitroMapper::toDto).toList();
   }
 }

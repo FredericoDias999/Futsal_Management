@@ -4,8 +4,12 @@ import java.util.List;
 
 public class TitularDto {
   private Long id;
-  private List<Long> titularesIds;
-  private Long gkId;
+
+  private String nome;
+
+  private List<JogadorDto> jogadores;
+  private JogadorDto gk;
+  private Long equipaId;
 
   public Long getId() {
     return id;
@@ -15,19 +19,35 @@ public class TitularDto {
     this.id = id;
   }
 
-  public List<Long> getTitularesId() {
-    return titularesIds;
+  public String getNome() {
+    return nome;
   }
 
-  public void setTitularesId(List<Long> titularesIds) {
-    this.titularesIds = titularesIds;
+  public void setNome(String nome) {
+    this.nome = nome;
   }
 
-  public Long getGkId() {
-    return gkId;
+  public List<JogadorDto> getJogadores() {
+    return jogadores;
   }
 
-  public void setGkId(Long gkId) {
-    this.gkId = gkId;
+  public void setJogadores(List<JogadorDto> jogadores) {
+    this.jogadores = jogadores;
+  }
+
+  public JogadorDto getGk() {
+    return gk;
+  }
+
+  public void setGk(JogadorDto gk) {
+    this.gk = gk;
+  }
+
+  public Long getEquipaId() {
+    return equipaId;
+  }
+
+  public void setEquipaId(Long equipaId) {
+    this.equipaId = equipaId;
   }
 }

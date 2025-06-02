@@ -1,7 +1,5 @@
 package pt.ul.fc.css.soccernow.dto;
 
-import pt.ul.fc.css.soccernow.entities.Arbitro;
-
 public class ArbitroDto extends UtilizadorDto {
   private Long id;
   private String nome;
@@ -13,22 +11,6 @@ public class ArbitroDto extends UtilizadorDto {
     this.id = id;
     this.nome = nome;
     this.certificado = certificado;
-  }
-
-  public static ArbitroDto fromEntity(Arbitro arbitro) {
-    ArbitroDto dto = new ArbitroDto();
-    dto.setId(arbitro.getId());
-    dto.setNome(arbitro.getNome());
-    dto.setCertificado(arbitro.isCertificado());
-    return dto;
-  }
-
-  public Arbitro toEntity() {
-    Arbitro arbitro = new Arbitro();
-    arbitro.setId(this.id);
-    arbitro.setNome(this.nome);
-    arbitro.setCertificado(this.certificado);
-    return arbitro;
   }
 
   // Getters and setters

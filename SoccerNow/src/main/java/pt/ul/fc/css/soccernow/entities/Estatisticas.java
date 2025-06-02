@@ -21,9 +21,8 @@ public class Estatisticas {
   @OneToMany(mappedBy = "estatisticas", cascade = CascadeType.ALL, orphanRemoval = true)
   private List<Cartao> cartoes;
 
-  @OneToOne
-  @JoinColumn(name = "vencedor_id")
-  private Titular vencedor;
+  @Enumerated(EnumType.STRING)
+  private ResultadoJogo resultado;
 
   private int golosCasa;
   private int golosFora;
@@ -69,12 +68,12 @@ public class Estatisticas {
     return cartoes.add(cartao);
   }
 
-  public Titular getVencedor() {
-    return vencedor;
+  public ResultadoJogo getResultado() {
+    return resultado;
   }
 
-  public void setVencedor(Titular vencedor) {
-    this.vencedor = vencedor;
+  public void setResultado(ResultadoJogo resultado) {
+    this.resultado = resultado;
   }
 
   public int getGolosCasa() {

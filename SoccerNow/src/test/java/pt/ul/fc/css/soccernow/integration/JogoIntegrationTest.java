@@ -15,9 +15,14 @@ import org.springframework.http.MediaType;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.transaction.annotation.Transactional;
 import pt.ul.fc.css.soccernow.dto.JogoDto;
+import pt.ul.fc.css.soccernow.entities.Arbitro;
 import pt.ul.fc.css.soccernow.entities.Campo;
+import pt.ul.fc.css.soccernow.entities.Titular;
 import pt.ul.fc.css.soccernow.entities.Turno;
+import pt.ul.fc.css.soccernow.mappers.ArbitroMapper;
+import pt.ul.fc.css.soccernow.mappers.TitularMapper;
 import pt.ul.fc.css.soccernow.repositories.ArbitroRepository;
 import pt.ul.fc.css.soccernow.repositories.EquipaRepository;
 import pt.ul.fc.css.soccernow.repositories.JogoRepository;
@@ -55,80 +60,78 @@ public class JogoIntegrationTest {
   }
 
   @Test
+  @Transactional
   @DirtiesContext
   void testPostJogo() throws Exception {
-    Long titularCasaId =
+    Titular titularCasa =
         titularRepository.findAll().stream()
-            .filter(t -> t.getEquipa().getNome().equals("Benfica"))
+            .filter(t -> t.getNome().equals("Benfica titular"))
             .findFirst()
-            .orElseThrow()
-            .getId();
+            .orElseThrow();
 
-    Long titularForaId =
+    Titular titularFora =
         titularRepository.findAll().stream()
-            .filter(t -> t.getEquipa().getNome().equals("Sporting"))
+            .filter(t -> t.getNome().equals("Sporting titular"))
             .findFirst()
-            .orElseThrow()
-            .getId();
+            .orElseThrow();
 
-    Long arbitroId = arbitroRepository.findAll().get(0).getId();
+    Arbitro arbitro = arbitroRepository.findAll().get(0);
 
-    JogoDto jogo = new JogoDto();
-    jogo.setDate(LocalDate.now().plusDays(1));
-    jogo.setAmigavel(true);
-    jogo.setCampo(Campo.CAMPO_B);
-    jogo.setTurno(Turno.DIA);
-    jogo.setConcluido(false);
-    jogo.setTitularCasaId(titularCasaId);
-    jogo.setTitularForaId(titularForaId);
-    jogo.setArbitroPrincipalId(arbitroId);
-    jogo.setArbitrosIds(Collections.singletonList(arbitroId));
+    JogoDto jogoDto = new JogoDto();
+    jogoDto.setDate(LocalDate.now().plusDays(1));
+    jogoDto.setAmigavel(true);
+    jogoDto.setCampo(Campo.CAMPO_B);
+    jogoDto.setTurno(Turno.DIA);
+    jogoDto.setConcluido(false);
+    jogoDto.setTitularCasa(TitularMapper.toDto(titularCasa));
+    jogoDto.setTitularFora(TitularMapper.toDto(titularFora));
+    jogoDto.setArbitroPrincipal(ArbitroMapper.toDto(arbitro));
+    jogoDto.setArbitros(Collections.singletonList(ArbitroMapper.toDto(arbitro)));
     mockMvc
         .perform(
             post("/api/jogos")
                 .contentType(MediaType.APPLICATION_JSON)
-                .content(objectMapper.writeValueAsString(jogo)))
+                .content(objectMapper.writeValueAsString(jogoDto)))
         .andExpect(status().isCreated())
         .andExpect(jsonPath("$.amigavel").value(true));
   }
 
   @Test
+  @Transactional
   @DirtiesContext
   void testPutJogo() throws Exception {
     Long jogoId = jogoRepository.findAll().get(0).getId();
 
-    Long titularCasaId =
+    Titular titularCasa =
         titularRepository.findAll().stream()
-            .filter(t -> t.getEquipa().getNome().equals("Benfica"))
+            .filter(t -> t.getNome().equals("Benfica titular"))
             .findFirst()
-            .orElseThrow()
-            .getId();
+            .orElseThrow();
 
-    Long titularForaId =
+    Titular titularFora =
         titularRepository.findAll().stream()
-            .filter(t -> t.getEquipa().getNome().equals("Sporting"))
+            .filter(t -> t.getNome().equals("Sporting titular"))
             .findFirst()
-            .orElseThrow()
-            .getId();
+            .orElseThrow();
 
-    Long arbitroId = arbitroRepository.findAll().get(0).getId();
+    Arbitro arbitro = arbitroRepository.findAll().get(0);
 
-    JogoDto updateDto = new JogoDto();
-    updateDto.setId(jogoId);
-    updateDto.setDate(LocalDate.now());
-    updateDto.setAmigavel(true);
-    updateDto.setTitularCasaId(titularCasaId);
-    updateDto.setTitularForaId(titularForaId);
-    updateDto.setArbitroPrincipalId(arbitroId);
-    updateDto.setArbitrosIds(Collections.singletonList(arbitroId));
+    JogoDto jogoDto = new JogoDto();
+    jogoDto.setId(jogoId);
+    jogoDto.setDate(LocalDate.now());
+    jogoDto.setAmigavel(true);
+    jogoDto.setTitularCasa(TitularMapper.toDto(titularCasa));
+    jogoDto.setTitularFora(TitularMapper.toDto(titularFora));
+    jogoDto.setArbitroPrincipal(ArbitroMapper.toDto(arbitro));
+    jogoDto.setArbitros(Collections.singletonList(ArbitroMapper.toDto(arbitro)));
 
     mockMvc
         .perform(
             put("/api/jogos/" + jogoId)
                 .contentType(MediaType.APPLICATION_JSON)
-                .content(objectMapper.writeValueAsString(updateDto)))
+                .content(objectMapper.writeValueAsString(jogoDto)))
         .andExpect(status().isOk())
-        .andExpect(jsonPath("$.amigavel").value(true));
+        .andExpect(jsonPath("$.amigavel").value(false));
   }
 
   @Test

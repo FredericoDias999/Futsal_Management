@@ -10,7 +10,6 @@ import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMock
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
-import pt.ul.fc.css.soccernow.repositories.UtilizadorRepository;
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -18,7 +17,6 @@ import pt.ul.fc.css.soccernow.repositories.UtilizadorRepository;
 public class UtilizadorIntegrationTest {
 
   @Autowired private MockMvc mockMvc;
-  @Autowired private UtilizadorRepository utilizadorRepository;
 
   @Test
   void testGetUtilizadorById() throws Exception {
@@ -27,6 +25,12 @@ public class UtilizadorIntegrationTest {
         .perform(get("/api/utilizadores/3"))
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.nome").value("Carlos Jogador1"));
+  }
+
+  @Test
+  void testGetUtilizadorByIdNotFound() throws Exception {
+
+    mockMvc.perform(get("/api/utilizadores/10")).andExpect(status().isNotFound());
   }
 
   @Test

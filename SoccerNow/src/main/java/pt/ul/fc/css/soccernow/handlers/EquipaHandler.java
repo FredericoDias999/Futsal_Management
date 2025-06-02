@@ -12,6 +12,7 @@ import pt.ul.fc.css.soccernow.dto.JogadorDto;
 import pt.ul.fc.css.soccernow.entities.Equipa;
 import pt.ul.fc.css.soccernow.entities.Jogador;
 import pt.ul.fc.css.soccernow.entities.Titular;
+import pt.ul.fc.css.soccernow.mappers.EquipaMapper;
 import pt.ul.fc.css.soccernow.repositories.EquipaRepository;
 import pt.ul.fc.css.soccernow.repositories.JogadorRepository;
 import pt.ul.fc.css.soccernow.repositories.JogoRepository;
@@ -107,30 +108,36 @@ public class EquipaHandler {
   // Procurar equipa pelo nome
   public EquipaDto procurarEquipaNome(String nome) {
     Equipa equipa = equipaRepository.findByNome(nome);
-    return equipa != null ? toDto(equipa) : null; // Converte a entidade Equipa para DTO
+    return equipa != null
+        ? EquipaMapper.toDto(equipa)
+        : null; // Converte a entidade Equipa para DTO
   }
 
   public EquipaDto procurarEquipaId(Long id) {
     Optional<Equipa> equipa = equipaRepository.findById(id);
-    return equipa.isPresent() ? toDto(equipa.get()) : null; // Converte a entidade Equipa para DTO
+    return equipa.isPresent()
+        ? EquipaMapper.toDto(equipa.get())
+        : null; // Converte a entidade Equipa para DTO
   }
 
-  // Método para converter de Equipa para EquipaDto
+  // Método para converter de Equipa para EquipaDto (Deprecated)
   public EquipaDto toDto(Equipa equipa) {
     if (equipa == null) return null;
 
     EquipaDto equipaDto = new EquipaDto();
-    equipaDto.setId(equipa.getId()); // <-- ESTA LINHA É ESSENCIAL
+    equipaDto.setId(equipa.getId());
     equipaDto.setNome(equipa.getNome());
-    equipaDto.setJogadores(
-        equipa.getJogadores().stream()
-            .map(jogador -> utilizadorHandler.mapToDtoP(jogador))
-            .collect(Collectors.toList()));
+    if (equipa.getJogadores() != null) {
+      equipaDto.setJogadores(
+          equipa.getJogadores().stream()
+              .map(jogador -> utilizadorHandler.mapToDtoP(jogador))
+              .collect(Collectors.toList()));
+    }
 
     return equipaDto;
   }
 
-  // Método para converter de JogadorDto para Jogador
+  // Método para converter de JogadorDto para Jogador (Deprecated)
   public Jogador toEntity(JogadorDto jogadorDto) {
     if (jogadorDto == null) return null;
     Jogador jogador = new Jogador();

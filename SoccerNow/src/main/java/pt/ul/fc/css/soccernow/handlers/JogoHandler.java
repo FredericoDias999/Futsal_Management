@@ -1,15 +1,15 @@
 package pt.ul.fc.css.soccernow.handlers;
 
 import jakarta.persistence.EntityNotFoundException;
+import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
-import java.util.stream.Collectors;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import pt.ul.fc.css.soccernow.dto.*;
 import pt.ul.fc.css.soccernow.entities.*;
 import pt.ul.fc.css.soccernow.exceptions.JogoInUseException;
-import pt.ul.fc.css.soccernow.mappers.EstatisticasMapper;
+import pt.ul.fc.css.soccernow.mappers.JogoMapper;
 import pt.ul.fc.css.soccernow.repositories.*;
 
 @Component
@@ -35,12 +35,14 @@ public class JogoHandler extends BaseHandler<Jogo, JogoDto> {
 
   @Override
   protected JogoDto toDto(Jogo jogo) {
-    return JogoDto.fromEntity(jogo);
+    return JogoMapper.toDto(jogo);
   }
 
   @Override
   protected Jogo toEntity(JogoDto dto) {
-    Jogo jogo;
+
+    return JogoMapper.toEntity(dto);
+    /*Jogo jogo;
 
     if (dto.getId() != null) {
       jogo = jogoRepository.findById(dto.getId()).orElse(new Jogo());
@@ -92,7 +94,7 @@ public class JogoHandler extends BaseHandler<Jogo, JogoDto> {
             .toList();
     jogo.setArbitros(arbitros);
 
-    return jogo;
+    return jogo;*/
   }
 
   @Override
@@ -104,7 +106,7 @@ public class JogoHandler extends BaseHandler<Jogo, JogoDto> {
 
   @Override
   protected void updateEntityFields(Jogo jogo, JogoDto dto) {
-    jogo.setDate(dto.getDate());
+    /*jogo.setDate(dto.getDate());
 
     jogo.setAmigavel(dto.isAmigavel());
 
@@ -135,7 +137,7 @@ public class JogoHandler extends BaseHandler<Jogo, JogoDto> {
             .orElseThrow(() -> new IllegalArgumentException("Titular Fora não encontrada"));
 
     jogo.setTitularCasa(equipaCasa);
-    jogo.setTitularFora(titularFora);
+    jogo.setTitularFora(titularFora);*/
   }
 
   @Override
@@ -163,26 +165,31 @@ public class JogoHandler extends BaseHandler<Jogo, JogoDto> {
 
   public List<JogoDto> filtrarJogosRealizados() {
     List<Jogo> jogos = jogoRepository.findByConcluidoTrue();
-    return jogos == null ? null : jogos.stream().map(JogoDto::fromEntity).toList();
+
+    return jogos == null ? Collections.emptyList() : jogos.stream().map(JogoMapper::toDto).toList();
   }
 
   public List<JogoDto> filtrarJogosPorRealizar() {
     List<Jogo> jogos = jogoRepository.findByConcluidoFalse();
-    return jogos == null ? null : jogos.stream().map(JogoDto::fromEntity).toList();
+
+    return jogos == null ? Collections.emptyList() : jogos.stream().map(JogoMapper::toDto).toList();
   }
 
   public List<JogoDto> filtrarPorNumGolos(int numGolos) {
     List<Jogo> jogos = jogoRepository.findByTotalGolos(numGolos);
-    return jogos == null ? null : jogos.stream().map(JogoDto::fromEntity).toList();
+
+    return jogos == null ? Collections.emptyList() : jogos.stream().map(JogoMapper::toDto).toList();
   }
 
   public List<JogoDto> filtrarPorCampo(Campo campo) {
     List<Jogo> jogos = jogoRepository.findByCampo(campo);
-    return jogos == null ? null : jogos.stream().map(JogoDto::fromEntity).toList();
+
+    return jogos == null ? Collections.emptyList() : jogos.stream().map(JogoMapper::toDto).toList();
   }
 
   public List<JogoDto> filtrarPorTurno(Turno turno) {
     List<Jogo> jogos = jogoRepository.findByTurno(turno);
-    return jogos == null ? null : jogos.stream().map(JogoDto::fromEntity).toList();
+
+    return jogos == null ? Collections.emptyList() : jogos.stream().map(JogoMapper::toDto).toList();
   }
 }
