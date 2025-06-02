@@ -7,8 +7,7 @@
         <thead>
           <tr>
             <th>Id</th>
-            <th>Name</th>
-            <th>Vat</th>
+            <th>Nome</th>
           </tr>
         </thead>
         <tbody>
@@ -16,8 +15,8 @@
             <td th:text="${u.id}">...</td>
             <td>
               <a
-                th:href="@{/api/utilizadores/utilizadores} + ${u.id}"
-                th:text="${u.name}"
+                th:href="@{/web/utilizadores/{id}(id=${u.id})}"
+                th:text="${u.nome}"
                 >...</a
               >
             </td>

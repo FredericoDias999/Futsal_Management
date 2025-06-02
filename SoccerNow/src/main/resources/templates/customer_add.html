@@ -2,28 +2,20 @@
 <html th:replace="~{layout :: layout(~{::section})}">
   <body>
     <section>
-      <h2>Add new Customer:</h2>
+      <h2>Adicionar novo Jogador:</h2>
 
       <div class="error" th:text="${error}"></div>
 
       <form
         action="#"
-        th:action="@{/api/utilizadores/utilizador}"
-        th:object="${customer}"
+        th:action="@{/web/utilizadores/createPlayer}"
+        th:object="${jogador}"
         method="post"
       >
-        <label for="name">Name:</label
-        ><input name="name" th:field="*{name}" /><br />
-        <label for="vat">VAT:</label
-        ><input name="vat" th:field="*{vat}" /><br />
-        <label for="notes">Notes:</label
-        ><textarea
-          name="notes"
-          th:field="*{notes}"
-          rows="5"
-          cols="33"
-        ></textarea
-        ><br />
+        <label for="nome">Nome:</label
+        ><input name="nome" th:field="*{nome}" /><br />
+        <label for="position">GoalKeeper:</label
+        ><input name="position" th:field="*{position}" type="checkbox" /><br />
         <input type="submit" value="Add" />
       </form>
     </section>
