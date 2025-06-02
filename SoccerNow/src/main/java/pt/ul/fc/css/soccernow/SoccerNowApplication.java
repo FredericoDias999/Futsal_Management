@@ -18,7 +18,16 @@ public class SoccerNowApplication {
     @Transactional
     public CommandLineRunner demo() {
         return (args) -> {
-            System.out.println("do some sanity tests here");
+            try {
+            System.out.println("Executando sanity tests");
+
+            // Código de teste aqui
+            // Por exemplo: int x = 1 / 0;
+
+        } catch (Exception e) {
+            // Mostra o stacktrace completo no console
+            e.printStackTrace();
+        }
         };
     }
 }
