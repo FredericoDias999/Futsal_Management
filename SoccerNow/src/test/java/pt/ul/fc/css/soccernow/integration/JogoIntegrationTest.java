@@ -17,16 +17,11 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.annotation.Transactional;
 import pt.ul.fc.css.soccernow.dto.JogoDto;
-import pt.ul.fc.css.soccernow.entities.Arbitro;
-import pt.ul.fc.css.soccernow.entities.Campo;
-import pt.ul.fc.css.soccernow.entities.Titular;
-import pt.ul.fc.css.soccernow.entities.Turno;
+import pt.ul.fc.css.soccernow.entities.*;
 import pt.ul.fc.css.soccernow.mappers.ArbitroMapper;
+import pt.ul.fc.css.soccernow.mappers.JogoMapper;
 import pt.ul.fc.css.soccernow.mappers.TitularMapper;
-import pt.ul.fc.css.soccernow.repositories.ArbitroRepository;
-import pt.ul.fc.css.soccernow.repositories.EquipaRepository;
-import pt.ul.fc.css.soccernow.repositories.JogoRepository;
-import pt.ul.fc.css.soccernow.repositories.TitularRepository;
+import pt.ul.fc.css.soccernow.repositories.*;
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -93,16 +88,18 @@ public class JogoIntegrationTest {
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(objectMapper.writeValueAsString(jogoDto)))
         .andExpect(status().isCreated())
-        .andExpect(jsonPath("$.amigavel").value(true));
+        .andExpect(jsonPath("$.amigavel").value(true))
+        .andExpect(jsonPath("$.campo").value("CAMPO_B"))
+        .andExpect(jsonPath("$.turno").value("DIA"));
   }
 
   @Test
   @Transactional
   @DirtiesContext
   void testPutJogo() throws Exception {
-    Long jogoId = jogoRepository.findAll().get(0).getId();
+    Jogo jogo = jogoRepository.findAll().get(0);
 
-    Titular titularCasa =
+    /*Titular titularCasa =
         titularRepository.findAll().stream()
             .filter(t -> t.getNome().equals("Benfica titular"))
             .findFirst()
@@ -114,24 +111,23 @@ public class JogoIntegrationTest {
             .findFirst()
             .orElseThrow();
 
-    Arbitro arbitro = arbitroRepository.findAll().get(0);
+    Arbitro arbitro = arbitroRepository.findAll().get(0);*/
 
-    JogoDto jogoDto = new JogoDto();
-    jogoDto.setId(jogoId);
-    jogoDto.setDate(LocalDate.now());
+    JogoDto jogoDto = JogoMapper.toDto(jogo);
+    // jogoDto.setDate(LocalDate.now());
     jogoDto.setAmigavel(true);
-    jogoDto.setTitularCasa(TitularMapper.toDto(titularCasa));
+    /*    jogoDto.setTitularCasa(TitularMapper.toDto(titularCasa));
     jogoDto.setTitularFora(TitularMapper.toDto(titularFora));
     jogoDto.setArbitroPrincipal(ArbitroMapper.toDto(arbitro));
-    jogoDto.setArbitros(Collections.singletonList(ArbitroMapper.toDto(arbitro)));
+    jogoDto.setArbitros(Collections.singletonList(ArbitroMapper.toDto(arbitro)));*/
 
     mockMvc
         .perform(
-            put("/api/jogos/" + jogoId)
+            put("/api/jogos/" + jogoDto.getId())
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(objectMapper.writeValueAsString(jogoDto)))
         .andExpect(status().isOk())
-        .andExpect(jsonPath("$.amigavel").value(false));
+        .andExpect(jsonPath("$.amigavel").value(true));
   }
 
   @Test

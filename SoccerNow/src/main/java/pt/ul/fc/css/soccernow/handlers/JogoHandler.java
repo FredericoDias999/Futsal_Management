@@ -4,6 +4,7 @@ import jakarta.persistence.EntityNotFoundException;
 import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import pt.ul.fc.css.soccernow.dto.*;
@@ -106,22 +107,23 @@ public class JogoHandler extends BaseHandler<Jogo, JogoDto> {
 
   @Override
   protected void updateEntityFields(Jogo jogo, JogoDto dto) {
-    /*jogo.setDate(dto.getDate());
+
+    if (dto.getDate() != null) jogo.setDate(dto.getDate());
 
     jogo.setAmigavel(dto.isAmigavel());
 
     Arbitro arbitroPrincipal =
         arbitroRepository
-            .findById(dto.getArbitroPrincipalId())
+            .findById(dto.getArbitroPrincipal().getId())
             .orElseThrow(() -> new IllegalArgumentException("Árbitro principal não encontrado"));
     jogo.setArbitroPrincipal(arbitroPrincipal);
 
     List<Arbitro> arbitros =
-        dto.getArbitrosIds().stream()
+        dto.getArbitros().stream()
             .map(
                 arbitroDto ->
                     arbitroRepository
-                        .findById(arbitroDto)
+                        .findById(arbitroDto.getId())
                         .orElseThrow(
                             () -> new IllegalArgumentException("Árbitro auxiliar não encontrado")))
             .collect(Collectors.toList());
@@ -129,15 +131,21 @@ public class JogoHandler extends BaseHandler<Jogo, JogoDto> {
 
     Titular equipaCasa =
         titularRepository
-            .findById(dto.getTitularCasaId())
+            .findById(dto.getTitularCasa().getId())
             .orElseThrow(() -> new IllegalArgumentException("Titular Casa não encontrada"));
     Titular titularFora =
         titularRepository
-            .findById(dto.getTitularForaId())
+            .findById(dto.getTitularFora().getId())
             .orElseThrow(() -> new IllegalArgumentException("Titular Fora não encontrada"));
 
+    Estatisticas estatisticas =
+        estatisticasRepository
+            .findById(dto.getEstatisticas().getId())
+            .orElseThrow(() -> new IllegalArgumentException("Estatisticas Fora não encontrada"));
+
+    jogo.setEstatisticas(estatisticas);
     jogo.setTitularCasa(equipaCasa);
-    jogo.setTitularFora(titularFora);*/
+    jogo.setTitularFora(titularFora);
   }
 
   @Override

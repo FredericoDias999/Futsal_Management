@@ -83,4 +83,12 @@ public class Equipa implements IEquipa {
   public void setConquistas(List<Conquista> conquistas) {
     this.conquistas = conquistas;
   }
+
+  public void addJogador(Jogador jogador) {
+    this.jogadores.add(jogador);
+  }
+
+  public void removeJogador(Jogador jogador) {
+    this.jogadores.remove(jogador);
+  }
 }

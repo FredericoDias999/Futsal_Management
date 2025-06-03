@@ -9,18 +9,23 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import pt.ul.fc.css.soccernow.dto.EquipaDto;
 import pt.ul.fc.css.soccernow.dto.JogadorDto;
+import pt.ul.fc.css.soccernow.dto.TitularDto;
 import pt.ul.fc.css.soccernow.entities.Equipa;
 import pt.ul.fc.css.soccernow.entities.Jogador;
 import pt.ul.fc.css.soccernow.entities.Titular;
 import pt.ul.fc.css.soccernow.mappers.EquipaMapper;
+import pt.ul.fc.css.soccernow.mappers.TitularMapper;
 import pt.ul.fc.css.soccernow.repositories.EquipaRepository;
 import pt.ul.fc.css.soccernow.repositories.JogadorRepository;
 import pt.ul.fc.css.soccernow.repositories.JogoRepository;
+import pt.ul.fc.css.soccernow.repositories.TitularRepository;
 
 @Service
 public class EquipaHandler {
 
   @Autowired private EquipaRepository equipaRepository;
+
+  @Autowired private TitularRepository titularRepository;
 
   @Autowired private JogadorRepository jogadorRepository;
   @Autowired private JogoRepository jogoRepository;
@@ -149,5 +154,84 @@ public class EquipaHandler {
   public List<EquipaDto> getAll() {
     List<Equipa> equipas = equipaRepository.findAll();
     return equipas.stream().map(this::toDto).toList();
+  }
+
+  public EquipaDto adicionarJogador(Long equipaId, Long jogadorId) {
+    Optional<Equipa> equipaOpt = equipaRepository.findById(equipaId);
+    Optional<Jogador> jogadorOpt = jogadorRepository.findById(jogadorId);
+
+    if (equipaOpt.isPresent() && jogadorOpt.isPresent()) {
+      Equipa equipa = equipaOpt.get();
+      Jogador jogador = jogadorOpt.get();
+
+      equipa.addJogador(jogador);
+
+      equipaRepository.save(equipa);
+
+      return EquipaMapper.toDto(equipa);
+    }
+    return null;
+  }
+
+  public EquipaDto removerJogador(Long equipaId, Long jogadorId) {
+    Optional<Equipa> equipaOpt = equipaRepository.findById(equipaId);
+    Optional<Jogador> jogadorOpt = jogadorRepository.findById(jogadorId);
+
+    if (equipaOpt.isPresent() && jogadorOpt.isPresent()) {
+      Equipa equipa = equipaOpt.get();
+      Jogador jogador = jogadorOpt.get();
+
+      equipa.removeJogador(jogador);
+
+      equipaRepository.save(equipa);
+
+      return EquipaMapper.toDto(equipa);
+    }
+    return null;
+  }
+
+  public EquipaDto adicionarTitular(Long equipaId, TitularDto titularDto) {
+    if (titularDto.getNome() == null || titularDto.getNome().isBlank()) {
+      throw new IllegalArgumentException("O nome do titular é obrigatório.");
+    }
+
+    if (titularDto.getGk() == null) {
+      throw new IllegalArgumentException("O titular precisa de um guarda-redes.");
+    }
+
+    if (titularDto.getJogadores() == null || titularDto.getJogadores().size() > 5) {
+      throw new IllegalArgumentException("O titular deve ter no maximo 5 jogadores.");
+    }
+
+    boolean gkInList =
+        titularDto.getJogadores().stream()
+            .anyMatch(j -> j.getId().equals(titularDto.getGk().getId()));
+
+    if (!gkInList) {
+      throw new IllegalArgumentException("O guarda-redes deve estar na lista de jogadores");
+    }
+
+    Optional<Equipa> equipaOpt = equipaRepository.findById(equipaId);
+
+    if (equipaOpt.isPresent()) {
+      Equipa equipa = equipaOpt.get();
+
+      // Decide whether to allow replacement of existing titular
+      if (equipa.getEquipaInicial() != null) {
+        // Replace or throw error
+        titularRepository.delete(equipa.getEquipaInicial());
+      }
+
+      // Map titular to entity and associate
+      Titular titular = TitularMapper.toEntity(titularDto, equipa);
+
+      Titular savedTitular = titularRepository.save(titular);
+      equipa.setEquipaInicial(savedTitular);
+      Equipa savedEquipa = equipaRepository.save(equipa);
+
+      return EquipaMapper.toDto(savedEquipa);
+    }
+
+    return null;
   }
 }

@@ -9,6 +9,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import pt.ul.fc.css.soccernow.dto.EquipaDto;
 import pt.ul.fc.css.soccernow.dto.JogadorDto;
+import pt.ul.fc.css.soccernow.dto.TitularDto;
 import pt.ul.fc.css.soccernow.handlers.EquipaHandler;
 
 @RestController
@@ -21,17 +22,16 @@ public class EquipaController {
     this.equipaHandler = equipaHandler;
   }
 
-  @PostMapping("/equipa")
+  @PostMapping()
   public ResponseEntity<EquipaDto> criarEquipa(@RequestBody EquipaDto equipaDto) {
     EquipaDto novaEquipa = equipaHandler.criarEquipa(equipaDto.getNome(), equipaDto.getJogadores());
 
     return novaEquipa != null
-        ? ResponseEntity.created(URI.create("/api/equipas/equipa" + novaEquipa.getId()))
-            .body(novaEquipa)
+        ? ResponseEntity.created(URI.create("/api/equipas" + novaEquipa.getId())).body(novaEquipa)
         : ResponseEntity.badRequest().build();
   }
 
-  @PutMapping("/equipa/{id}")
+  @PutMapping("/{id}")
   public ResponseEntity<EquipaDto> atualizarEquipa(
       @PathVariable Long id, @RequestBody EquipaDto equipaDto) {
     List<JogadorDto> jogadores = equipaDto.getJogadores();
@@ -49,14 +49,14 @@ public class EquipaController {
     return ResponseEntity.ok(equipaHandler.getAll());
   }
 
-  @GetMapping("/equipa/nome/{nome}")
+  @GetMapping("/nome/{nome}")
   public ResponseEntity<EquipaDto> procurarEquipaPorNome(@PathVariable String nome) {
     EquipaDto equipa = equipaHandler.procurarEquipaNome(nome);
 
     return equipa != null ? ResponseEntity.ok(equipa) : ResponseEntity.badRequest().build();
   }
 
-  @GetMapping("/equipa/{id}")
+  @GetMapping("/{id}")
   public ResponseEntity<EquipaDto> procurarEquipaPorId(@PathVariable Long id) {
     boolean existe = equipaHandler.verificarEquipa(id);
     if (!existe) {
@@ -69,7 +69,7 @@ public class EquipaController {
   }
 
   // Endpoint para remover uma equipa
-  @DeleteMapping("/equipa/{id}")
+  @DeleteMapping("/{id}")
   public ResponseEntity<Void> removerEquipa(@PathVariable Long id) {
     boolean existe = equipaHandler.verificarEquipa(id);
 
@@ -78,6 +78,56 @@ public class EquipaController {
     }
     equipaHandler.removerEquipa(id);
     return ResponseEntity.noContent().build();
+  }
+
+  @PostMapping("/{id}/jogadores")
+  @ApiOperation(value = "Add new jogador", notes = "Adds a jogador and return the modified Equipa")
+  public ResponseEntity<EquipaDto> adicionarJogadorEquipa(
+      @PathVariable Long id, @RequestBody Long jogadorId) {
+
+    EquipaDto equipaAtualizada = equipaHandler.adicionarJogador(id, jogadorId);
+
+    return equipaAtualizada != null
+        ? ResponseEntity.ok(equipaAtualizada)
+        : ResponseEntity.notFound().build();
+  }
+
+  @DeleteMapping("/{id}/jogadores/{jogadorId}")
+  @ApiOperation(
+      value = "Remove jogadore from Equipa",
+      notes = "Remove a jogador and return the modified Equipa")
+  public ResponseEntity<EquipaDto> removerJogadorEquipa(
+      @PathVariable Long id, @RequestBody Long jogadorId) {
+
+    EquipaDto equipaAtualizada = equipaHandler.removerJogador(id, jogadorId);
+
+    return equipaAtualizada != null
+        ? ResponseEntity.ok(equipaAtualizada)
+        : ResponseEntity.notFound().build();
+  }
+
+  /*  @PostMapping("/{id}/conquistas")
+  @ApiOperation(value = "Add a conquista", notes = "Adds a conquista and return the modified Equipa")
+  public ResponseEntity<EquipaDto> adicionarConquistaEquipa(
+          @PathVariable Long id, @RequestBody ConquistaDto conquista) {
+
+    EquipaDto equipaAtualizada = equipaHandler.adicionaConquista(id, jogadorIds);
+
+    return equipaAtualizada != null
+            ? ResponseEntity.ok(equipaAtualizada)
+            : ResponseEntity.notFound().build();
+  }*/
+
+  @PutMapping("/{id}/titular")
+  @ApiOperation(value = "Add new titular", notes = "Adds a titular and return the modified Equipa")
+  public ResponseEntity<EquipaDto> adicionarJogadoresAEquipa(
+      @PathVariable Long id, @RequestBody TitularDto titular) {
+
+    EquipaDto equipaAtualizada = equipaHandler.adicionarTitular(id, titular);
+
+    return equipaAtualizada != null
+        ? ResponseEntity.ok(equipaAtualizada)
+        : ResponseEntity.notFound().build();
   }
 
   @ExceptionHandler(IllegalStateException.class)

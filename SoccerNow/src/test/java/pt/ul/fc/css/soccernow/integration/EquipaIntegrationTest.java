@@ -39,7 +39,7 @@ public class EquipaIntegrationTest {
     Long benficaId = equipaRepository.findByNome("Benfica").getId();
 
     mockMvc
-        .perform(get("/api/equipas/equipa/" + benficaId))
+        .perform(get("/api/equipas/" + benficaId))
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.id", is(benficaId.intValue())))
         .andExpect(jsonPath("$.nome", is("Benfica")))
@@ -64,7 +64,7 @@ public class EquipaIntegrationTest {
 
   @Test
   public void testGetEquipaByIdNotFound() throws Exception {
-    mockMvc.perform(get("/api/equipas/equipa/6")).andExpect(status().isNotFound());
+    mockMvc.perform(get("/api/equipas/6")).andExpect(status().isNotFound());
   }
 
   @Test
@@ -75,7 +75,7 @@ public class EquipaIntegrationTest {
 
     mockMvc
         .perform(
-            post("/api/equipas/equipa")
+            post("/api/equipas")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(objectMapper.writeValueAsString(equipaDto)))
         .andExpect(status().isCreated())
@@ -92,7 +92,7 @@ public class EquipaIntegrationTest {
 
     mockMvc
         .perform(
-            put("/api/equipas/equipa/" + sportingId)
+            put("/api/equipas/" + sportingId)
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(objectMapper.writeValueAsString(updateDto)))
         .andExpect(status().isOk())
@@ -106,7 +106,7 @@ public class EquipaIntegrationTest {
     Long sportingId = equipaRepository.findByNome("Sporting").getId();
 
     mockMvc
-        .perform(delete("/api/equipas/equipa/" + sportingId))
+        .perform(delete("/api/equipas/" + sportingId))
         .andExpect(status().isBadRequest())
         .andExpect(content().string("This team has participated in games and cannot be deleted."));
   }
