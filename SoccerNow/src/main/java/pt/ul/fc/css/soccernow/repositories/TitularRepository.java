@@ -8,4 +8,6 @@ import pt.ul.fc.css.soccernow.entities.Titular;
 public interface TitularRepository extends JpaRepository<Titular, Long> {
 
   List<Titular> findAllByJogadoresContaining(Jogador jogador);
+
+  Titular findByNome(String titularNome);
 }

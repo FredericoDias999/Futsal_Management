@@ -90,7 +90,13 @@ public class JogoIntegrationTest {
         .andExpect(status().isCreated())
         .andExpect(jsonPath("$.amigavel").value(true))
         .andExpect(jsonPath("$.campo").value("CAMPO_B"))
-        .andExpect(jsonPath("$.turno").value("DIA"));
+        .andExpect(jsonPath("$.turno").value("DIA"))
+        .andExpect(jsonPath("$.concluido").value(false))
+        .andExpect(jsonPath("$.titularCasa.nome").value("Benfica titular"))
+        .andExpect(jsonPath("$.titularFora.nome").value("Sporting titular"))
+        .andExpect(jsonPath("$.arbitroPrincipal.nome").value("João Arbitro"))
+        .andExpect(jsonPath("$.arbitros[0].nome").value("João Arbitro"));
+    // .andExpect(jsonPath("$.estatisticas"))
   }
 
   @Test

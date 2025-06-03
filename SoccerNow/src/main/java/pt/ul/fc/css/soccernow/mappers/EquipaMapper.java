@@ -56,10 +56,10 @@ public class EquipaMapper {
           dto.getJogadores().stream().map(JogadorMapper::toEntity).collect(Collectors.toList()));
     }
 
-    if (dto.getHistoricoJogos() != null) {
+    /*if (dto.getHistoricoJogos() != null) {
       equipa.setHistoricoJogos(
           dto.getHistoricoJogos().stream().map(JogoMapper::toEntity).collect(Collectors.toList()));
-    }
+    }*/
 
     if (conquistas != null) {
       equipa.setConquistas(conquistas);

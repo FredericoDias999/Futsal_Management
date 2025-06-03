@@ -7,6 +7,7 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
+import org.webjars.NotFoundException;
 import pt.ul.fc.css.soccernow.dto.*;
 import pt.ul.fc.css.soccernow.entities.*;
 import pt.ul.fc.css.soccernow.exceptions.JogoInUseException;
@@ -42,7 +43,18 @@ public class JogoHandler extends BaseHandler<Jogo, JogoDto> {
   @Override
   protected Jogo toEntity(JogoDto dto) {
 
-    return JogoMapper.toEntity(dto);
+    Titular titularCasa =
+        titularRepository
+            .findById(dto.getTitularCasa().getId())
+            .orElseThrow(() -> new NotFoundException("Titular casa not found"));
+
+    Titular titularFora =
+        titularRepository
+            .findById(dto.getTitularFora().getId())
+            .orElseThrow(() -> new NotFoundException("Titular fora not found"));
+
+    return JogoMapper.toEntity(dto, titularCasa, titularFora);
+
     /*Jogo jogo;
 
     if (dto.getId() != null) {
@@ -100,8 +112,32 @@ public class JogoHandler extends BaseHandler<Jogo, JogoDto> {
 
   @Override
   public JogoDto add(JogoDto dto) {
-    Jogo jogo = toEntity(dto);
-    jogo = getRepository().save(jogo);
+    Titular titularCasa =
+        titularRepository
+            .findById(dto.getTitularCasa().getId())
+            .orElseThrow(() -> new NotFoundException("Titular casa not found"));
+
+    Titular titularFora =
+        titularRepository
+            .findById(dto.getTitularFora().getId())
+            .orElseThrow(() -> new NotFoundException("Titular fora not found"));
+
+    // Check if same titular on both sides
+    if (titularCasa.getId().equals(titularFora.getId())) {
+      throw new IllegalArgumentException("Titular casa and titular fora must be different.");
+    }
+
+    // Check if jogo already exists on same date + turno + campo
+    boolean conflictExists =
+        jogoRepository.existsByDateAndCampoAndTurno(dto.getDate(), dto.getCampo(), dto.getTurno());
+    if (conflictExists) {
+      throw new IllegalArgumentException(
+          "Another jogo already exists on this date, campo, and turno.");
+    }
+
+    // Build entity and save
+    Jogo jogo = JogoMapper.toEntity(dto, titularCasa, titularFora);
+    jogo = jogoRepository.save(jogo);
     return toDto(jogo);
   }
 

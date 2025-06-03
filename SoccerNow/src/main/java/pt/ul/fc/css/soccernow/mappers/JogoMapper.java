@@ -4,6 +4,7 @@ import java.util.stream.Collectors;
 import pt.ul.fc.css.soccernow.dto.JogoDto;
 import pt.ul.fc.css.soccernow.entities.Estatisticas;
 import pt.ul.fc.css.soccernow.entities.Jogo;
+import pt.ul.fc.css.soccernow.entities.Titular;
 
 public class JogoMapper {
 
@@ -44,7 +45,7 @@ public class JogoMapper {
     return dto;
   }
 
-  public static Jogo toEntity(JogoDto dto) {
+  public static Jogo toEntity(JogoDto dto, Titular titularCasa, Titular titularFora) {
     if (dto == null) return null;
 
     Jogo jogo = new Jogo();
@@ -52,14 +53,16 @@ public class JogoMapper {
     if (dto.getId() != null) {
       jogo.setId(dto.getId());
     }
+
     jogo.setDate(dto.getDate());
     jogo.setAmigavel(dto.isAmigavel());
     jogo.setTurno(dto.getTurno());
     jogo.setCampo(dto.getCampo());
     jogo.setConcluido(dto.isConcluido());
 
-    /*jogo.setTitularCasa(titularCasa);
-    jogo.setTitularFora(titularFora);*/
+    jogo.setTitularCasa(titularCasa);
+    jogo.setTitularFora(titularFora);
+
     jogo.setArbitroPrincipal(ArbitroMapper.toEntity(dto.getArbitroPrincipal()));
     jogo.setArbitros(
         dto.getArbitros().stream().map(ArbitroMapper::toEntity).collect(Collectors.toList()));
