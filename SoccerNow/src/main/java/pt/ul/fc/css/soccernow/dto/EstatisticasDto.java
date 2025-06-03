@@ -1,5 +1,6 @@
 package pt.ul.fc.css.soccernow.dto;
 
+import java.util.ArrayList;
 import java.util.List;
 import pt.ul.fc.css.soccernow.entities.Estatisticas;
 import pt.ul.fc.css.soccernow.entities.ResultadoJogo;
@@ -8,8 +9,8 @@ public class EstatisticasDto {
 
   private Long id;
   private Long jogoId;
-  private List<GoloDto> golos;
-  private List<CartaoDto> cartoes;
+  private List<GoloDto> golos = new ArrayList<>();
+  private List<CartaoDto> cartoes = new ArrayList<>();
   private ResultadoJogo resultado;
   private int golosCasa;
   private int golosFora;

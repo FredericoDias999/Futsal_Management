@@ -7,12 +7,6 @@ public class ArbitroDto extends UtilizadorDto {
 
   public ArbitroDto() {}
 
-  public ArbitroDto(Long id, String nome, boolean certificado) {
-    this.id = id;
-    this.nome = nome;
-    this.certificado = certificado;
-  }
-
   // Getters and setters
   public Long getId() {
     return id;

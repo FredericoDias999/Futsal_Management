@@ -9,6 +9,7 @@ import pt.ul.fc.css.soccernow.dto.CartaoDto;
 import pt.ul.fc.css.soccernow.dto.EstatisticasDto;
 import pt.ul.fc.css.soccernow.dto.GoloDto;
 import pt.ul.fc.css.soccernow.entities.*;
+import pt.ul.fc.css.soccernow.mappers.CartaoMapper;
 import pt.ul.fc.css.soccernow.repositories.EstatisticasRepository;
 import pt.ul.fc.css.soccernow.repositories.JogadorRepository;
 import pt.ul.fc.css.soccernow.repositories.JogoRepository;
@@ -17,20 +18,10 @@ import pt.ul.fc.css.soccernow.repositories.TitularRepository;
 @Service
 public class EstatisticasHandler extends BaseHandler<Estatisticas, EstatisticasDto> {
 
-  private EstatisticasRepository estatisticasRepository;
-  private JogoRepository jogoRepository;
-  private JogadorRepository jogadorRepository;
-  private TitularRepository equipaDeJogoRepository;
-
-  @Autowired
-  public EstatisticasHandler(
-      EstatisticasRepository estatisticasRepository,
-      JogoRepository jogoRepository,
-      TitularRepository equipaDeJogoRepository) {
-    this.estatisticasRepository = estatisticasRepository;
-    this.jogoRepository = jogoRepository;
-    this.equipaDeJogoRepository = equipaDeJogoRepository;
-  }
+  @Autowired private EstatisticasRepository estatisticasRepository;
+  @Autowired private JogoRepository jogoRepository;
+  @Autowired private JogadorRepository jogadorRepository;
+  @Autowired private TitularRepository titularRepository;
 
   public Estatisticas createEstatisticas(Long jogoId) {
     Optional<Jogo> jogoOpt = jogoRepository.findById(jogoId);
@@ -47,34 +38,30 @@ public class EstatisticasHandler extends BaseHandler<Estatisticas, EstatisticasD
     }
   }
 
-  public Estatisticas addGolos(Long jogoId, List<GoloDto> golosDto) {
+  public Estatisticas addGolo(Long jogoId, GoloDto goloDto) {
     Optional<Jogo> jogoOpt = jogoRepository.findById(jogoId);
+
     if (jogoOpt.isPresent()) {
       Jogo jogo = jogoOpt.get();
       Estatisticas estatisticas = jogo.getEstatisticas();
+
       if (estatisticas == null) {
         throw new IllegalStateException("Estatísticas não encontradas para este jogo.");
       }
-      List<Golo> golos =
-          golosDto.stream()
-              .map(
-                  goloDto -> {
-                    Golo golo = new Golo();
-                    golo.setMinuteScored(goloDto.getMinuteScored());
-                    golo.setEstatisticas(estatisticas);
-                    Jogador jogador =
-                        jogadorRepository
-                            .findById(goloDto.getJogadorId())
-                            .orElseThrow(
-                                () ->
-                                    new IllegalArgumentException(
-                                        "Jogador não encontrado com id: "
-                                            + goloDto.getJogadorId()));
-                    golo.setJogador(jogador);
-                    return golo;
-                  })
-              .toList();
-      estatisticas.setGolos(golos);
+
+      Golo golo = new Golo();
+      golo.setMinuteScored(goloDto.getMinuteScored());
+      Jogador jogador =
+          jogadorRepository
+              .findById(goloDto.getJogadorId())
+              .orElseThrow(
+                  () ->
+                      new IllegalArgumentException(
+                          "Jogador não encontrado com id: " + goloDto.getJogadorId()));
+      golo.setJogador(jogador);
+      golo.setEstatisticas(estatisticas);
+
+      estatisticas.addGolo(golo);
       estatisticasRepository.save(estatisticas);
       return estatisticas;
     } else {
@@ -82,33 +69,19 @@ public class EstatisticasHandler extends BaseHandler<Estatisticas, EstatisticasD
     }
   }
 
-  public Estatisticas addCartoes(Long jogoId, List<CartaoDto> cartoesDto) {
+  public Estatisticas addCartao(Long jogoId, CartaoDto cartaoDto) {
     Optional<Jogo> jogoOpt = jogoRepository.findById(jogoId);
+
     if (jogoOpt.isPresent()) {
       Jogo jogo = jogoOpt.get();
       Estatisticas estatisticas = jogo.getEstatisticas();
       if (estatisticas == null) {
         throw new IllegalStateException("Estatísticas não encontradas para este jogo.");
       }
-      List<Cartao> cartoes =
-          cartoesDto.stream()
-              .map(
-                  cartaoDto -> {
-                    Cartao cartao = new Cartao();
-                    cartao.setEstatisticas(estatisticas);
-                    Jogador jogador =
-                        jogadorRepository
-                            .findById(cartaoDto.getJogadorId())
-                            .orElseThrow(
-                                () ->
-                                    new IllegalArgumentException(
-                                        "Jogador não encontrado com id: "
-                                            + cartaoDto.getJogadorId()));
-                    cartao.setJogador(jogador);
-                    return cartao;
-                  })
-              .toList();
-      estatisticas.setCartoes(cartoes);
+
+      Cartao cartao = CartaoMapper.toEntity(cartaoDto, estatisticas);
+
+      estatisticas.addCartao(cartao);
       estatisticasRepository.save(estatisticas);
       return estatisticas;
     } else {

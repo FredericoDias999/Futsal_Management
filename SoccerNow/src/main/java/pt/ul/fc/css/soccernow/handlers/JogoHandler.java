@@ -21,7 +21,6 @@ public class JogoHandler extends BaseHandler<Jogo, JogoDto> {
 
   @Autowired private CampeonatoPontosRepository campeonatoPontosRepository;
   @Autowired private ArbitroRepository arbitroRepository;
-
   @Autowired private TitularRepository titularRepository;
 
   @Autowired private EstatisticasRepository estatisticasRepository;
@@ -54,60 +53,6 @@ public class JogoHandler extends BaseHandler<Jogo, JogoDto> {
             .orElseThrow(() -> new NotFoundException("Titular fora not found"));
 
     return JogoMapper.toEntity(dto, titularCasa, titularFora);
-
-    /*Jogo jogo;
-
-    if (dto.getId() != null) {
-      jogo = jogoRepository.findById(dto.getId()).orElse(new Jogo());
-    } else {
-      jogo = new Jogo();
-
-      Estatisticas novaEstatisticas = new Estatisticas();
-      estatisticasRepository.save(novaEstatisticas);
-      jogo.setEstatisticas(novaEstatisticas);
-    }
-
-    if (dto.getEstatisticas() != null && jogo.getEstatisticas() == null) {
-      Estatisticas estatisticas = EstatisticasMapper.toEntity(dto.getEstatisticas());
-
-      jogo.setEstatisticas(estatisticas);
-    }
-
-    jogo.setAmigavel(dto.isAmigavel());
-    jogo.setDate(dto.getDate());
-    jogo.setCampo(dto.getCampo());
-    jogo.setTurno(dto.getTurno());
-
-    Arbitro arbitroPrincipal =
-        arbitroRepository
-            .findById(dto.getArbitroPrincipalId())
-            .orElseThrow(() -> new IllegalArgumentException("Árbitro principal não encontrado"));
-    jogo.setArbitroPrincipal(arbitroPrincipal);
-
-    Titular titularCasa =
-        titularRepository
-            .findById(dto.getTitularCasaId())
-            .orElseThrow(() -> new IllegalArgumentException("Titular casa não encontrada"));
-    jogo.setTitularCasa(titularCasa);
-
-    Titular titularFora =
-        titularRepository
-            .findById(dto.getTitularForaId())
-            .orElseThrow(() -> new IllegalArgumentException("Titular fora não encontrada"));
-    jogo.setTitularFora(titularFora);
-
-    List<Arbitro> arbitros =
-        dto.getArbitrosIds().stream()
-            .map(
-                id ->
-                    arbitroRepository
-                        .findById(id)
-                        .orElseThrow(
-                            () -> new IllegalArgumentException("Árbitro auxiliar não encontrado")))
-            .toList();
-    jogo.setArbitros(arbitros);
-
-    return jogo;*/
   }
 
   @Override
@@ -122,22 +67,34 @@ public class JogoHandler extends BaseHandler<Jogo, JogoDto> {
             .findById(dto.getTitularFora().getId())
             .orElseThrow(() -> new NotFoundException("Titular fora not found"));
 
-    // Check if same titular on both sides
+    // Same team check
     if (titularCasa.getId().equals(titularFora.getId())) {
       throw new IllegalArgumentException("Titular casa and titular fora must be different.");
     }
 
-    // Check if jogo already exists on same date + turno + campo
+    // Check for existing Jogo conflict
     boolean conflictExists =
         jogoRepository.existsByDateAndCampoAndTurno(dto.getDate(), dto.getCampo(), dto.getTurno());
+
     if (conflictExists) {
       throw new IllegalArgumentException(
           "Another jogo already exists on this date, campo, and turno.");
     }
 
-    // Build entity and save
+    // Map Jogo without estatisticas for now
     Jogo jogo = JogoMapper.toEntity(dto, titularCasa, titularFora);
-    jogo = jogoRepository.save(jogo);
+
+    // Create and assign empty estatisticas
+    if (jogo.getEstatisticas() == null) {
+      Estatisticas estatisticas = new Estatisticas();
+      estatisticas.setJogo(jogo);
+      // Estatisticas savedEstatisticas = estatisticasRepository.save(estatisticas);
+      jogo.setEstatisticas(estatisticas);
+    }
+
+    // Save
+    jogo = jogoRepository.save(jogo); // cascades estatisticas
+
     return toDto(jogo);
   }
 

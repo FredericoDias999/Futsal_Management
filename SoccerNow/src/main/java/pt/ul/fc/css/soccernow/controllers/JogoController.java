@@ -86,22 +86,21 @@ public class JogoController {
 
   @PostMapping("/{jogoId}/golos")
   @ApiOperation(
-      value = "Add golos to a jogo",
-      notes = "Adds a list of golos to the estatisticas of a specific jogo.")
-  public ResponseEntity<EstatisticasDto> addGolosToJogo(
-      @PathVariable Long jogoId, @RequestBody List<GoloDto> golosDto) {
-    Estatisticas estatisticas = estatisticasHandler.addGolos(jogoId, golosDto);
+      value = "Add golo to a jogo",
+      notes = "Adds golo to the estatisticas of a specific jogo.")
+  public ResponseEntity<EstatisticasDto> addGoloToJogo(
+      @PathVariable Long jogoId, @RequestBody GoloDto goloDto) {
+    Estatisticas estatisticas = estatisticasHandler.addGolo(jogoId, goloDto);
     return ResponseEntity.ok(estatisticasHandler.convertToDto(estatisticas));
   }
 
   @PostMapping("/{jogoId}/cartoes")
   @ApiOperation(
-      value = "Add cartôes to a jogo",
-      notes =
-          "Adds a list of cartões (amarelo or vermelho) to the estatisticas of a specific jogo.")
-  public ResponseEntity<EstatisticasDto> addCartoesToJogo(
-      @PathVariable Long jogoId, @RequestBody List<CartaoDto> cartoesDto) {
-    Estatisticas estatisticas = estatisticasHandler.addCartoes(jogoId, cartoesDto);
+      value = "Add cartao to a jogo",
+      notes = "Adds Cartao (amarelo or vermelho) to the estatisticas of a specific jogo.")
+  public ResponseEntity<EstatisticasDto> addCartaoToJogo(
+      @PathVariable Long jogoId, @RequestBody CartaoDto cartaoDto) {
+    Estatisticas estatisticas = estatisticasHandler.addCartao(jogoId, cartaoDto);
     return ResponseEntity.ok(estatisticasHandler.convertToDto(estatisticas));
   }
 

@@ -23,10 +23,16 @@ public class GlobalExceptionHandler {
     return ResponseEntity.badRequest().body(ex.getMessage());
   }
 
+  @ExceptionHandler(IllegalStateException.class)
+  public ResponseEntity<String> handleIllegalArgument(IllegalStateException ex) {
+    return ResponseEntity.badRequest().body(ex.getMessage());
+  }
+
   // Optional: Handle fallback cases
   @ExceptionHandler(Exception.class)
   public ResponseEntity<Map<String, String>> handleGeneric(Exception ex) {
     Map<String, String> body = new HashMap<>();
+    ex.printStackTrace(); // Log to console
     body.put("error", "Internal server error");
     return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(body);
   }

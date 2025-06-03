@@ -3,6 +3,7 @@ package pt.ul.fc.css.soccernow.controllers;
 import io.swagger.annotations.ApiOperation;
 import java.net.URI;
 import java.util.List;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import pt.ul.fc.css.soccernow.dto.ArbitroDto;
@@ -12,7 +13,7 @@ import pt.ul.fc.css.soccernow.handlers.ArbitroHandler;
 @RequestMapping("/api/arbitros")
 public class ArbitroController {
 
-  private final ArbitroHandler arbitroHandler;
+  @Autowired private final ArbitroHandler arbitroHandler;
 
   public ArbitroController(ArbitroHandler arbitroHandler) {
     this.arbitroHandler = arbitroHandler;

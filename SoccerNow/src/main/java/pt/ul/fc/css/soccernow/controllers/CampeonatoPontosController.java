@@ -13,14 +13,18 @@ import pt.ul.fc.css.soccernow.handlers.CampeonatoPontosHandler;
 @RequestMapping("/api/campeonatoPontos")
 public class CampeonatoPontosController {
 
-  @Autowired private CampeonatoPontosHandler campeonatoHandler;
+  @Autowired private final CampeonatoPontosHandler campeonatoPontosHandler;
+
+  public CampeonatoPontosController(CampeonatoPontosHandler campeonatoPontosHandler) {
+    this.campeonatoPontosHandler = campeonatoPontosHandler;
+  }
 
   @GetMapping
   @ApiOperation(
       value = "Get all campeonatos",
       notes = "Retrieves a list with all campeonatos along with their associated estatisticas.")
   public ResponseEntity<List<CampeonatoPontosDto>> getAllCampeonatos() {
-    List<CampeonatoPontosDto> campeonatos = campeonatoHandler.getAll();
+    List<CampeonatoPontosDto> campeonatos = campeonatoPontosHandler.getAll();
     return ResponseEntity.ok(campeonatos);
   }
 
@@ -31,7 +35,7 @@ public class CampeonatoPontosController {
           "Retrieves a specific campeonato and its estatisticas by its ID. Returns 404 if not"
               + " found.")
   public ResponseEntity<CampeonatoPontosDto> getCampeonatoById(@PathVariable Long id) {
-    CampeonatoPontosDto campeonato = campeonatoHandler.getById(id);
+    CampeonatoPontosDto campeonato = campeonatoPontosHandler.getById(id);
     return (campeonato != null) ? ResponseEntity.ok(campeonato) : ResponseEntity.notFound().build();
   }
 
@@ -41,7 +45,7 @@ public class CampeonatoPontosController {
       notes = "Creates a new campeonato with empty estatisticas and returns the created resource.")
   public ResponseEntity<CampeonatoPontosDto> createCampeonato(
       @RequestBody CampeonatoPontosDto dto) {
-    CampeonatoPontosDto createdCampeonato = campeonatoHandler.add(dto);
+    CampeonatoPontosDto createdCampeonato = campeonatoPontosHandler.add(dto);
     return ResponseEntity.created(URI.create("/api/campeonatoPontos/" + createdCampeonato.getId()))
         .body(createdCampeonato);
   }
@@ -54,7 +58,7 @@ public class CampeonatoPontosController {
               + " exist.")
   public ResponseEntity<CampeonatoPontosDto> updateCampeonato(
       @PathVariable Long id, @RequestBody CampeonatoPontosDto dto) {
-    CampeonatoPontosDto updatedCampeonato = campeonatoHandler.update(id, dto);
+    CampeonatoPontosDto updatedCampeonato = campeonatoPontosHandler.update(id, dto);
     return (updatedCampeonato != null)
         ? ResponseEntity.ok(updatedCampeonato)
         : ResponseEntity.notFound().build();
@@ -65,7 +69,7 @@ public class CampeonatoPontosController {
       value = "Delete a campeonato",
       notes = "Deletes a campeonato by ID. Returns 204 if deleted, or 404 if not found.")
   public ResponseEntity<Void> deleteCampeonato(@PathVariable Long id) {
-    boolean removed = campeonatoHandler.delete(id);
+    boolean removed = campeonatoPontosHandler.delete(id);
     return removed ? ResponseEntity.noContent().build() : ResponseEntity.notFound().build();
   }
 
@@ -73,27 +77,27 @@ public class CampeonatoPontosController {
 
   @GetMapping("/filtrar/nome")
   public ResponseEntity<List<CampeonatoPontosDto>> filtrarPorNome(@RequestParam String nome) {
-    List<CampeonatoPontosDto> result = campeonatoHandler.filtrarPorNome(nome);
+    List<CampeonatoPontosDto> result = campeonatoPontosHandler.filtrarPorNome(nome);
     return result == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(result);
   }
 
   @GetMapping("/filtrar/equipa")
   public ResponseEntity<List<CampeonatoPontosDto>> filtrarPorEquipa(@RequestParam String equipa) {
-    List<CampeonatoPontosDto> result = campeonatoHandler.filtrarPorEquipa(equipa);
+    List<CampeonatoPontosDto> result = campeonatoPontosHandler.filtrarPorEquipa(equipa);
     return result == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(result);
   }
 
   @GetMapping("/filtrar/jogos-realizados")
   public ResponseEntity<List<CampeonatoPontosDto>> filtrarPorJogosRealizados(
       @RequestParam long num) {
-    List<CampeonatoPontosDto> result = campeonatoHandler.filtrarPorNumJogosRealizados(num);
+    List<CampeonatoPontosDto> result = campeonatoPontosHandler.filtrarPorNumJogosRealizados(num);
     return result == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(result);
   }
 
   @GetMapping("/filtrar/jogos-por-realizar")
   public ResponseEntity<List<CampeonatoPontosDto>> filtrarPorJogosPorRealizar(
       @RequestParam long num) {
-    List<CampeonatoPontosDto> result = campeonatoHandler.filtrarPorNumJogosPorRealizar(num);
+    List<CampeonatoPontosDto> result = campeonatoPontosHandler.filtrarPorNumJogosPorRealizar(num);
     return result == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(result);
   }
 }
