@@ -1,8 +1,16 @@
 package pt.ul.fc.css.soccernow.entities;
 
-import jakarta.persistence.*;
 import org.hibernate.annotations.SQLDelete;
 import org.hibernate.annotations.Where;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.DiscriminatorColumn;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Inheritance;
+import jakarta.persistence.InheritanceType;
 import pt.ul.fc.css.soccernow.entities.Interfaces.U_Utilizador;
 
 @Entity
@@ -18,6 +26,9 @@ public abstract class Utilizador implements U_Utilizador {
 
   @Column(nullable = false)
   private String nome;
+
+  @Column(nullable = false)
+  private String nif;
 
   @Column(nullable = false)
   private boolean deleted = false;
@@ -42,6 +53,14 @@ public abstract class Utilizador implements U_Utilizador {
 
   public void setId(Long id) {
     this.id = id;
+  }
+
+  public String getNif() {
+    return nif;
+  }
+
+  public void setNif(String nif) {
+    this.nif = nif;
   }
 
   public boolean isDeleted() {

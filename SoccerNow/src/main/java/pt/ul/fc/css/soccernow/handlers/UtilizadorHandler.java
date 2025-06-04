@@ -2,13 +2,17 @@ package pt.ul.fc.css.soccernow.handlers;
 
 import java.util.List;
 import java.util.Optional;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
 import pt.ul.fc.css.soccernow.dto.ArbitroDto;
 import pt.ul.fc.css.soccernow.dto.JogadorDto;
 import pt.ul.fc.css.soccernow.dto.UtilizadorDto;
-import pt.ul.fc.css.soccernow.entities.*;
-import pt.ul.fc.css.soccernow.repositories.*;
+import pt.ul.fc.css.soccernow.entities.Arbitro;
+import pt.ul.fc.css.soccernow.entities.Jogador;
+import pt.ul.fc.css.soccernow.entities.Utilizador;
+import pt.ul.fc.css.soccernow.repositories.UtilizadorRepository;
 
 @Service
 public class UtilizadorHandler {
@@ -22,6 +26,11 @@ public class UtilizadorHandler {
 
   public UtilizadorDto searchUtilizador(Long id) {
     Optional<Utilizador> userOpt = utilizadorRepository.findById(id);
+    return userOpt.isEmpty() ? null : mapToDto(userOpt.get());
+  }
+
+  public UtilizadorDto searchUtilizadorNif(String nif) {
+    Optional<Utilizador> userOpt = utilizadorRepository.findByNif(nif);
     return userOpt.isEmpty() ? null : mapToDto(userOpt.get());
   }
 

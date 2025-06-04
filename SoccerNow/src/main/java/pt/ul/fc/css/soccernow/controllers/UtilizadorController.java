@@ -37,6 +37,13 @@ public class UtilizadorController {
     return user != null ? ResponseEntity.ok(user) : ResponseEntity.notFound().build();
   }
 
+  @GetMapping("/{nif}")
+  @ApiOperation(value = "Get utilizador by NIF", notes = "Returns a single utilizador by its NIF.")
+  public ResponseEntity<UtilizadorDto> getUser(@PathVariable String nif) {
+    UtilizadorDto user = utilizadorHandler.searchUtilizadorNif(nif);
+
+    return user != null ? ResponseEntity.ok(user) : ResponseEntity.notFound().build();
+  }
   /*  @GetMapping("/{nome}")
   @ApiOperation(value = "Get utilizador by nome", notes = "Returns a single utilizador by its anme.")
   public ResponseEntity<UtilizadorDto> getUser(@PathVariable Long id) {

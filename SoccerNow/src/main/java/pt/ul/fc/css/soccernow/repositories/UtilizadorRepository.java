@@ -10,6 +10,7 @@ import pt.ul.fc.css.soccernow.entities.Utilizador;
 
 @Repository
 public interface UtilizadorRepository extends JpaRepository<Utilizador, Long> {
-    Optional<Utilizador> findByNome(String nome);  
+    Optional<Utilizador> findByNome(String nome);
+    Optional<Utilizador> findByNif(String nif);
 }
 
