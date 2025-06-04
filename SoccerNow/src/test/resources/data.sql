@@ -11,7 +11,16 @@ INSERT INTO utilizador (nome, DTYPE, is_gk, deleted) VALUES
 -- -----------------------
 -- Equipas
 -- -----------------------
-INSERT INTO equipa (nome) VALUES ('Benfica'), ('Sporting');
+INSERT INTO equipa (nome) VALUES
+                              ('Benfica'),
+                              ('Sporting'),
+                              ('Porto'),
+                              ('Braga'),
+                              ('Boavista'),
+                              ('Marítimo'),
+                              ('Estoril'),
+                              ('Vitória SC');
+
 
 -- -----------------------
 -- Equipa_Jogador mapping

@@ -19,4 +19,18 @@ public class CampeonatoPontos extends Campeonato {
   public void setPontuacoes(List<Pontuacao> pontuacoes) {
     this.pontuacoes = pontuacoes;
   }
+
+  public boolean addJogo(Jogo jogo) {
+    boolean hasCertifiedArbitro =
+        (jogo.getArbitroPrincipal() != null && jogo.getArbitroPrincipal().isCertificado())
+            || (jogo.getArbitros() != null
+                && jogo.getArbitros().stream().anyMatch(arbitro -> arbitro.isCertificado()));
+
+    if (!hasCertifiedArbitro) {
+      return false;
+    }
+
+    this.getJogos().add(jogo);
+    return true;
+  }
 }

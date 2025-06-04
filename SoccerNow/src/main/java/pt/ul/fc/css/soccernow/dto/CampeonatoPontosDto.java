@@ -17,19 +17,6 @@ public class CampeonatoPontosDto {
   // Constructors
   public CampeonatoPontosDto() {}
 
-  public CampeonatoPontosDto(
-      Long id,
-      List<Long> equipasIds,
-      List<Long> jogosIds,
-      List<Long> conquistasIds,
-      List<PontuacaoDto> pontuacoes) {
-    this.id = id;
-    this.equipasIds = equipasIds;
-    this.jogosIds = jogosIds;
-    this.conquistasIds = conquistasIds;
-    this.pontuacoes = pontuacoes;
-  }
-
   // Getters and setters
   public Long getId() {
     return id;

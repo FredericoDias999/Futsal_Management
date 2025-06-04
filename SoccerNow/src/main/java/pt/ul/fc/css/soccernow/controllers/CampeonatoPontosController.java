@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import pt.ul.fc.css.soccernow.dto.CampeonatoPontosDto;
+import pt.ul.fc.css.soccernow.dto.JogoDto;
 import pt.ul.fc.css.soccernow.handlers.CampeonatoPontosHandler;
 
 @RestController
@@ -72,6 +73,29 @@ public class CampeonatoPontosController {
     boolean removed = campeonatoPontosHandler.delete(id);
     return removed ? ResponseEntity.noContent().build() : ResponseEntity.notFound().build();
   }
+
+  @PostMapping("/{campeonatoId}/jogos")
+  public ResponseEntity<CampeonatoPontosDto> addJogoToCampeonato(
+      @PathVariable Long campeonatoId, @RequestBody JogoDto jogoDto) {
+
+    CampeonatoPontosDto campeonatoPontos = campeonatoPontosHandler.addJogo(campeonatoId, jogoDto);
+    return ResponseEntity.ok().body(campeonatoPontos);
+  }
+
+  /*@DeleteMapping("/{campeonatoId}/jogos/{jogoId}")
+  public ResponseEntity<Void> removeJogoFromCampeonato(
+          @PathVariable Long campeonatoId,
+          @PathVariable Long jogoId) {
+
+    boolean success = campeonatoPontosHandler.removeJogo(campeonatoId, jogoId);
+    return success ? ResponseEntity.noContent().build() : ResponseEntity.notFound().build();
+  }
+
+  @GetMapping("/{campeonatoId}/jogos")
+  public ResponseEntity<List<JogoDto>> getJogosByCampeonato(@PathVariable Long campeonatoId) {
+    List<JogoDto> jogos = campeonatoPontosHandler.getJogos(campeonatoId);
+    return ResponseEntity.ok(jogos);
+  }*/
 
   // Filters
 

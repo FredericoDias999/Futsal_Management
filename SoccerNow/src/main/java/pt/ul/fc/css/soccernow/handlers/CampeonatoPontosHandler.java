@@ -5,11 +5,10 @@ import java.util.stream.Collectors;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import pt.ul.fc.css.soccernow.dto.CampeonatoPontosDto;
+import pt.ul.fc.css.soccernow.dto.JogoDto;
 import pt.ul.fc.css.soccernow.dto.PontuacaoDto;
-import pt.ul.fc.css.soccernow.entities.CampeonatoPontos;
-import pt.ul.fc.css.soccernow.entities.Equipa;
-import pt.ul.fc.css.soccernow.entities.Jogo;
-import pt.ul.fc.css.soccernow.entities.Pontuacao;
+import pt.ul.fc.css.soccernow.entities.*;
+import pt.ul.fc.css.soccernow.mappers.*;
 import pt.ul.fc.css.soccernow.repositories.CampeonatoPontosRepository;
 import pt.ul.fc.css.soccernow.repositories.EquipaRepository;
 import pt.ul.fc.css.soccernow.repositories.JogoRepository;
@@ -53,6 +52,11 @@ public class CampeonatoPontosHandler extends BaseHandler<CampeonatoPontos, Campe
                                 new IllegalArgumentException(
                                     "Equipa com ID " + id + " não encontrada")))
             .toList();
+
+    if (equipas.size() < 8) {
+      throw new IllegalArgumentException("Campeonato deve ter pelo menos 8 equipas.");
+    }
+
     campeonato.setEquipas(equipas);
 
     List<Jogo> jogos =
@@ -132,6 +136,53 @@ public class CampeonatoPontosHandler extends BaseHandler<CampeonatoPontos, Campe
       pontuacoes.add(p);
     }
     campeonato.setPontuacoes(pontuacoes);
+  }
+
+  public CampeonatoPontosDto addJogo(Long campeonatoId, JogoDto jogoDto) {
+    CampeonatoPontos campeonato =
+        campeonatoPontosRepository
+            .findById(campeonatoId)
+            .orElseThrow(
+                () ->
+                    new IllegalArgumentException(
+                        "Campeonato não encontrado com id: " + campeonatoId));
+
+    // Fetch Equipa for TitularCasa
+    Long equipaCasaId = jogoDto.getTitularCasa().getEquipaId();
+    Long equipaForaId = jogoDto.getTitularFora().getEquipaId();
+
+    Equipa equipaCasa =
+        equipaRepository
+            .findById(equipaCasaId)
+            .orElseThrow(
+                () ->
+                    new IllegalArgumentException(
+                        "Equipa casa não encontrada com id: " + equipaCasaId));
+
+    Equipa equipaFora =
+        equipaRepository
+            .findById(equipaForaId)
+            .orElseThrow(
+                () ->
+                    new IllegalArgumentException(
+                        "Equipa fora não encontrada com id: " + equipaForaId));
+
+    // Build Titulars with their associated Equipa
+    Titular titularCasa = TitularMapper.toEntity(jogoDto.getTitularCasa(), equipaCasa);
+    Titular titularFora = TitularMapper.toEntity(jogoDto.getTitularFora(), equipaFora);
+
+    // Convert and add Jogo
+    Jogo jogo = JogoMapper.toEntity(jogoDto, titularCasa, titularFora);
+
+    boolean added = campeonato.addJogo(jogo);
+
+    if (!added) {
+      throw new IllegalStateException(
+          "Jogo inválido: é necessário pelo menos um árbitro certificado.");
+    }
+
+    campeonato = campeonatoPontosRepository.save(campeonato);
+    return CampeonatoPontosMapper.toDto(campeonato);
   }
 
   // Filters

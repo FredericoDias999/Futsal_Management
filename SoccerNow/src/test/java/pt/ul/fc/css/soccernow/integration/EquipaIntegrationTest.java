@@ -64,7 +64,7 @@ public class EquipaIntegrationTest {
 
   @Test
   public void testGetEquipaByIdNotFound() throws Exception {
-    mockMvc.perform(get("/api/equipas/6")).andExpect(status().isNotFound());
+    mockMvc.perform(get("/api/equipas/57")).andExpect(status().isNotFound());
   }
 
   @Test
