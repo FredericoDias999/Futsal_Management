@@ -147,6 +147,7 @@ public class JogoLogicTest {
     GoloDto goloDto = new GoloDto();
     goloDto.setJogadorId(jogador.getId());
     goloDto.setMinuteScored(15);
+    goloDto.setEquipaTipo(EquipaTipo.CASA);
 
     mockMvc
         .perform(
@@ -179,6 +180,69 @@ public class JogoLogicTest {
         .andExpect(jsonPath("$.golos[0].minuteScored").value(15))
         .andExpect(jsonPath("$.cartoes[0].cartaoTipo").value("AMARELO"))
         .andExpect(jsonPath("$.cartoes[0].arbitroId").value(arbitro.getId()))
-        .andExpect(jsonPath("$.cartoes[0].jogadorId").value(jogador.getId()));
+        .andExpect(jsonPath("$.cartoes[0].jogadorId").value(jogador.getId()))
+        .andExpect(jsonPath("$.golosCasa").value(1))
+        .andExpect(jsonPath("$.golosFora").value(0));
+  }
+
+  @Test
+  @Transactional
+  @DirtiesContext
+  void testUpdateJogoResultShouldSetConcluidoAndResultado() throws Exception {
+    // 1. Setup
+    Titular titularCasa =
+        titularRepository.findAll().stream()
+            .filter(t -> t.getNome().equals("Benfica titular"))
+            .findFirst()
+            .orElseThrow();
+
+    Titular titularFora =
+        titularRepository.findAll().stream()
+            .filter(t -> t.getNome().equals("Sporting titular"))
+            .findFirst()
+            .orElseThrow();
+
+    Arbitro arbitro = arbitroRepository.findAll().get(0);
+
+    // 2. Create jogo
+    JogoDto jogoDto = new JogoDto();
+    jogoDto.setDate(LocalDate.now().plusDays(3));
+    jogoDto.setAmigavel(false);
+    jogoDto.setCampo(Campo.CAMPO_C);
+    jogoDto.setTurno(Turno.TARDE);
+    jogoDto.setConcluido(false);
+    jogoDto.setTitularCasa(TitularMapper.toDto(titularCasa));
+    jogoDto.setTitularFora(TitularMapper.toDto(titularFora));
+    jogoDto.setArbitroPrincipal(ArbitroMapper.toDto(arbitro));
+    jogoDto.setArbitros(Collections.singletonList(ArbitroMapper.toDto(arbitro)));
+
+    MvcResult createResult =
+        mockMvc
+            .perform(
+                post("/api/jogos")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(objectMapper.writeValueAsString(jogoDto)))
+            .andExpect(status().isCreated())
+            .andReturn();
+
+    JogoDto createdJogo =
+        objectMapper.readValue(createResult.getResponse().getContentAsString(), JogoDto.class);
+    Long jogoId = createdJogo.getId();
+
+    // 3. Call update result endpoint
+    ResultadoJogo resultado = ResultadoJogo.VITORIA_CASA;
+
+    mockMvc
+        .perform(
+            post("/api/jogos/" + jogoId + "/resultado/" + resultado)
+                .contentType(MediaType.APPLICATION_JSON))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.resultado").value("VITORIA_CASA"));
+
+    // 4. Validate jogo is marked as concluded
+    mockMvc
+        .perform(get("/api/jogos/" + jogoId))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.concluido").value(true));
   }
 }

@@ -12,6 +12,7 @@ import pt.ul.fc.css.soccernow.dto.GoloDto;
 import pt.ul.fc.css.soccernow.dto.JogoDto;
 import pt.ul.fc.css.soccernow.entities.Campo;
 import pt.ul.fc.css.soccernow.entities.Estatisticas;
+import pt.ul.fc.css.soccernow.entities.ResultadoJogo;
 import pt.ul.fc.css.soccernow.entities.Turno;
 import pt.ul.fc.css.soccernow.handlers.EstatisticasHandler;
 import pt.ul.fc.css.soccernow.handlers.JogoHandler;
@@ -71,6 +72,18 @@ public class JogoController {
   public ResponseEntity<Void> deleteJogo(@PathVariable Long id) {
     boolean removed = jogoHandler.delete(id);
     return removed ? ResponseEntity.noContent().build() : ResponseEntity.notFound().build();
+  }
+
+  @PostMapping("/{jogoId}/resultado/{resultadoJogo}")
+  @ApiOperation(
+      value = "Update resultado de um jogo pelo ID",
+      notes = "Updates the result of  a specific jogo.")
+  public ResponseEntity<EstatisticasDto> updateJogoResult(
+      @PathVariable Long jogoId, @PathVariable ResultadoJogo resultadoJogo) {
+    EstatisticasDto estatisticas = estatisticasHandler.updateResult(jogoId, resultadoJogo);
+    return (estatisticas != null)
+        ? ResponseEntity.ok(estatisticas)
+        : ResponseEntity.notFound().build();
   }
 
   @GetMapping("/{jogoId}/estatisticas")

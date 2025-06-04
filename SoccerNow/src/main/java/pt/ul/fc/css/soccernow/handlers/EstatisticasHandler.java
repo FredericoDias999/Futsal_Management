@@ -10,6 +10,7 @@ import pt.ul.fc.css.soccernow.dto.EstatisticasDto;
 import pt.ul.fc.css.soccernow.dto.GoloDto;
 import pt.ul.fc.css.soccernow.entities.*;
 import pt.ul.fc.css.soccernow.mappers.CartaoMapper;
+import pt.ul.fc.css.soccernow.mappers.EstatisticasMapper;
 import pt.ul.fc.css.soccernow.repositories.EstatisticasRepository;
 import pt.ul.fc.css.soccernow.repositories.JogadorRepository;
 import pt.ul.fc.css.soccernow.repositories.JogoRepository;
@@ -62,6 +63,16 @@ public class EstatisticasHandler extends BaseHandler<Estatisticas, EstatisticasD
       golo.setEstatisticas(estatisticas);
 
       estatisticas.addGolo(golo);
+
+      // Update counters based on team
+      if (goloDto.getEquipaTipo() == EquipaTipo.CASA) {
+        estatisticas.setGolosCasa(estatisticas.getGolosCasa() + 1);
+      } else if (goloDto.getEquipaTipo() == EquipaTipo.FORA) {
+        estatisticas.setGolosFora(estatisticas.getGolosFora() + 1);
+      } else {
+        throw new IllegalArgumentException("Equipe do golo não especificada.");
+      }
+
       estatisticasRepository.save(estatisticas);
       return estatisticas;
     } else {
@@ -89,7 +100,7 @@ public class EstatisticasHandler extends BaseHandler<Estatisticas, EstatisticasD
     }
   }
 
-  public Estatisticas serResultado(Long jogoId, ResultadoJogo resultado) {
+  public EstatisticasDto updateResult(Long jogoId, ResultadoJogo resultado) {
     Optional<Jogo> jogoOpt = jogoRepository.findById(jogoId);
     if (jogoOpt.isPresent()) {
       Jogo jogo = jogoOpt.get();
@@ -97,9 +108,11 @@ public class EstatisticasHandler extends BaseHandler<Estatisticas, EstatisticasD
       if (estatisticas == null) {
         throw new IllegalStateException("Estatísticas não encontradas para este jogo.");
       }
+      jogo.setConcluido(true);
+      jogoRepository.save(jogo);
       estatisticas.setResultado(resultado);
       estatisticasRepository.save(estatisticas);
-      return estatisticas;
+      return EstatisticasMapper.toDto(estatisticas);
     } else {
       throw new IllegalArgumentException("Jogo não encontrado com id: " + jogoId);
     }

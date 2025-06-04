@@ -13,6 +13,7 @@ public class GlobalExceptionHandler {
 
   @ExceptionHandler(JogoInUseException.class)
   public ResponseEntity<Map<String, String>> handleJogoInUse(JogoInUseException ex) {
+    ex.printStackTrace(); // Log to console
     Map<String, String> body = new HashMap<>();
     body.put("error", ex.getMessage());
     return ResponseEntity.status(HttpStatus.CONFLICT).body(body);
@@ -20,11 +21,13 @@ public class GlobalExceptionHandler {
 
   @ExceptionHandler(IllegalArgumentException.class)
   public ResponseEntity<String> handleIllegalArgument(IllegalArgumentException ex) {
+    ex.printStackTrace(); // Log to console
     return ResponseEntity.badRequest().body(ex.getMessage());
   }
 
   @ExceptionHandler(IllegalStateException.class)
-  public ResponseEntity<String> handleIllegalArgument(IllegalStateException ex) {
+  public ResponseEntity<String> IllegalStateException(IllegalStateException ex) {
+    ex.printStackTrace(); // Log to console
     return ResponseEntity.badRequest().body(ex.getMessage());
   }
 

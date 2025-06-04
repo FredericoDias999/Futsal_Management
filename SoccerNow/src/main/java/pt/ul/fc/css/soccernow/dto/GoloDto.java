@@ -1,5 +1,6 @@
 package pt.ul.fc.css.soccernow.dto;
 
+import pt.ul.fc.css.soccernow.entities.EquipaTipo;
 import pt.ul.fc.css.soccernow.entities.Golo;
 
 public class GoloDto {
@@ -7,6 +8,8 @@ public class GoloDto {
   private int minuteScored;
   private Long jogadorId;
   private Long estatisticasId;
+
+  private EquipaTipo equipaTipo;
 
   public GoloDto() {}
 
@@ -49,5 +52,13 @@ public class GoloDto {
 
   public void setEstatisticasId(Long estatisticasId) {
     this.estatisticasId = estatisticasId;
+  }
+
+  public EquipaTipo getEquipaTipo() {
+    return equipaTipo;
+  }
+
+  public void setEquipaTipo(EquipaTipo equipaTipo) {
+    this.equipaTipo = equipaTipo;
   }
 }
