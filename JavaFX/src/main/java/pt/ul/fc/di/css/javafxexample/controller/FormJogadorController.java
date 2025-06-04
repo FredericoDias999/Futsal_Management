@@ -9,6 +9,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
+import pt.ul.fc.di.css.javafxexample.api.ApiClient;
 import pt.ul.fc.di.css.javafxexample.dto.JogadorDto;
 
 public class FormJogadorController {
@@ -17,11 +18,15 @@ public class FormJogadorController {
     private TextField nomeField;
 
     @FXML
+    private TextField nifField;
+
+    @FXML
     private CheckBox gkCheckBox;
 
     @FXML
-    public void handleConfirmar(ActionEvent event) {
+    public void handleConfirmar(ActionEvent event) throws Exception {
         String nome = nomeField.getText();
+        String nif = nifField.getText();
         boolean isGk = gkCheckBox.isSelected();
 
         if (nome == null || nome.isBlank()) {
@@ -31,13 +36,11 @@ public class FormJogadorController {
 
         JogadorDto jogador = new JogadorDto();
         jogador.setNome(nome);
+        jogador.setNif(nif);
         jogador.setPosition(isGk); // setter correto
         jogador.setDeleted(false); // novo utilizador
 
-        // Aqui pode ser enviado para o servidor ou adicionado a uma lista
-        System.out.println("Jogador criado:");
-        System.out.println("Nome: " + jogador.getNome());
-        System.out.println("É guarda-redes? " + jogador.getPosition());
+        ApiClient.createJogador(jogador);
 
         carregarFXML("/pt/ul/fc/di/css/javafxexample/view/login.fxml", event);
     }

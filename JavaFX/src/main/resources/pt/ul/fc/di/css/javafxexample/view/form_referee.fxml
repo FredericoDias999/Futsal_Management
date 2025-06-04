@@ -17,6 +17,11 @@
     </HBox>
 
     <HBox spacing="10">
+        <Label text="NIF:"/>
+        <TextField fx:id="nifField" promptText="NIF do jogador"/>
+    </HBox>
+
+    <HBox spacing="10">
         <Label text="Certificado:"/>
         <CheckBox fx:id="certificadoCheckBox"/>
     </HBox>

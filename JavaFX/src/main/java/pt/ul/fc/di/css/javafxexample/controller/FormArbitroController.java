@@ -9,6 +9,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
+import pt.ul.fc.di.css.javafxexample.api.ApiClient;
 import pt.ul.fc.di.css.javafxexample.dto.ArbitroDto;
 
 public class FormArbitroController {
@@ -17,11 +18,15 @@ public class FormArbitroController {
     private TextField nomeField;
 
     @FXML
+    private TextField nifField;
+
+    @FXML
     private CheckBox certificadoCheckBox;
 
     @FXML
-    public void handleConfirmar( ActionEvent event) {
+    public void handleConfirmar( ActionEvent event) throws Exception {
         String nome = nomeField.getText();
+        String nif = nifField.getText();
         boolean certificado = certificadoCheckBox.isSelected();
 
         if (nome == null || nome.isBlank()) {
@@ -31,13 +36,11 @@ public class FormArbitroController {
 
         ArbitroDto arbitro = new ArbitroDto();
         arbitro.setNome(nome);
+        arbitro.setNif(nif);
         arbitro.setCertificado(certificado);
-        arbitro.setDeleted(false); // assumimos que é novo
+        arbitro.setDeleted(false);
 
-        // Aqui podes chamar um serviço ou imprimir
-        System.out.println("Árbitro criado:");
-        System.out.println("Nome: " + arbitro.getNome());
-        System.out.println("Certificado: " + arbitro.isCertificado());
+        ApiClient.createArbitro(arbitro);
 
         carregarFXML("/pt/ul/fc/di/css/javafxexample/view/login.fxml", event);
     }

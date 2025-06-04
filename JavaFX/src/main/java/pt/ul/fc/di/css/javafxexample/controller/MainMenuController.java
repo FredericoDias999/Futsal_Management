@@ -12,7 +12,7 @@ public class MainMenuController {
 
     @FXML
     private void handleUtilizadores(ActionEvent event) {
-        carregarFXML("/pt/ul/fc/di/css/javafxexample/view/user_management.fxml", event);
+        carregarFXML("/pt/ul/fc/di/css/javafxexample/view/utilizador.fxml", event);
     }
 
     @FXML

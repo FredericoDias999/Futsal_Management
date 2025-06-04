@@ -1,13 +1,15 @@
 package pt.ul.fc.css.soccernow.controllers;
 
-import io.swagger.annotations.ApiOperation;
 import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import io.swagger.annotations.ApiOperation;
 import pt.ul.fc.css.soccernow.dto.UtilizadorDto;
 import pt.ul.fc.css.soccernow.handlers.UtilizadorHandler;
 
@@ -44,6 +46,7 @@ public class UtilizadorController {
 
     return user != null ? ResponseEntity.ok(user) : ResponseEntity.notFound().build();
   }
+  
   /*  @GetMapping("/{nome}")
   @ApiOperation(value = "Get utilizador by nome", notes = "Returns a single utilizador by its anme.")
   public ResponseEntity<UtilizadorDto> getUser(@PathVariable Long id) {

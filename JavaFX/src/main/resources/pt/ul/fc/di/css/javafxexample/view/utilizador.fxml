@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/20" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="pt.ul.fc.di.css.javafxexample.controller.UtilizadorController"
+      spacing="10">
+
+    <padding>
+        <Insets top="15" right="15" bottom="15" left="15"/>
+    </padding>
+
+    <Button fx:id="voltar" text="voltar" onAction="#voltar"/>
+
+    <GridPane hgap="10" vgap="10">
+        <Label text="NIF:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="nifField" promptText="Digite o NIF" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+        <Button text="Procurar" onAction="#handleProcurar" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+    </GridPane>
+
+    <GridPane fx:id="dadosUtilizadorPane" hgap="10" vgap="10" visible="false" managed="false">
+        <Label text="Nome:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="nomeEdit" editable="false" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="NIF:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="nifEdit" editable="false" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <!-- Jogador -->
+    <GridPane fx:id="paneJogador" hgap="10" vgap="10" visible="false" managed="false">
+        <Label text="Jogador (GK):" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <CheckBox fx:id="checkIsGK" disable="true" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <!-- Árbitro -->
+    <GridPane fx:id="paneArbitro" hgap="10" vgap="10" visible="false" managed="false">
+        <Label text="Certificado Árbitro:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <CheckBox fx:id="checkCertificado" disable="true" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <HBox spacing="10">
+        <Button fx:id="btnEditar" text="Editar" onAction="#handleEditar"/>
+        <Button fx:id="btnCancelar" text="Cancelar" visible="false" onAction="#handleCancelar"/>
+        <Button fx:id="btnEliminar" text="Eliminar" visible="false"/>
+    </HBox>
+
+    <Label fx:id="mensagemLabel" style="-fx-text-fill: red;"/>
+</VBox>
