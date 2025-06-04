@@ -75,6 +75,9 @@ public class CampeonatoPontosController {
   }
 
   @PostMapping("/{campeonatoId}/jogos")
+  @ApiOperation(
+      value = "Add a Jogo to a Campeonato",
+      notes = "Adds a Jogo to a Campeonato via its Id")
   public ResponseEntity<CampeonatoPontosDto> addJogoToCampeonato(
       @PathVariable Long campeonatoId, @RequestBody JogoDto jogoDto) {
 
@@ -82,20 +85,25 @@ public class CampeonatoPontosController {
     return ResponseEntity.ok().body(campeonatoPontos);
   }
 
-  /*@DeleteMapping("/{campeonatoId}/jogos/{jogoId}")
+  @DeleteMapping("/{campeonatoId}/jogos/{jogoId}")
+  @ApiOperation(
+      value = "Deletes a Jogo of a Campeonato",
+      notes = "Deletes a Jogo of a Campeonato via their Ids, only works if Jogo hasnt been started")
   public ResponseEntity<Void> removeJogoFromCampeonato(
-          @PathVariable Long campeonatoId,
-          @PathVariable Long jogoId) {
+      @PathVariable Long campeonatoId, @PathVariable Long jogoId) {
 
     boolean success = campeonatoPontosHandler.removeJogo(campeonatoId, jogoId);
     return success ? ResponseEntity.noContent().build() : ResponseEntity.notFound().build();
   }
 
   @GetMapping("/{campeonatoId}/jogos")
+  @ApiOperation(
+      value = "Gets all Jogos of a Campeonato",
+      notes = "Return all the Jogos of a Cameponto received via id")
   public ResponseEntity<List<JogoDto>> getJogosByCampeonato(@PathVariable Long campeonatoId) {
     List<JogoDto> jogos = campeonatoPontosHandler.getJogos(campeonatoId);
     return ResponseEntity.ok(jogos);
-  }*/
+  }
 
   // Filters
 

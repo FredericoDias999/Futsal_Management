@@ -185,6 +185,58 @@ public class CampeonatoPontosHandler extends BaseHandler<CampeonatoPontos, Campe
     return CampeonatoPontosMapper.toDto(campeonato);
   }
 
+  public boolean removeJogo(Long campeonatoId, Long jogoId) {
+    CampeonatoPontos campeonato =
+        campeonatoPontosRepository
+            .findById(campeonatoId)
+            .orElseThrow(
+                () ->
+                    new IllegalArgumentException(
+                        "Campeonato não encontrado com id: " + campeonatoId));
+
+    Jogo jogo =
+        jogoRepository
+            .findById(jogoId)
+            .orElseThrow(
+                () -> new IllegalArgumentException("Jogo não encontrado com id: " + jogoId));
+
+    if (!campeonato.getJogos().contains(jogo)) {
+      throw new IllegalArgumentException(
+          "Jogo com Id " + jogoId + " não pertence ao Campeonato com id: " + campeonatoId);
+    }
+
+    if (jogo.isConcluido()) {
+      throw new IllegalArgumentException("Jogo concluido, não pode ser cancelado");
+    }
+
+    if (jogo.getEstatisticas() != null) {
+      boolean jogoIniciado =
+          (jogo.getEstatisticas().getGolosCasa() > 0
+              || jogo.getEstatisticas().getGolosFora() > 0
+              || !jogo.getEstatisticas().getGolos().isEmpty()
+              || !jogo.getEstatisticas().getCartoes().isEmpty());
+
+      if (jogoIniciado) {
+        throw new IllegalArgumentException("Jogo já começou e não pode ser cancelado.");
+      }
+    }
+    return true;
+  }
+
+  public List<JogoDto> getJogos(Long campeonatoId) {
+    CampeonatoPontos campeonato =
+        campeonatoPontosRepository
+            .findById(campeonatoId)
+            .orElseThrow(
+                () ->
+                    new IllegalArgumentException(
+                        "Campeonato não encontrado com id: " + campeonatoId));
+
+    List<Jogo> jogos = campeonato.getJogos();
+
+    return jogos.stream().map(JogoMapper::toDto).collect(Collectors.toList());
+  }
+
   // Filters
 
   public List<CampeonatoPontosDto> filtrarPorNome(String nome) {
