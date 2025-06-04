@@ -1,7 +1,6 @@
 package pt.ul.fc.css.soccernow.dto;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.List;
 import pt.ul.fc.css.soccernow.entities.*;
 import pt.ul.fc.css.soccernow.mappers.EstatisticasMapper;
@@ -9,7 +8,7 @@ import pt.ul.fc.css.soccernow.mappers.EstatisticasMapper;
 public class JogoDto {
 
   private Long id;
-  private LocalDateTime date;
+  private LocalDate date;
   private boolean isAmigavel;
   private TitularDto titularCasa;
   private TitularDto titularFora;
@@ -49,11 +48,11 @@ public class JogoDto {
     this.id = id;
   }
 
-  public LocalDateTime getDate() {
+  public LocalDate getDate() {
     return date;
   }
 
-  public void setDate(LocalDateTime date) {
+  public void setDate(LocalDate date) {
     this.date = date;
   }
 

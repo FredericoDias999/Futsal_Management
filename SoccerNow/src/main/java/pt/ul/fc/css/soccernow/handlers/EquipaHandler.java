@@ -235,4 +235,39 @@ public class EquipaHandler{
 
     return null;
   }
+
+    public List<EquipaDto> filterByName(String nome){
+    List<Equipa> equipas = equipaRepository.findByNomeContainingIgnoreCase(nome);
+    return equipas == null ? null : equipas.stream().map(EquipaDto::fromEntity).toList();
+  }
+  public List<EquipaDto> filterByNumJogadores(int numJogadores){
+    List<Equipa> equipas = equipaRepository.findByNumeroJogadores(numJogadores);
+    return equipas == null ? null : equipas.stream().map(EquipaDto::fromEntity).toList(); 
+  }
+
+  public List<EquipaDto> filterByNumeroConquistas(int numConquistas){
+    List<Equipa> equipas = equipaRepository.findByNumeroConquistas(numConquistas);
+    return equipas == null ? null : equipas.stream().map(EquipaDto::fromEntity).toList(); 
+  }
+
+  public List<EquipaDto> filterByNumeroVitorias(long numVitorias){
+    List<Equipa> equipas = equipaRepository.findByNumeroVitorias(numVitorias);
+    return equipas == null ? null : equipas.stream().map(EquipaDto::fromEntity).toList(); 
+  }
+
+  public List<EquipaDto> filterByNumeroEmpates(long numEmpates){
+    List<Equipa> equipas = equipaRepository.findByNumeroEmpates(numEmpates);
+    return equipas == null ? null : equipas.stream().map(EquipaDto::fromEntity).toList(); 
+  }
+
+  public List<EquipaDto> filterByNumeroDerrotas(long numDerrotas){
+    List<Equipa> equipas = equipaRepository.findByNumeroDerrotas(numDerrotas);
+    return equipas == null ? null : equipas.stream().map(EquipaDto::fromEntity).toList(); 
+  }
+
+  public List<EquipaDto> filterByMissingPosition(boolean isGk){
+    List<Equipa> equipas = equipaRepository.findByMissingPosition(isGk);
+    return equipas == null ? null : equipas.stream().map(EquipaDto::fromEntity).toList(); 
+  }
+
 }

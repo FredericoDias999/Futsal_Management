@@ -6,7 +6,6 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.Collections;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -74,7 +73,7 @@ public class JogoIntegrationTest {
     Arbitro arbitro = arbitroRepository.findAll().get(0);
 
     JogoDto jogoDto = new JogoDto();
-    jogoDto.setDate(LocalDateTime.now().plusDays(1));
+    jogoDto.setDate(LocalDate.now().plusDays(1));
     jogoDto.setAmigavel(true);
     jogoDto.setCampo(Campo.CAMPO_B);
     jogoDto.setTurno(Turno.DIA);

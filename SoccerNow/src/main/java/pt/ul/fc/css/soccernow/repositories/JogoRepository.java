@@ -1,6 +1,6 @@
 package pt.ul.fc.css.soccernow.repositories;
 
-import java.time.LocalDateTime;
+import java.time.LocalDate;
 import java.util.List;
 
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -15,7 +15,7 @@ import pt.ul.fc.css.soccernow.entities.Turno;
 public interface JogoRepository extends JpaRepository<Jogo, Long> {
   boolean existsByTitularCasaOrTitularFora(Titular titularCasa, Titular titularFora);
 
-  boolean existsByDateAndCampoAndTurno(LocalDateTime date, Campo campo, Turno turno);
+  boolean existsByDateAndCampoAndTurno(LocalDate date, Campo campo, Turno turno);
 
   // Jogos realizados
   List<Jogo> findByConcluidoTrue();

@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import pt.ul.fc.css.soccernow.entities.Equipa;
+import pt.ul.fc.css.soccernow.mappers.JogadorMapper;
 
 public class EquipaDto {
   private Long id;
@@ -79,7 +80,7 @@ public class EquipaDto {
     if (equipa.getJogadores() != null) {
         dto.setJogadores(
             equipa.getJogadores().stream()
-                .map(JogadorDto::fromEntity) // Make sure this method exists
+                .map(JogadorMapper::toDto) // Make sure this method exists
                 .toList()
         );
     }

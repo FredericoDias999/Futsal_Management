@@ -7,7 +7,6 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.Collections;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -48,7 +47,7 @@ public class JogoLogicTest {
     Arbitro arbitro = arbitroRepository.findAll().get(0);
 
     JogoDto jogoDto = new JogoDto();
-    jogoDto.setDate(LocalDateTime.now()); // same as existing
+    jogoDto.setDate(LocalDate.now()); // same as existing
     jogoDto.setAmigavel(true);
     jogoDto.setCampo(Campo.CAMPO_A); // same
     jogoDto.setTurno(Turno.DIA); // same
@@ -74,7 +73,7 @@ public class JogoLogicTest {
     Arbitro arbitro = arbitroRepository.findAll().get(0);
 
     JogoDto jogoDto = new JogoDto();
-    jogoDto.setDate(LocalDateTime.now().plusDays(1));
+    jogoDto.setDate(LocalDate.now().plusDays(1));
     jogoDto.setAmigavel(true);
     jogoDto.setCampo(Campo.CAMPO_B);
     jogoDto.setTurno(Turno.NOITE);
@@ -114,7 +113,7 @@ public class JogoLogicTest {
 
     // 2. Create jogo
     JogoDto jogoDto = new JogoDto();
-    jogoDto.setDate(LocalDateTime.now().plusDays(2));
+    jogoDto.setDate(LocalDate.now().plusDays(2));
     jogoDto.setAmigavel(false);
     jogoDto.setCampo(Campo.CAMPO_A);
     jogoDto.setTurno(Turno.NOITE);
@@ -207,7 +206,7 @@ public class JogoLogicTest {
 
     // 2. Create jogo
     JogoDto jogoDto = new JogoDto();
-    jogoDto.setDate(LocalDateTime.now().plusDays(3));
+    jogoDto.setDate(LocalDate.now().plusDays(3));
     jogoDto.setAmigavel(false);
     jogoDto.setCampo(Campo.CAMPO_C);
     jogoDto.setTurno(Turno.TARDE);

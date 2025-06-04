@@ -3,6 +3,7 @@ package pt.ul.fc.css.soccernow.dto;
 import java.util.List;
 
 import pt.ul.fc.css.soccernow.entities.Titular;
+import pt.ul.fc.css.soccernow.mappers.JogadorMapper;
 
 public class TitularDto {
   private Long id;
@@ -54,25 +55,27 @@ public class TitularDto {
   }
 
   public static TitularDto fromEntity(Titular titular) {
-    if (titular == null) return null;
-
     TitularDto dto = new TitularDto();
-    dto.setId(titular.getId());
 
-    // Assuming getTitulares() returns a list of Jogador entities
-    if (titular.getJogadores() != null) {
-      dto.setTitularesId(
-        titular.getJogadores().stream()
-          .map(j -> j.getId())
-          .toList()
-      );
+    dto.setId(titular.getId());
+    dto.setNome(titular.getNome());
+    dto.setEquipaId(titular.getEquipa().getId()); // Assuming getEquipa() is not null
+
+    // Convert GK
+    if (titular.getGk() != null) {
+        dto.setGk(JogadorMapper.toDto(titular.getGk())); // or JogadorDto.fromEntity()
     }
 
-    // Assuming getGk() returns a Jogador entity
-    if (titular.getGk() != null) {
-      dto.setGkId(titular.getGk().getId());
+    // Convert jogadores list
+    if (titular.getJogadores() != null) {
+        dto.setJogadores(
+            titular.getJogadores().stream()
+                .map(JogadorMapper::toDto) // or JogadorDto::fromEntity if static
+                .toList()
+        );
     }
 
     return dto;
-  }
+}
+
 }

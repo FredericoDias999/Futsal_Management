@@ -20,36 +20,40 @@ public interface EquipaRepository extends JpaRepository<Equipa, Long> {
   @Query("SELECT e FROM Equipa e WHERE SIZE(e.conquistas) = :numConquistas")
   List<Equipa> findByNumeroConquistas(@Param("numConquistas") int numConquistas);
   @Query("""
-  SELECT e FROM Equipa e
-  WHERE (
-    SELECT COUNT(est)
-    FROM Estatisticas est
-    WHERE est.vencedor.equipa = e
-  ) = :numVitorias
-  """)
+    SELECT e FROM Equipa e
+    WHERE (
+      SELECT COUNT(est)
+      FROM Estatisticas est
+      WHERE 
+        (est.resultado = 'VITORIA_CASA' AND est.jogo.titularCasa.equipa = e)
+        OR
+        (est.resultado = 'VITORIA_FORA' AND est.jogo.titularFora.equipa = e)
+    ) = :numVitorias
+    """)
   List<Equipa> findByNumeroVitorias(@Param("numVitorias") long numVitorias);
+
+  @Query("""
+    SELECT e FROM Equipa e
+    WHERE (
+      SELECT COUNT(est)
+      FROM Estatisticas est
+      WHERE est.resultado = 'EMPATE'
+        AND (est.jogo.titularCasa.equipa = e OR est.jogo.titularFora.equipa = e)
+    ) = :numEmpates
+    """)
+  List<Equipa> findByNumeroEmpates(@Param("numEmpates") long numEmpates);
 
   @Query("""
   SELECT e FROM Equipa e
   WHERE (
     SELECT COUNT(est)
     FROM Estatisticas est
-    WHERE est.vencedor IS NULL AND
-          (est.jogo.titularCasa.equipa = e OR est.jogo.titularFora.equipa = e)
-  ) = :numEmpates
+    WHERE
+      (est.resultado = 'VITORIA_CASA' AND est.jogo.titularFora.equipa = e)
+      OR
+      (est.resultado = 'VITORIA_FORA' AND est.jogo.titularCasa.equipa = e)
+  ) = :numDerrotas
   """)
-  List<Equipa> findByNumeroEmpates(@Param("numEmpates") long numEmpates);
-
-    @Query("""
-    SELECT e FROM Equipa e
-    WHERE (
-      SELECT COUNT(est)
-      FROM Estatisticas est
-      WHERE (est.jogo.titularCasa.equipa = e OR est.jogo.titularFora.equipa = e)
-        AND est.vencedor IS NOT NULL
-        AND est.vencedor.equipa <> e
-    ) = :numDerrotas
-    """)
   List<Equipa> findByNumeroDerrotas(@Param("numDerrotas") long numDerrotas);
 
   @Query("""

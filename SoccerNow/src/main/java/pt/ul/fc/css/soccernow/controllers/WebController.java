@@ -1,5 +1,7 @@
 package pt.ul.fc.css.soccernow.controllers;
 
+import java.time.LocalTime;
+import java.util.Collections;
 import java.util.List;
 
 import org.slf4j.Logger;
@@ -18,12 +20,17 @@ import org.springframework.web.bind.annotation.RequestParam;
 import pt.ul.fc.css.soccernow.dto.ArbitroDto;
 import pt.ul.fc.css.soccernow.dto.CampeonatoPontosDto;
 import pt.ul.fc.css.soccernow.dto.EquipaDto;
+import pt.ul.fc.css.soccernow.dto.EstatisticasDto;
 import pt.ul.fc.css.soccernow.dto.JogadorDto;
 import pt.ul.fc.css.soccernow.dto.JogoDto;
 import pt.ul.fc.css.soccernow.dto.UtilizadorDto;
+import pt.ul.fc.css.soccernow.entities.Campo;
+import pt.ul.fc.css.soccernow.entities.ResultadoJogo;
+import pt.ul.fc.css.soccernow.entities.Turno;
 import pt.ul.fc.css.soccernow.handlers.ArbitroHandler;
 import pt.ul.fc.css.soccernow.handlers.CampeonatoPontosHandler;
 import pt.ul.fc.css.soccernow.handlers.EquipaHandler;
+import pt.ul.fc.css.soccernow.handlers.EstatisticasHandler;
 import pt.ul.fc.css.soccernow.handlers.JogadorHandler;
 import pt.ul.fc.css.soccernow.handlers.JogoHandler;
 
@@ -51,6 +58,9 @@ public class WebController {
 
     @Autowired
     private CampeonatoPontosHandler campeonatoPontosHandler;
+
+    @Autowired
+    private EstatisticasHandler estatisticasHandler;
 
     public WebController() {
         super();
@@ -104,6 +114,29 @@ public class WebController {
         }
     }
 
+    @PostMapping("/jogos/{jogoId}/resultado")
+    public String updateResultadoJogo(
+            @PathVariable Long jogoId,
+            @RequestParam("resultadoJogo") ResultadoJogo resultadoJogo,
+            Model model) {
+
+        EstatisticasDto estatisticas = estatisticasHandler.updateResult(jogoId, resultadoJogo);
+
+        if (estatisticas != null) {
+            model.addAttribute("estatisticas", estatisticas);
+            model.addAttribute("success", "Resultado atualizado com sucesso!");
+        } else {
+            model.addAttribute("error", "Jogo não encontrado.");
+        }
+
+        return "resultsGameUpdate"; 
+    }
+
+    @GetMapping("/jogos")
+    public String showRegisterGame() {
+        return "registerGame"; 
+    }
+
     @GetMapping("/utilizadores/filterPlayer")
     public String showFilterForm() {
         return "filters"; 
@@ -141,13 +174,11 @@ public class WebController {
 
         if (nome != null && !nome.isEmpty()) {
             arbitros = arbitroHandler.filtrarPorNome(nome);
-        } if (certificate != null) {
-            arbitros = arbitroHandler.filtrarPorCertificado(certificate);
         } if (numCartoes != null) {
-           arbitros = arbitroHandler.filtrarPorNumCartoes(numCartoes);
+           arbitros = arbitroHandler.filtrarPorCartoes(numCartoes);
         } 
         if (numJogos != null) {
-            arbitros = arbitroHandler.filtrarPorNumJogosRealizados(numJogos);
+            arbitros = arbitroHandler.filtrarPorJogos(numJogos);
         }
 
         model.addAttribute("arbitros", arbitros);
@@ -222,48 +253,34 @@ public class WebController {
 
     @GetMapping("/utilizadores/filterGame/resultados")
     public String filtrarJogos(
-            @RequestParam(required = false) String turno,  //manha, tarde ou noite
-            @RequestParam(required = false) Integer minGolos,
-            @RequestParam(required = false) Integer minGolosRange,
-            @RequestParam(required = false) String localizacao,
-            @RequestParam(required = false) Integer maxGolosRange,
-            @RequestParam(required = false) Long numDerrotas,
             @RequestParam(required = false) Boolean realizados,
+            @RequestParam(required = false) Integer numGolos,
+            @RequestParam(required = false) String campo,  // passed as string
+            @RequestParam(required = false) Turno turno,
             Model model
     ) {
         List<JogoDto> jogos = null;
+
         if (realizados != null) {
-            jogos = realizados ? jogoHandler.getJogosRealizados() : jogoHandler.getJogosFuturos();
-        } if (minGolos != null) {
-            jogos = jogoHandler.getJogosByMinimoGolos(minGolos);
-        } if (minGolosRange != null && maxGolosRange != null) {
-            jogos = jogoHandler.getJogosByGolosBetween(minGolosRange, maxGolosRange);
-        } if (localizacao != null && !localizacao.isEmpty()) {
-            jogos = jogoHandler.getJogosByLocalizacao(localizacao);
-        } if (turno != null && !turno.isEmpty()) {
-            int startHour, endHour;
-            switch (turno.toLowerCase()) {
-                case "manha":
-                    startHour = 6;
-                    endHour = 12;
-                    break;
-                case "tarde":
-                    startHour = 12;
-                    endHour = 18;
-                    break;
-                case "noite":
-                    startHour = 18;
-                    endHour = 23;
-                    break;
-                default:
-                    startHour = 0;
-                    endHour = 23;
-                    break;
-            }
-            jogos = jogoHandler.getJogosByTurno(startHour, endHour);
+            jogos = realizados ? jogoHandler.filtrarJogosRealizados() : jogoHandler.filtrarJogosPorRealizar();
         }
+        if (numGolos != null) {
+            jogos = jogoHandler.filtrarPorNumGolos(numGolos);
+        }
+        if (campo != null && !campo.isEmpty()) {
+            try {
+                Campo campoEnum = Campo.valueOf(campo.toUpperCase());
+                jogos = jogoHandler.filtrarPorCampo(campoEnum);
+            } catch (IllegalArgumentException e) {
+                jogos = Collections.emptyList(); // fallback if invalid enum string
+            }
+        }
+        if (turno != null) {
+            jogos = jogoHandler.filtrarPorTurno(turno);
+        }
+
         model.addAttribute("jogos", jogos);
-        return "resultsGames"; 
+        return "resultsGames";
     }
 
     @GetMapping("/utilizadores/filterCampeonato/resultados")
@@ -271,17 +288,19 @@ public class WebController {
             @RequestParam(required = false) String nome,
             @RequestParam(required = false) Integer jogosPorRealizar,
             @RequestParam(required = false) Integer jogosRealizados,
-            @RequestParam(required = false) Long equipaId,
+            @RequestParam(required = false) String equipaName,
             Model model
     ) {
         List<CampeonatoPontosDto> campeonatos = null;
         if (nome != null && !nome.isEmpty()) {
-            campeonatos = campeonatoPontosHandler.filterByName(nome);
-        } if (equipaId != null) {
-            campeonatos = campeonatoPontosHandler.filterByEquipa(equipaId);
-        } if (jogosPorRealizar != null && jogosRealizados != null) {
-            campeonatos = campeonatoPontosHandler.filterByGame(jogosPorRealizar, jogosRealizados);
-        } 
+            campeonatos = campeonatoPontosHandler.filtrarPorNome(nome);
+        } if (equipaName != null) {
+            campeonatos = campeonatoPontosHandler.filtrarPorEquipa(equipaName);
+        } if (jogosPorRealizar != null) {
+            campeonatos = campeonatoPontosHandler.filtrarPorNumJogosPorRealizar(jogosPorRealizar);
+        } if (jogosRealizados != null) {
+            campeonatos = campeonatoPontosHandler.filtrarPorNumJogosRealizados(jogosRealizados);
+        }
         model.addAttribute("campeonatos", campeonatos);
         return "resultsCamp"; 
     }
