@@ -147,6 +147,7 @@ public class JogoLogicTest {
     GoloDto goloDto = new GoloDto();
     goloDto.setJogadorId(jogador.getId());
     goloDto.setMinuteScored(15);
+    goloDto.setEquipaTipo(EquipaTipo.CASA);
 
     mockMvc
         .perform(
@@ -179,7 +180,9 @@ public class JogoLogicTest {
         .andExpect(jsonPath("$.golos[0].minuteScored").value(15))
         .andExpect(jsonPath("$.cartoes[0].cartaoTipo").value("AMARELO"))
         .andExpect(jsonPath("$.cartoes[0].arbitroId").value(arbitro.getId()))
-        .andExpect(jsonPath("$.cartoes[0].jogadorId").value(jogador.getId()));
+        .andExpect(jsonPath("$.cartoes[0].jogadorId").value(jogador.getId()))
+        .andExpect(jsonPath("$.golosCasa").value(1))
+        .andExpect(jsonPath("$.golosFora").value(0));
   }
 
   @Test

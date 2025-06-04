@@ -299,6 +299,7 @@ public class CampeonatoPontosLogicTest {
     GoloDto goloDto = new GoloDto();
     goloDto.setMinuteScored(15);
     goloDto.setJogadorId(titularCasa.getJogadores().get(0).getId());
+    goloDto.setEquipaTipo(EquipaTipo.CASA);
 
     mockMvc
         .perform(

@@ -63,6 +63,16 @@ public class EstatisticasHandler extends BaseHandler<Estatisticas, EstatisticasD
       golo.setEstatisticas(estatisticas);
 
       estatisticas.addGolo(golo);
+
+      // Update counters based on team
+      if (goloDto.getEquipaTipo() == EquipaTipo.CASA) {
+        estatisticas.setGolosCasa(estatisticas.getGolosCasa() + 1);
+      } else if (goloDto.getEquipaTipo() == EquipaTipo.FORA) {
+        estatisticas.setGolosFora(estatisticas.getGolosFora() + 1);
+      } else {
+        throw new IllegalArgumentException("Equipe do golo não especificada.");
+      }
+
       estatisticasRepository.save(estatisticas);
       return estatisticas;
     } else {
