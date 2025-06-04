@@ -8,11 +8,11 @@ import pt.ul.fc.css.soccernow.entities.Equipa;
 public class EquipaDto {
   private Long id;
   private String nome;
-  private List<JogadorDto> jogadores;
+  private List<JogadorDto> jogadores = new ArrayList<>();
   private TitularDto equipaInicial;
 
-  private List<JogoDto> historicoJogos;
-  private List<ConquistaDto> conquistas;
+  private List<JogoDto> historicoJogos = new ArrayList<>();
+  private List<ConquistaDto> conquistas = new ArrayList<>();
 
   public EquipaDto() {
     this.jogadores = new ArrayList<>();

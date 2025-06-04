@@ -16,11 +16,17 @@ public class Jogo {
 
   private boolean isAmigavel;
 
-  private String campo;
+  @Enumerated(EnumType.STRING)
+  private Turno turno;
 
-  @ManyToOne
+  @Enumerated(EnumType.STRING)
+  private Campo campo;
+
+  private boolean concluido;
+
+  /* @ManyToOne
   @JoinColumn(name = "equipa_id")
-  private Equipa equipa;
+  private Equipa equipa;*/
 
   @OneToOne // (optional = false) ad later
   @JoinColumn(name = "titular_casa_id", referencedColumnName = "id")
@@ -114,5 +120,37 @@ public class Jogo {
 
   public void setAmigavel(boolean amigavel) {
     isAmigavel = amigavel;
+  }
+
+  /*public Equipa getEquipa() {
+    return equipa;
+  }
+
+  public void setEquipa(Equipa equipa) {
+    this.equipa = equipa;
+  }*/
+
+  public Turno getTurno() {
+    return turno;
+  }
+
+  public void setTurno(Turno turno) {
+    this.turno = turno;
+  }
+
+  public Campo getCampo() {
+    return campo;
+  }
+
+  public void setCampo(Campo campo) {
+    this.campo = campo;
+  }
+
+  public boolean isConcluido() {
+    return concluido;
+  }
+
+  public void setConcluido(boolean concluido) {
+    this.concluido = concluido;
   }
 }

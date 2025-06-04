@@ -16,22 +16,18 @@ public class Estatisticas {
   private Jogo jogo;
 
   @OneToMany(mappedBy = "estatisticas", cascade = CascadeType.ALL, orphanRemoval = true)
-  private List<Golo> golos;
+  private List<Golo> golos = new ArrayList<>();
 
   @OneToMany(mappedBy = "estatisticas", cascade = CascadeType.ALL, orphanRemoval = true)
-  private List<Cartao> cartoes;
+  private List<Cartao> cartoes = new ArrayList<>();
 
-  @OneToOne
-  @JoinColumn(name = "vencedor_id")
-  private Titular vencedor;
+  @Enumerated(EnumType.STRING)
+  private ResultadoJogo resultado;
 
   private int golosCasa;
   private int golosFora;
 
-  public Estatisticas() {
-    this.cartoes = new ArrayList<>();
-    this.golos = new ArrayList<>();
-  }
+  public Estatisticas() {}
 
   public Long getId() {
     return id;
@@ -69,12 +65,12 @@ public class Estatisticas {
     return cartoes.add(cartao);
   }
 
-  public Titular getVencedor() {
-    return vencedor;
+  public ResultadoJogo getResultado() {
+    return resultado;
   }
 
-  public void setVencedor(Titular vencedor) {
-    this.vencedor = vencedor;
+  public void setResultado(ResultadoJogo resultado) {
+    this.resultado = resultado;
   }
 
   public int getGolosCasa() {
@@ -91,5 +87,9 @@ public class Estatisticas {
 
   public void setGolosFora(int golosFora) {
     this.golosFora = golosFora;
+  }
+
+  public void addGolo(Golo golo) {
+    this.golos.add(golo);
   }
 }

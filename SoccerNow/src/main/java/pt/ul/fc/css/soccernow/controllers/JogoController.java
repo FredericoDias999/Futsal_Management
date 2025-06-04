@@ -10,7 +10,10 @@ import pt.ul.fc.css.soccernow.dto.CartaoDto;
 import pt.ul.fc.css.soccernow.dto.EstatisticasDto;
 import pt.ul.fc.css.soccernow.dto.GoloDto;
 import pt.ul.fc.css.soccernow.dto.JogoDto;
+import pt.ul.fc.css.soccernow.entities.Campo;
 import pt.ul.fc.css.soccernow.entities.Estatisticas;
+import pt.ul.fc.css.soccernow.entities.ResultadoJogo;
+import pt.ul.fc.css.soccernow.entities.Turno;
 import pt.ul.fc.css.soccernow.handlers.EstatisticasHandler;
 import pt.ul.fc.css.soccernow.handlers.JogoHandler;
 
@@ -71,6 +74,18 @@ public class JogoController {
     return removed ? ResponseEntity.noContent().build() : ResponseEntity.notFound().build();
   }
 
+  @PostMapping("/{jogoId}/resultado/{resultadoJogo}")
+  @ApiOperation(
+      value = "Update resultado de um jogo pelo ID",
+      notes = "Updates the result of  a specific jogo.")
+  public ResponseEntity<EstatisticasDto> updateJogoResult(
+      @PathVariable Long jogoId, @PathVariable ResultadoJogo resultadoJogo) {
+    EstatisticasDto estatisticas = estatisticasHandler.updateResult(jogoId, resultadoJogo);
+    return (estatisticas != null)
+        ? ResponseEntity.ok(estatisticas)
+        : ResponseEntity.notFound().build();
+  }
+
   @GetMapping("/{jogoId}/estatisticas")
   @ApiOperation(
       value = "Get estatisticas de um jogo pelo ID",
@@ -84,22 +99,52 @@ public class JogoController {
 
   @PostMapping("/{jogoId}/golos")
   @ApiOperation(
-      value = "Add golos to a jogo",
-      notes = "Adds a list of golos to the estatisticas of a specific jogo.")
-  public ResponseEntity<EstatisticasDto> addGolosToJogo(
-      @PathVariable Long jogoId, @RequestBody List<GoloDto> golosDto) {
-    Estatisticas estatisticas = estatisticasHandler.addGolos(jogoId, golosDto);
+      value = "Add golo to a jogo",
+      notes = "Adds golo to the estatisticas of a specific jogo.")
+  public ResponseEntity<EstatisticasDto> addGoloToJogo(
+      @PathVariable Long jogoId, @RequestBody GoloDto goloDto) {
+    Estatisticas estatisticas = estatisticasHandler.addGolo(jogoId, goloDto);
     return ResponseEntity.ok(estatisticasHandler.convertToDto(estatisticas));
   }
 
   @PostMapping("/{jogoId}/cartoes")
   @ApiOperation(
-      value = "Add cartôes to a jogo",
-      notes =
-          "Adds a list of cartões (amarelo or vermelho) to the estatisticas of a specific jogo.")
-  public ResponseEntity<EstatisticasDto> addCartoesToJogo(
-      @PathVariable Long jogoId, @RequestBody List<CartaoDto> cartoesDto) {
-    Estatisticas estatisticas = estatisticasHandler.addCartoes(jogoId, cartoesDto);
+      value = "Add cartao to a jogo",
+      notes = "Adds Cartao (amarelo or vermelho) to the estatisticas of a specific jogo.")
+  public ResponseEntity<EstatisticasDto> addCartaoToJogo(
+      @PathVariable Long jogoId, @RequestBody CartaoDto cartaoDto) {
+    Estatisticas estatisticas = estatisticasHandler.addCartao(jogoId, cartaoDto);
     return ResponseEntity.ok(estatisticasHandler.convertToDto(estatisticas));
+  }
+
+  // Filter
+  @GetMapping("/filtrar/realizados")
+  public ResponseEntity<List<JogoDto>> filtrarJogosRealizados() {
+    List<JogoDto> jogos = jogoHandler.filtrarJogosRealizados();
+    return jogos == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(jogos);
+  }
+
+  @GetMapping("/filtrar/por-realizar")
+  public ResponseEntity<List<JogoDto>> filtrarJogosPorRealizar() {
+    List<JogoDto> jogos = jogoHandler.filtrarJogosPorRealizar();
+    return jogos == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(jogos);
+  }
+
+  @GetMapping("/filtrar/golos")
+  public ResponseEntity<List<JogoDto>> filtrarPorNumGolos(@RequestParam int numGolos) {
+    List<JogoDto> jogos = jogoHandler.filtrarPorNumGolos(numGolos);
+    return jogos == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(jogos);
+  }
+
+  @GetMapping("/filtrar/campo")
+  public ResponseEntity<List<JogoDto>> filtrarPorCampo(@RequestParam Campo campo) {
+    List<JogoDto> jogos = jogoHandler.filtrarPorCampo(campo);
+    return jogos == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(jogos);
+  }
+
+  @GetMapping("/filtrar/turno")
+  public ResponseEntity<List<JogoDto>> filtrarPorTurno(@RequestParam Turno turno) {
+    List<JogoDto> jogos = jogoHandler.filtrarPorTurno(turno);
+    return jogos == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(jogos);
   }
 }

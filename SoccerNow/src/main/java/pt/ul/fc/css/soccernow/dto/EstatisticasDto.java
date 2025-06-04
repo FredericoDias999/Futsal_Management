@@ -1,15 +1,17 @@
 package pt.ul.fc.css.soccernow.dto;
 
+import java.util.ArrayList;
 import java.util.List;
 import pt.ul.fc.css.soccernow.entities.Estatisticas;
+import pt.ul.fc.css.soccernow.entities.ResultadoJogo;
 
 public class EstatisticasDto {
 
   private Long id;
   private Long jogoId;
-  private List<GoloDto> golos;
-  private List<CartaoDto> cartoes;
-  private Long vencedorId;
+  private List<GoloDto> golos = new ArrayList<>();
+  private List<CartaoDto> cartoes = new ArrayList<>();
+  private ResultadoJogo resultado;
   private int golosCasa;
   private int golosFora;
 
@@ -21,8 +23,7 @@ public class EstatisticasDto {
     dto.setJogoId(estatisticas.getJogo().getId());
     dto.setGolos(estatisticas.getGolos().stream().map(GoloDto::fromEntity).toList());
     dto.setCartoes(estatisticas.getCartoes().stream().map(CartaoDto::fromEntity).toList());
-    dto.setVencedorId(
-        estatisticas.getVencedor() != null ? estatisticas.getVencedor().getId() : null);
+
     dto.setGolosCasa(estatisticas.getGolosCasa());
     dto.setGolosFora(estatisticas.getGolosFora());
     return dto;
@@ -60,12 +61,12 @@ public class EstatisticasDto {
     this.cartoes = cartoes;
   }
 
-  public Long getVencedorId() {
-    return vencedorId;
+  public ResultadoJogo getResultado() {
+    return resultado;
   }
 
-  public void setVencedorId(Long vencedorId) {
-    this.vencedorId = vencedorId;
+  public void setResultado(ResultadoJogo resultado) {
+    this.resultado = resultado;
   }
 
   public int getGolosCasa() {

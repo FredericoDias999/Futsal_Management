@@ -3,6 +3,7 @@ package pt.ul.fc.css.soccernow.controllers;
 import io.swagger.annotations.ApiOperation;
 import java.net.URI;
 import java.util.List;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import pt.ul.fc.css.soccernow.dto.ArbitroDto;
@@ -12,7 +13,7 @@ import pt.ul.fc.css.soccernow.handlers.ArbitroHandler;
 @RequestMapping("/api/arbitros")
 public class ArbitroController {
 
-  private final ArbitroHandler arbitroHandler;
+  @Autowired private final ArbitroHandler arbitroHandler;
 
   public ArbitroController(ArbitroHandler arbitroHandler) {
     this.arbitroHandler = arbitroHandler;
@@ -61,5 +62,37 @@ public class ArbitroController {
     }
     arbitroHandler.delete(id);
     return ResponseEntity.noContent().build();
+  }
+
+  // Filters
+
+  @GetMapping("/filtrar/nome")
+  public ResponseEntity<List<ArbitroDto>> filtrarPorNome(@RequestParam String nome) {
+    List<ArbitroDto> arbitros = arbitroHandler.filtrarPorNome(nome);
+
+    if (arbitros == null) {
+      return ResponseEntity.notFound().build();
+    }
+    return ResponseEntity.ok(arbitros);
+  }
+
+  @GetMapping("/filtrar/jogos")
+  public ResponseEntity<List<ArbitroDto>> filtrarPorJogos(@RequestParam long numJogos) {
+    List<ArbitroDto> arbitros = arbitroHandler.filtrarPorJogos(numJogos);
+
+    if (arbitros == null) {
+      return ResponseEntity.notFound().build();
+    }
+    return ResponseEntity.ok(arbitros);
+  }
+
+  @GetMapping("/filtrar/cartoes")
+  public ResponseEntity<List<ArbitroDto>> filtrarPorCartoes(@RequestParam long numCartoes) {
+    List<ArbitroDto> arbitros = arbitroHandler.filtrarPorCartoes(numCartoes);
+
+    if (arbitros == null) {
+      return ResponseEntity.notFound().build();
+    }
+    return ResponseEntity.ok(arbitros);
   }
 }

@@ -7,27 +7,15 @@ import pt.ul.fc.css.soccernow.entities.*;
 public class CampeonatoPontosDto {
 
   private Long id;
+
+  private String nome;
   private List<Long> equipasIds = new ArrayList<>();
   private List<Long> jogosIds = new ArrayList<>();
   private List<Long> conquistasIds = new ArrayList<>();
-
   private List<PontuacaoDto> pontuacoes = new ArrayList<>();
 
   // Constructors
   public CampeonatoPontosDto() {}
-
-  public CampeonatoPontosDto(
-      Long id,
-      List<Long> equipasIds,
-      List<Long> jogosIds,
-      List<Long> conquistasIds,
-      List<PontuacaoDto> pontuacoes) {
-    this.id = id;
-    this.equipasIds = equipasIds;
-    this.jogosIds = jogosIds;
-    this.conquistasIds = conquistasIds;
-    this.pontuacoes = pontuacoes;
-  }
 
   // Getters and setters
   public Long getId() {
@@ -71,17 +59,32 @@ public class CampeonatoPontosDto {
   }
 
   public static CampeonatoPontosDto fromEntity(CampeonatoPontos entity) {
-    List<Long> equipasIds = entity.getEquipas().stream().map(Equipa::getId).toList();
 
-    List<Long> jogosIds = entity.getJogos().stream().map(Jogo::getId).toList();
+    CampeonatoPontosDto campeonatoPontosDto = new CampeonatoPontosDto();
+    campeonatoPontosDto.setId(entity.getId());
 
-    List<Long> conquistasIds = entity.getConquistas().stream().map(Conquista::getId).toList();
+    campeonatoPontosDto.setNome(entity.getNome());
 
-    List<PontuacaoDto> pontuacoes =
+    campeonatoPontosDto.setPontuacoes(
         entity.getPontuacoes().stream()
             .map(p -> new PontuacaoDto(p.getEquipaId(), p.getPontos()))
-            .toList();
+            .toList());
 
-    return new CampeonatoPontosDto(entity.getId(), equipasIds, jogosIds, conquistasIds, pontuacoes);
+    campeonatoPontosDto.setEquipasIds(entity.getEquipas().stream().map(Equipa::getId).toList());
+
+    campeonatoPontosDto.setConquistasIds(
+        entity.getConquistas().stream().map(Conquista::getId).toList());
+
+    campeonatoPontosDto.setJogosIds(entity.getJogos().stream().map(Jogo::getId).toList());
+
+    return campeonatoPontosDto;
+  }
+
+  public String getNome() {
+    return nome;
+  }
+
+  public void setNome(String nome) {
+    this.nome = nome;
   }
 }

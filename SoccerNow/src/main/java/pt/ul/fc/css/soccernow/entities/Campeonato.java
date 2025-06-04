@@ -18,7 +18,10 @@ public abstract class Campeonato {
   private List<Conquista> conquistas = new ArrayList<>();
 
   @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
-  @JoinColumn(name = "campeonato_id")
+  @JoinTable(
+      name = "campeonato_jogo",
+      joinColumns = @JoinColumn(name = "campeonato_id"),
+      inverseJoinColumns = @JoinColumn(name = "jogo_id"))
   private List<Jogo> jogos = new ArrayList<>();
 
   @ManyToMany

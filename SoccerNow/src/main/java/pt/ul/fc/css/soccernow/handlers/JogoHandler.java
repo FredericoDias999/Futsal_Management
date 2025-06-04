@@ -1,23 +1,26 @@
 package pt.ul.fc.css.soccernow.handlers;
 
+import jakarta.persistence.EntityNotFoundException;
+import java.util.Collections;
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
+import org.webjars.NotFoundException;
 import pt.ul.fc.css.soccernow.dto.*;
 import pt.ul.fc.css.soccernow.entities.*;
-import pt.ul.fc.css.soccernow.repositories.ArbitroRepository;
-import pt.ul.fc.css.soccernow.repositories.EstatisticasRepository;
-import pt.ul.fc.css.soccernow.repositories.JogoRepository;
-import pt.ul.fc.css.soccernow.repositories.TitularRepository;
+import pt.ul.fc.css.soccernow.exceptions.JogoInUseException;
+import pt.ul.fc.css.soccernow.mappers.JogoMapper;
+import pt.ul.fc.css.soccernow.repositories.*;
 
 @Component
 public class JogoHandler extends BaseHandler<Jogo, JogoDto> {
 
   private final JogoRepository jogoRepository;
 
+  @Autowired private CampeonatoPontosRepository campeonatoPontosRepository;
   @Autowired private ArbitroRepository arbitroRepository;
-
   @Autowired private TitularRepository titularRepository;
 
   @Autowired private EstatisticasRepository estatisticasRepository;
@@ -33,79 +36,87 @@ public class JogoHandler extends BaseHandler<Jogo, JogoDto> {
 
   @Override
   protected JogoDto toDto(Jogo jogo) {
-    return JogoDto.fromEntity(jogo);
+    return JogoMapper.toDto(jogo);
   }
 
   @Override
   protected Jogo toEntity(JogoDto dto) {
-    Jogo jogo = new Jogo();
-
-    jogo.setAmigavel(dto.isAmigavel());
-
-    Arbitro arbitroPrincipal =
-        arbitroRepository
-            .findById(dto.getArbitroPrincipalId())
-            .orElseThrow(() -> new IllegalArgumentException("Árbitro principal não encontrado"));
 
     Titular titularCasa =
         titularRepository
-            .findById(dto.getTitularCasaId())
-            .orElseThrow(() -> new IllegalArgumentException("Titular casa não encontrada"));
+            .findById(dto.getTitularCasa().getId())
+            .orElseThrow(() -> new NotFoundException("Titular casa not found"));
 
     Titular titularFora =
         titularRepository
-            .findById(dto.getTitularForaId())
-            .orElseThrow(() -> new IllegalArgumentException("Titular fora não encontrada"));
+            .findById(dto.getTitularFora().getId())
+            .orElseThrow(() -> new NotFoundException("Titular fora not found"));
 
-    Estatisticas estatisticas = new Estatisticas();
-    jogo.setEstatisticas(estatisticas);
-
-    jogo.setDate(dto.getDate());
-
-    jogo.setArbitroPrincipal(arbitroPrincipal);
-
-    jogo.setTitularCasa(titularCasa);
-    jogo.setTitularFora(titularFora);
-
-    List<Arbitro> arbitros =
-        dto.getArbitrosIds().stream()
-            .map(
-                arbitroDto ->
-                    arbitroRepository
-                        .findById(arbitroDto)
-                        .orElseThrow(
-                            () -> new IllegalArgumentException("Árbitro auxiliar não encontrado")))
-            .toList();
-    jogo.setArbitros(arbitros);
-
-    return jogo;
+    return JogoMapper.toEntity(dto, titularCasa, titularFora);
   }
 
   @Override
   public JogoDto add(JogoDto dto) {
-    Jogo jogo = toEntity(dto);
-    jogo = getRepository().save(jogo);
+    Titular titularCasa =
+        titularRepository
+            .findById(dto.getTitularCasa().getId())
+            .orElseThrow(() -> new NotFoundException("Titular casa not found"));
+
+    Titular titularFora =
+        titularRepository
+            .findById(dto.getTitularFora().getId())
+            .orElseThrow(() -> new NotFoundException("Titular fora not found"));
+
+    // Same team check
+    if (titularCasa.getId().equals(titularFora.getId())) {
+      throw new IllegalArgumentException("Titular casa and titular fora must be different.");
+    }
+
+    // Check for existing Jogo conflict
+    boolean conflictExists =
+        jogoRepository.existsByDateAndCampoAndTurno(dto.getDate(), dto.getCampo(), dto.getTurno());
+
+    if (conflictExists) {
+      throw new IllegalArgumentException(
+          "Another jogo already exists on this date, campo, and turno.");
+    }
+
+    // Map Jogo without estatisticas for now
+    Jogo jogo = JogoMapper.toEntity(dto, titularCasa, titularFora);
+
+    // Create and assign empty estatisticas
+    if (jogo.getEstatisticas() == null) {
+      Estatisticas estatisticas = new Estatisticas();
+      estatisticas.setJogo(jogo);
+      // Estatisticas savedEstatisticas = estatisticasRepository.save(estatisticas);
+      jogo.setEstatisticas(estatisticas);
+    }
+
+    // Save
+    jogo = jogoRepository.save(jogo); // cascades estatisticas
+
     return toDto(jogo);
   }
 
   @Override
   protected void updateEntityFields(Jogo jogo, JogoDto dto) {
-    jogo.setDate(dto.getDate());
+
+    if (dto.getDate() != null) jogo.setDate(dto.getDate());
 
     jogo.setAmigavel(dto.isAmigavel());
 
     Arbitro arbitroPrincipal =
         arbitroRepository
-            .findById(dto.getArbitroPrincipalId())
+            .findById(dto.getArbitroPrincipal().getId())
             .orElseThrow(() -> new IllegalArgumentException("Árbitro principal não encontrado"));
     jogo.setArbitroPrincipal(arbitroPrincipal);
 
     List<Arbitro> arbitros =
-        dto.getArbitrosIds().stream()
+        dto.getArbitros().stream()
             .map(
                 arbitroDto ->
                     arbitroRepository
-                        .findById(arbitroDto)
+                        .findById(arbitroDto.getId())
                         .orElseThrow(
                             () -> new IllegalArgumentException("Árbitro auxiliar não encontrado")))
             .collect(Collectors.toList());
@@ -113,44 +124,73 @@ public class JogoHandler extends BaseHandler<Jogo, JogoDto> {
 
     Titular equipaCasa =
         titularRepository
-            .findById(dto.getTitularCasaId())
+            .findById(dto.getTitularCasa().getId())
             .orElseThrow(() -> new IllegalArgumentException("Titular Casa não encontrada"));
     Titular titularFora =
         titularRepository
-            .findById(dto.getTitularForaId())
+            .findById(dto.getTitularFora().getId())
             .orElseThrow(() -> new IllegalArgumentException("Titular Fora não encontrada"));
 
+    Estatisticas estatisticas =
+        estatisticasRepository
+            .findById(dto.getEstatisticas().getId())
+            .orElseThrow(() -> new IllegalArgumentException("Estatisticas Fora não encontrada"));
+
+    jogo.setEstatisticas(estatisticas);
     jogo.setTitularCasa(equipaCasa);
     jogo.setTitularFora(titularFora);
   }
 
-  public List<JogoDto> getJogosRealizados() {
-    List<Jogo> jogos = jogoRepository.findJogosRealizados();
-    return jogos == null ? null : jogos.stream().map(JogoDto::fromEntity).toList();
+  @Override
+  public boolean delete(Long id) {
+    Optional<Jogo> jogoOpt = jogoRepository.findById(id);
+    if (jogoOpt.isEmpty()) {
+      throw new EntityNotFoundException("Jogo not found");
+    }
+
+    Jogo jogo = jogoOpt.get();
+
+    boolean isInUse =
+        campeonatoPontosRepository.findAll().stream()
+            .anyMatch(c -> c.getJogos().stream().anyMatch(j -> j.getId().equals(id)));
+
+    if (isInUse) {
+      throw new JogoInUseException("Cannot delete Jogo because it is used in a Campeonato");
+    }
+
+    jogoRepository.delete(jogo);
+    return true;
   }
 
-  public List<JogoDto> getJogosFuturos() {
-  List<Jogo> jogos = jogoRepository.findJogosFuturos();
-  return jogos == null ? null : jogos.stream().map(JogoDto::fromEntity).toList();
+  // Filters
+
+  public List<JogoDto> filtrarJogosRealizados() {
+    List<Jogo> jogos = jogoRepository.findByConcluidoTrue();
+
+    return jogos == null ? Collections.emptyList() : jogos.stream().map(JogoMapper::toDto).toList();
   }
 
-  public List<JogoDto> getJogosByMinimoGolos(int minGolos) {
-    List<Jogo> jogos = jogoRepository.findByTotalMinimoGolos(minGolos);
-    return jogos == null ? null : jogos.stream().map(JogoDto::fromEntity).toList();
+  public List<JogoDto> filtrarJogosPorRealizar() {
+    List<Jogo> jogos = jogoRepository.findByConcluidoFalse();
+
+    return jogos == null ? Collections.emptyList() : jogos.stream().map(JogoMapper::toDto).toList();
   }
 
-  public List<JogoDto> getJogosByGolosBetween(int min, int max) {
-    List<Jogo> jogos = jogoRepository.findByTotalGolosBetween(min, max);
-    return jogos == null ? null : jogos.stream().map(JogoDto::fromEntity).toList();
+  public List<JogoDto> filtrarPorNumGolos(int numGolos) {
+    List<Jogo> jogos = jogoRepository.findByTotalGolos(numGolos);
+
+    return jogos == null ? Collections.emptyList() : jogos.stream().map(JogoMapper::toDto).toList();
   }
 
-  public List<JogoDto> getJogosByLocalizacao(String local) {
-    List<Jogo> jogos = jogoRepository.findByLocalizacaoContainingIgnoreCase(local);
-    return jogos == null ? null : jogos.stream().map(JogoDto::fromEntity).toList();
+  public List<JogoDto> filtrarPorCampo(Campo campo) {
+    List<Jogo> jogos = jogoRepository.findByCampo(campo);
+
+    return jogos == null ? Collections.emptyList() : jogos.stream().map(JogoMapper::toDto).toList();
   }
 
-  public List<JogoDto> getJogosByTurno(int startHour, int endHour) {
-    List<Jogo> jogos = jogoRepository.findByTurno(startHour, endHour);
-    return jogos == null ? null : jogos.stream().map(JogoDto::fromEntity).toList();
+  public List<JogoDto> filtrarPorTurno(Turno turno) {
+    List<Jogo> jogos = jogoRepository.findByTurno(turno);
+
+    return jogos == null ? Collections.emptyList() : jogos.stream().map(JogoMapper::toDto).toList();
   }
 }

@@ -10,17 +10,23 @@ import org.springframework.stereotype.Service;
 
 import pt.ul.fc.css.soccernow.dto.EquipaDto;
 import pt.ul.fc.css.soccernow.dto.JogadorDto;
+import pt.ul.fc.css.soccernow.dto.TitularDto;
 import pt.ul.fc.css.soccernow.entities.Equipa;
 import pt.ul.fc.css.soccernow.entities.Jogador;
 import pt.ul.fc.css.soccernow.entities.Titular;
+import pt.ul.fc.css.soccernow.mappers.EquipaMapper;
+import pt.ul.fc.css.soccernow.mappers.TitularMapper;
 import pt.ul.fc.css.soccernow.repositories.EquipaRepository;
 import pt.ul.fc.css.soccernow.repositories.JogadorRepository;
 import pt.ul.fc.css.soccernow.repositories.JogoRepository;
+import pt.ul.fc.css.soccernow.repositories.TitularRepository;
 
 @Service
 public class EquipaHandler{
 
   @Autowired private EquipaRepository equipaRepository;
+
+  @Autowired private TitularRepository titularRepository;
 
   @Autowired private JogadorRepository jogadorRepository;
   @Autowired private JogoRepository jogoRepository;
@@ -108,30 +114,36 @@ public class EquipaHandler{
   // Procurar equipa pelo nome
   public EquipaDto procurarEquipaNome(String nome) {
     Equipa equipa = equipaRepository.findByNome(nome);
-    return equipa != null ? toDto(equipa) : null; // Converte a entidade Equipa para DTO
+    return equipa != null
+        ? EquipaMapper.toDto(equipa)
+        : null; // Converte a entidade Equipa para DTO
   }
 
   public EquipaDto procurarEquipaId(Long id) {
     Optional<Equipa> equipa = equipaRepository.findById(id);
-    return equipa.isPresent() ? toDto(equipa.get()) : null; // Converte a entidade Equipa para DTO
+    return equipa.isPresent()
+        ? EquipaMapper.toDto(equipa.get())
+        : null; // Converte a entidade Equipa para DTO
   }
 
-  // Método para converter de Equipa para EquipaDto
+  // Método para converter de Equipa para EquipaDto (Deprecated)
   public EquipaDto toDto(Equipa equipa) {
     if (equipa == null) return null;
 
     EquipaDto equipaDto = new EquipaDto();
-    equipaDto.setId(equipa.getId()); // <-- ESTA LINHA É ESSENCIAL
+    equipaDto.setId(equipa.getId());
     equipaDto.setNome(equipa.getNome());
-    equipaDto.setJogadores(
-        equipa.getJogadores().stream()
-            .map(jogador -> utilizadorHandler.mapToDtoP(jogador))
-            .collect(Collectors.toList()));
+    if (equipa.getJogadores() != null) {
+      equipaDto.setJogadores(
+          equipa.getJogadores().stream()
+              .map(jogador -> utilizadorHandler.mapToDtoP(jogador))
+              .collect(Collectors.toList()));
+    }
 
     return equipaDto;
   }
 
-  // Método para converter de JogadorDto para Jogador
+  // Método para converter de JogadorDto para Jogador (Deprecated)
   public Jogador toEntity(JogadorDto jogadorDto) {
     if (jogadorDto == null) return null;
     Jogador jogador = new Jogador();
@@ -145,37 +157,82 @@ public class EquipaHandler{
     return equipas.stream().map(this::toDto).toList();
   }
 
-  public List<EquipaDto> filterByName(String nome){
-    List<Equipa> equipas = equipaRepository.findByNomeContainingIgnoreCase(nome);
-    return equipas == null ? null : equipas.stream().map(EquipaDto::fromEntity).toList();
-  }
-  public List<EquipaDto> filterByNumJogadores(int numJogadores){
-    List<Equipa> equipas = equipaRepository.findByNumeroJogadores(numJogadores);
-    return equipas == null ? null : equipas.stream().map(EquipaDto::fromEntity).toList(); 
+  public EquipaDto adicionarJogador(Long equipaId, Long jogadorId) {
+    Optional<Equipa> equipaOpt = equipaRepository.findById(equipaId);
+    Optional<Jogador> jogadorOpt = jogadorRepository.findById(jogadorId);
+
+    if (equipaOpt.isPresent() && jogadorOpt.isPresent()) {
+      Equipa equipa = equipaOpt.get();
+      Jogador jogador = jogadorOpt.get();
+
+      equipa.addJogador(jogador);
+
+      equipaRepository.save(equipa);
+
+      return EquipaMapper.toDto(equipa);
+    }
+    return null;
   }
 
-  public List<EquipaDto> filterByNumeroConquistas(int numConquistas){
-    List<Equipa> equipas = equipaRepository.findByNumeroConquistas(numConquistas);
-    return equipas == null ? null : equipas.stream().map(EquipaDto::fromEntity).toList(); 
+  public EquipaDto removerJogador(Long equipaId, Long jogadorId) {
+    Optional<Equipa> equipaOpt = equipaRepository.findById(equipaId);
+    Optional<Jogador> jogadorOpt = jogadorRepository.findById(jogadorId);
+
+    if (equipaOpt.isPresent() && jogadorOpt.isPresent()) {
+      Equipa equipa = equipaOpt.get();
+      Jogador jogador = jogadorOpt.get();
+
+      equipa.removeJogador(jogador);
+
+      equipaRepository.save(equipa);
+
+      return EquipaMapper.toDto(equipa);
+    }
+    return null;
   }
 
-  public List<EquipaDto> filterByNumeroVitorias(long numVitorias){
-    List<Equipa> equipas = equipaRepository.findByNumeroVitorias(numVitorias);
-    return equipas == null ? null : equipas.stream().map(EquipaDto::fromEntity).toList(); 
-  }
+  public EquipaDto adicionarTitular(Long equipaId, TitularDto titularDto) {
+    if (titularDto.getNome() == null || titularDto.getNome().isBlank()) {
+      throw new IllegalArgumentException("O nome do titular é obrigatório.");
+    }
 
-  public List<EquipaDto> filterByNumeroEmpates(long numEmpates){
-    List<Equipa> equipas = equipaRepository.findByNumeroEmpates(numEmpates);
-    return equipas == null ? null : equipas.stream().map(EquipaDto::fromEntity).toList(); 
-  }
+    if (titularDto.getGk() == null) {
+      throw new IllegalArgumentException("O titular precisa de um guarda-redes.");
+    }
 
-  public List<EquipaDto> filterByNumeroDerrotas(long numDerrotas){
-    List<Equipa> equipas = equipaRepository.findByNumeroDerrotas(numDerrotas);
-    return equipas == null ? null : equipas.stream().map(EquipaDto::fromEntity).toList(); 
-  }
+    if (titularDto.getJogadores() == null || titularDto.getJogadores().size() > 5) {
+      throw new IllegalArgumentException("O titular deve ter no maximo 5 jogadores.");
+    }
 
-  public List<EquipaDto> filterByMissingPosition(boolean isGk){
-    List<Equipa> equipas = equipaRepository.findByMissingPosition(isGk);
-    return equipas == null ? null : equipas.stream().map(EquipaDto::fromEntity).toList(); 
+    boolean gkInList =
+        titularDto.getJogadores().stream()
+            .anyMatch(j -> j.getId().equals(titularDto.getGk().getId()));
+
+    if (!gkInList) {
+      throw new IllegalArgumentException("O guarda-redes deve estar na lista de jogadores");
+    }
+
+    Optional<Equipa> equipaOpt = equipaRepository.findById(equipaId);
+
+    if (equipaOpt.isPresent()) {
+      Equipa equipa = equipaOpt.get();
+
+      // Decide whether to allow replacement of existing titular
+      if (equipa.getEquipaInicial() != null) {
+        // Replace or throw error
+        titularRepository.delete(equipa.getEquipaInicial());
+      }
+
+      // Map titular to entity and associate
+      Titular titular = TitularMapper.toEntity(titularDto, equipa);
+
+      Titular savedTitular = titularRepository.save(titular);
+      equipa.setEquipaInicial(savedTitular);
+      Equipa savedEquipa = equipaRepository.save(equipa);
+
+      return EquipaMapper.toDto(savedEquipa);
+    }
+
+    return null;
   }
 }

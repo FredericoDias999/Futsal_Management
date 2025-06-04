@@ -1,43 +1,40 @@
 package pt.ul.fc.css.soccernow.repositories;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+import pt.ul.fc.css.soccernow.entities.Campo;
 import pt.ul.fc.css.soccernow.entities.Jogo;
 import pt.ul.fc.css.soccernow.entities.Titular;
+import pt.ul.fc.css.soccernow.entities.Turno;
 
 public interface JogoRepository extends JpaRepository<Jogo, Long> {
   boolean existsByTitularCasaOrTitularFora(Titular titularCasa, Titular titularFora);
 
-  @Query("SELECT j FROM Jogo j WHERE j.date < CURRENT_TIMESTAMP")
-  List<Jogo> findJogosRealizados();
+  boolean existsByDateAndCampoAndTurno(LocalDateTime date, Campo campo, Turno turno);
 
-  @Query("SELECT j FROM Jogo j WHERE j.date >= CURRENT_TIMESTAMP")
-  List<Jogo> findJogosFuturos();
+  // Jogos realizados
+  List<Jogo> findByConcluidoTrue();
 
-  @Query("""
-  SELECT j FROM Jogo j
-  WHERE j.estatisticas IS NOT NULL
-    AND (j.estatisticas.golosCasa + j.estatisticas.golosFora) >= :minGolos
-  """)
-  List<Jogo> findByTotalMinimoGolos(@Param("minGolos") int minGolos);
+  // Jogos a realizar
+  List<Jogo> findByConcluidoFalse();
 
-  @Query("""
-  SELECT j FROM Jogo j
-  WHERE j.estatisticas IS NOT NULL
-    AND (j.estatisticas.golosCasa + j.estatisticas.golosFora) BETWEEN :min AND :max
-  """)
-  List<Jogo> findByTotalGolosBetween(@Param("min") int min, @Param("max") int max);
+  // Filtro por localização (campo)
+  List<Jogo> findByCampo(Campo campo);
 
-  @Query("SELECT j FROM Jogo j WHERE LOWER(j.campo) LIKE LOWER(CONCAT('%', :local, '%'))")
-  List<Jogo> findByLocalizacaoContainingIgnoreCase(@Param("local") String local);
+  // Filtro por turno (manhã, tarde ou noite)
+  List<Jogo> findByTurno(Turno turno);
 
-  @Query(value = """
-  SELECT * FROM jogo j
-  WHERE EXTRACT(HOUR FROM j.date) BETWEEN :startHour AND :endHour
-  """, nativeQuery = true)
-  List<Jogo> findByTurno(@Param("startHour") int startHour, @Param("endHour") int endHour);
+  // Filtro por quantidade total de golos no jogo (golosCasa + golosFora)
+  @Query(
+      """
+        SELECT j FROM Jogo j
+        JOIN Estatisticas e ON e.jogo = j
+        WHERE (e.golosCasa + e.golosFora) = :numGolos
+      """)
+  List<Jogo> findByTotalGolos(@Param("numGolos") int numGolos);
 }

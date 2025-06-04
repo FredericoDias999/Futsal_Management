@@ -4,17 +4,21 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 import pt.ul.fc.css.soccernow.entities.*;
+import pt.ul.fc.css.soccernow.mappers.EstatisticasMapper;
 
 public class JogoDto {
 
   private Long id;
   private LocalDateTime date;
   private boolean isAmigavel;
-  private Long titularCasaId;
-  private Long titularForaId;
-  private Long arbitroPrincipalId;
-  private List<Long> arbitrosIds;
-  private Long estatisticasId;
+  private TitularDto titularCasa;
+  private TitularDto titularFora;
+  private ArbitroDto arbitroPrincipal;
+  private List<ArbitroDto> arbitros;
+  private EstatisticasDto estatisticas;
+  private Campo campo;
+  private Turno turno;
+  private boolean concluido;
 
   public JogoDto() {}
 
@@ -23,11 +27,11 @@ public class JogoDto {
     dto.setId(jogo.getId());
     dto.setDate(jogo.getDate());
     dto.setAmigavel(jogo.isAmigavel());
-    dto.setTitularCasaId(jogo.getTitularCasa().getId());
-    dto.setTitularForaId(jogo.getTitularFora().getId());
-    dto.setArbitroPrincipalId(jogo.getArbitroPrincipal().getId());
+    dto.setTurno(jogo.getTurno());
+    dto.setCampo(jogo.getCampo());
+    dto.setConcluido(jogo.isConcluido());
     // dto.setArbitrosIds(jogo.getArbitros()); mapear arbitros to arbitors ID
-    dto.setEstatisticasId(jogo.getEstatisticas().getId());
+    dto.setEstatisticas(EstatisticasMapper.toDto(jogo.getEstatisticas()));
     return dto;
   }
 
@@ -61,43 +65,67 @@ public class JogoDto {
     isAmigavel = amigavel;
   }
 
-  public Long getTitularCasaId() {
-    return titularCasaId;
+  public TitularDto getTitularCasa() {
+    return titularCasa;
   }
 
-  public void setTitularCasaId(Long titularCasaId) {
-    this.titularCasaId = titularCasaId;
+  public void setTitularCasa(TitularDto titularCasa) {
+    this.titularCasa = titularCasa;
   }
 
-  public Long getTitularForaId() {
-    return titularForaId;
+  public TitularDto getTitularFora() {
+    return titularFora;
   }
 
-  public void setTitularForaId(Long titularForaId) {
-    this.titularForaId = titularForaId;
+  public void setTitularFora(TitularDto titularFora) {
+    this.titularFora = titularFora;
   }
 
-  public Long getArbitroPrincipalId() {
-    return arbitroPrincipalId;
+  public ArbitroDto getArbitroPrincipal() {
+    return arbitroPrincipal;
   }
 
-  public void setArbitroPrincipalId(Long arbitroPrincipalId) {
-    this.arbitroPrincipalId = arbitroPrincipalId;
+  public void setArbitroPrincipal(ArbitroDto arbitroPrincipal) {
+    this.arbitroPrincipal = arbitroPrincipal;
   }
 
-  public List<Long> getArbitrosIds() {
-    return arbitrosIds;
+  public List<ArbitroDto> getArbitros() {
+    return arbitros;
   }
 
-  public void setArbitrosIds(List<Long> arbitrosIds) {
-    this.arbitrosIds = arbitrosIds;
+  public void setArbitros(List<ArbitroDto> arbitros) {
+    this.arbitros = arbitros;
   }
 
-  public Long getEstatisticasId() {
-    return estatisticasId;
+  public EstatisticasDto getEstatisticas() {
+    return estatisticas;
   }
 
-  public void setEstatisticasId(Long estatisticasId) {
-    this.estatisticasId = estatisticasId;
+  public void setEstatisticas(EstatisticasDto estatisticas) {
+    this.estatisticas = estatisticas;
+  }
+
+  public boolean isConcluido() {
+    return concluido;
+  }
+
+  public void setConcluido(boolean concluido) {
+    this.concluido = concluido;
+  }
+
+  public Campo getCampo() {
+    return campo;
+  }
+
+  public void setCampo(Campo campo) {
+    this.campo = campo;
+  }
+
+  public Turno getTurno() {
+    return turno;
+  }
+
+  public void setTurno(Turno turno) {
+    this.turno = turno;
   }
 }

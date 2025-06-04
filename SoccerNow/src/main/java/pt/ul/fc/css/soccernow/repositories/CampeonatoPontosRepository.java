@@ -4,27 +4,37 @@ import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
-
 import pt.ul.fc.css.soccernow.entities.CampeonatoPontos;
 
 public interface CampeonatoPontosRepository extends JpaRepository<CampeonatoPontos, Long> {
+  // 1. Filtro por nome
+  List<CampeonatoPontos> findByNomeContainingIgnoreCase(String nome);
 
-    List<CampeonatoPontos> findByNomeContainingIgnoreCase(String nome);
+  // 2. Filtro por equipa (nome de equipa participando em algum jogo)
+  @Query(
+      """
+SELECT DISTINCT c FROM CampeonatoPontos c
+JOIN c.equipas e
+WHERE e.nome = :nomeEquipa
+""")
+  List<CampeonatoPontos> findByEquipa(@Param("nomeEquipa") String nomeEquipa);
 
-    @Query("SELECT c FROM CampeonatoPontos c JOIN c.equipas e WHERE e.id = :equipaId")
-    List<CampeonatoPontos> findByEquipaId(@Param("equipaId") Long equipaId);
+  // 3. Filtro por número de jogos realizados (concluidos)
+  @Query(
+      """
+SELECT c FROM CampeonatoPontos c
+JOIN c.jogos j
+WHERE j.concluido = true
+GROUP BY c
+HAVING COUNT(j) = :numRealizados
+""")
+  List<CampeonatoPontos> findByNumJogosRealizados(@Param("numRealizados") long numRealizados);
 
-    @Query("""
-    SELECT c FROM CampeonatoPontos c
-    WHERE
-      (:minRealizados IS NULL OR
-        (SELECT COUNT(j) FROM Jogo j WHERE j MEMBER OF c.jogos AND j.date < CURRENT_TIMESTAMP) >= :minRealizados)
-      AND
-      (:minPorRealizar IS NULL OR
-        (SELECT COUNT(j) FROM Jogo j WHERE j MEMBER OF c.jogos AND j.date > CURRENT_TIMESTAMP) >= :minPorRealizar)
-    """)
-    List<CampeonatoPontos> findByNumJogosRealizadosAndPorRealizar(
-        @Param("minRealizados") Integer minRealizados,
-        @Param("minPorRealizar") Integer minPorRealizar
-    );
+  // 4. Filtro por número de jogos a realizar (não concluidos)
+  @Query(
+      """
+SELECT c FROM CampeonatoPontos c
+WHERE (SELECT COUNT(j) FROM Jogo j WHERE j MEMBER OF c.jogos AND j.concluido = false) = :numPorRealizar
+""")
+  List<CampeonatoPontos> findByNumJogosPorRealizar(@Param("numPorRealizar") long numPorRealizar);
 }

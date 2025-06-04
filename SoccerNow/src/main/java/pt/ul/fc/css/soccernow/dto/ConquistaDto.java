@@ -9,6 +9,8 @@ public class ConquistaDto {
   private PosicaoPodio posicao;
   private Long campeonatoId;
 
+  private Long equipaId;
+
   // Constructors
   public ConquistaDto() {}
 
@@ -25,6 +27,14 @@ public class ConquistaDto {
 
   public void setId(Long id) {
     this.id = id;
+  }
+
+  public Long getEquipaId() {
+    return equipaId;
+  }
+
+  public void setEquipaId(Long equipaId) {
+    this.equipaId = equipaId;
   }
 
   public PosicaoPodio getPosicao() {

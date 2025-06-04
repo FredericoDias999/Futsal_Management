@@ -5,8 +5,8 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 import java.util.stream.Collectors;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,7 +18,6 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.annotation.Transactional;
 import pt.ul.fc.css.soccernow.dto.CampeonatoPontosDto;
-import pt.ul.fc.css.soccernow.dto.EquipaDto;
 import pt.ul.fc.css.soccernow.dto.PontuacaoDto;
 import pt.ul.fc.css.soccernow.entities.CampeonatoPontos;
 import pt.ul.fc.css.soccernow.entities.Equipa;
@@ -64,24 +63,18 @@ public class CampeonatoPontosIntegrationTest {
   void testCreateCampeonatoPontos() throws Exception {
     List<Equipa> equipas = equipaRepository.findAll();
 
-    List<EquipaDto> equipaDtos =
-        equipas.stream()
-            .map(
-                e -> {
-                  EquipaDto dto = new EquipaDto();
-                  dto.setId(e.getId());
-                  dto.setNome(e.getNome());
-                  dto.setJogadores(new ArrayList<>());
-                  return dto;
-                })
+    List<Long> equipaIds =
+        equipas.stream().limit(8).map(Equipa::getId).collect(Collectors.toList());
+
+    List<PontuacaoDto> pontuacoes =
+        equipaIds.stream()
+            .map(id -> new PontuacaoDto(id, new Random().nextInt(50)))
             .collect(Collectors.toList());
 
     CampeonatoPontosDto dto = new CampeonatoPontosDto();
-    dto.setEquipasIds(List.of(equipas.get(0).getId(), equipas.get(1).getId()));
-    dto.setPontuacoes(
-        List.of(
-            new PontuacaoDto(equipas.get(0).getId(), 30),
-            new PontuacaoDto(equipas.get(1).getId(), 25)));
+    dto.setNome("Taça");
+    dto.setEquipasIds(equipaIds);
+    dto.setPontuacoes(pontuacoes);
 
     mockMvc
         .perform(
@@ -89,8 +82,9 @@ public class CampeonatoPontosIntegrationTest {
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(objectMapper.writeValueAsString(dto)))
         .andExpect(status().isCreated())
-        .andExpect(jsonPath("$.pontuacoes", hasSize(2)))
-        .andExpect(jsonPath("$.equipasIds", hasSize(2)));
+        .andExpect(jsonPath("$.pontuacoes", hasSize(8)))
+        .andExpect(jsonPath("$.nome").value("Taça"))
+        .andExpect(jsonPath("$.equipasIds", hasSize(8)));
   }
 
   @Test

@@ -19,20 +19,17 @@ public class Equipa implements IEquipa {
       name = "equipa_jogador",
       joinColumns = @JoinColumn(name = "equipa_id"),
       inverseJoinColumns = @JoinColumn(name = "jogador_id"))
-  private List<Jogador> jogadores;
+  private List<Jogador> jogadores = new ArrayList<>();
 
   @OneToOne(mappedBy = "equipa", cascade = CascadeType.ALL, orphanRemoval = true)
   private Titular equipaInicial;
 
-  @OneToMany(mappedBy = "equipa")
-  private List<Jogo> historicoJogos;
+  @OneToMany() private List<Jogo> historicoJogos = new ArrayList<>();
 
   @OneToMany(mappedBy = "equipa")
-  private List<Conquista> conquistas;
+  private List<Conquista> conquistas = new ArrayList<>();
 
-  public Equipa() {
-    this.jogadores = new ArrayList<>();
-  }
+  public Equipa() {}
 
   public Equipa(String nome, List<Jogador> jogadores) {
     this.nome = nome;
@@ -41,6 +38,10 @@ public class Equipa implements IEquipa {
 
   public Long getId() {
     return id;
+  }
+
+  public void setId(Long id) {
+    this.id = id;
   }
 
   public String getNome() {
@@ -81,5 +82,13 @@ public class Equipa implements IEquipa {
 
   public void setConquistas(List<Conquista> conquistas) {
     this.conquistas = conquistas;
+  }
+
+  public void addJogador(Jogador jogador) {
+    this.jogadores.add(jogador);
+  }
+
+  public void removeJogador(Jogador jogador) {
+    this.jogadores.remove(jogador);
   }
 }
