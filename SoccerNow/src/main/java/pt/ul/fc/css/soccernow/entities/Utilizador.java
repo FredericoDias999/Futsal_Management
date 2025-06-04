@@ -27,7 +27,7 @@ public abstract class Utilizador implements U_Utilizador {
   @Column(nullable = false)
   private String nome;
 
-  @Column(nullable = false)
+  @Column
   private String nif;
 
   @Column(nullable = false)

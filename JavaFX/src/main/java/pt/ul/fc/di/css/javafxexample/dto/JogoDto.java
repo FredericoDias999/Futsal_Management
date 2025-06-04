@@ -1,0 +1,114 @@
+package pt.ul.fc.di.css.javafxexample.dto;
+
+import java.time.LocalDate;
+import java.util.List;
+
+import pt.ul.fc.di.css.javafxexample.models.Campo;
+import pt.ul.fc.di.css.javafxexample.models.Turno;
+
+public class JogoDto {
+
+  private Long id;
+  private LocalDate date;
+  private boolean isAmigavel;
+  private TitularDto titularCasa;
+  private TitularDto titularFora;
+  private ArbitroDto arbitroPrincipal;
+  private List<ArbitroDto> arbitros;
+  private EstatisticasDto estatisticas;
+  private Campo campo;
+  private Turno turno;
+  private boolean concluido;
+
+  public JogoDto() {}
+
+  // Getters e setters
+
+  public Long getId() {
+    return id;
+  }
+
+  public void setId(Long id) {
+    this.id = id;
+  }
+
+  public LocalDate getDate() {
+    return date;
+  }
+
+  public void setDate(LocalDate date) {
+    this.date = date;
+  }
+
+  public boolean isAmigavel() {
+    return isAmigavel;
+  }
+
+  public void setAmigavel(boolean amigavel) {
+    isAmigavel = amigavel;
+  }
+
+  public TitularDto getTitularCasa() {
+    return titularCasa;
+  }
+
+  public void setTitularCasa(TitularDto titularCasa) {
+    this.titularCasa = titularCasa;
+  }
+
+  public TitularDto getTitularFora() {
+    return titularFora;
+  }
+
+  public void setTitularFora(TitularDto titularFora) {
+    this.titularFora = titularFora;
+  }
+
+  public ArbitroDto getArbitroPrincipal() {
+    return arbitroPrincipal;
+  }
+
+  public void setArbitroPrincipal(ArbitroDto arbitroPrincipal) {
+    this.arbitroPrincipal = arbitroPrincipal;
+  }
+
+  public List<ArbitroDto> getArbitros() {
+    return arbitros;
+  }
+
+  public void setArbitros(List<ArbitroDto> arbitros) {
+    this.arbitros = arbitros;
+  }
+
+  public EstatisticasDto getEstatisticas() {
+    return estatisticas;
+  }
+
+  public void setEstatisticas(EstatisticasDto estatisticas) {
+    this.estatisticas = estatisticas;
+  }
+
+  public boolean isConcluido() {
+    return concluido;
+  }
+
+  public void setConcluido(boolean concluido) {
+    this.concluido = concluido;
+  }
+
+  public Campo getCampo() {
+    return campo;
+  }
+
+  public void setCampo(Campo campo) {
+    this.campo = campo;
+  }
+
+  public Turno getTurno() {
+    return turno;
+  }
+
+  public void setTurno(Turno turno) {
+    this.turno = turno;
+  }
+}

@@ -4,18 +4,27 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.util.List;
 
+import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import pt.ul.fc.di.css.javafxexample.dto.ArbitroDto;
+import pt.ul.fc.di.css.javafxexample.dto.EquipaDto;
 import pt.ul.fc.di.css.javafxexample.dto.JogadorDto;
+import pt.ul.fc.di.css.javafxexample.dto.JogoDto;
 import pt.ul.fc.di.css.javafxexample.dto.UtilizadorDto;
+import pt.ul.fc.di.css.javafxexample.models.ResultadoJogo;
+
 
 public class ApiClient {
 
-    private static final String BASE_URL = "http://localhost:8080/api/";
+    private static final String BASE_URL = "http://localhost:8080/api";
     private static final HttpClient client = HttpClient.newHttpClient();
     private static final ObjectMapper mapper = new ObjectMapper();
+
+
+    //UTILIZADOR
 
     public static void createJogador(JogadorDto jogador) throws Exception {
         String json = mapper.writeValueAsString(jogador);
@@ -52,7 +61,7 @@ public class ApiClient {
 
     public static UtilizadorDto getUtilizadorByNif(String nif) throws Exception {
         HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create(BASE_URL + "/utilizadores/" + nif))
+                .uri(URI.create(BASE_URL + "/utilizadores/nif/" + nif))
                 .GET()
                 .build();
 
@@ -176,74 +185,62 @@ public class ApiClient {
         }
     }
 
-/*
+    //EQUIPA
 
-    public static void createCustomer(CustomerDto customer) throws Exception {
-        String json = mapper.writeValueAsString(customer);
-
+    public static List<EquipaDto> getAllEquipas() throws Exception {
         HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create(BASE_URL + "/customers"))
-                .header("Content-Type", "application/json")
-                .POST(HttpRequest.BodyPublishers.ofString(json))
-                .build();
-
-        HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
-
-        if (response.statusCode() != 200 && response.statusCode() != 201) {
-            throw new RuntimeException("Failed to create customer. HTTP code: " + response.statusCode());
-        }
-    }
-
-    public static List<CustomerDto> getAllCustomers() throws Exception {
-        HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create(BASE_URL + "/customers"))
-                .GET()
-                .build();
+            .uri(URI.create(BASE_URL + "/equipas"))
+            .GET()
+            .build();
 
         HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
 
         if (response.statusCode() != 200) {
-            throw new RuntimeException("Failed to get customers. HTTP code: " + response.statusCode());
+            throw new RuntimeException("Erro ao buscar equipas.");
         }
 
-        return mapper.readValue(response.body(), new TypeReference<List<CustomerDto>>() {
-        });
+        return mapper.readValue(response.body(), new TypeReference<List<EquipaDto>>() {});
     }
 
-    public static List<SaleProductDto> getProductByVat(String vat) throws Exception {
+    //JOGO
+
+    public static List<JogoDto> getAllJogos() throws Exception {
         HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create(BASE_URL + "/sales/products/" + vat))
-                .GET()
-                .build();
+            .uri(URI.create(BASE_URL + "/jogos"))
+            .GET()
+            .build();
 
         HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
 
         if (response.statusCode() != 200) {
-            throw new RuntimeException("Failed to get sales. HTTP code: " + response.statusCode());
+            throw new RuntimeException("Erro ao buscar jogos.");
         }
 
-        return mapper.readValue(response.body(), new TypeReference<List<SaleProductDto>>() {
-        });
+        return mapper.readValue(response.body(), new TypeReference<List<JogoDto>>() {});
     }
 
-    public static void createSale(String vat) throws Exception {
+    public static void createJogo(JogoDto jogo) throws Exception {
+        String json = mapper.writeValueAsString(jogo);
 
         HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create(BASE_URL + "/sales/create"))
-                .header("Content-Type", "application/json")
-                .POST(HttpRequest.BodyPublishers.ofString(vat))
-                .build();
+            .uri(URI.create(BASE_URL + "/jogos"))
+            .header("Content-Type", "application/json")
+            .POST(HttpRequest.BodyPublishers.ofString(json))
+            .build();
 
         HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
-
-        if (response.statusCode() != 201 && response.statusCode() != 200) {
-            throw new RuntimeException("Failed to create sale. HTTP code: " + response.statusCode());
-        }
     }
 
-    // ADD PRODUCT
-    public static void addProduct(ProductDto product) throws Exception {
-        // implement me
+    public static void submeterResultado(Long jogoId, ResultadoJogo resultado) throws Exception{
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create(BASE_URL + "/jogos/" + jogoId + "/resultado/" + resultado))
+                .PUT(HttpRequest.BodyPublishers.noBody())
+                .build();
+
+        HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString()); 
+        
     }
-*/
+
+    //CAMPEONATO
+
 }

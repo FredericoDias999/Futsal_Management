@@ -37,8 +37,8 @@ public class FormJogadorController {
         JogadorDto jogador = new JogadorDto();
         jogador.setNome(nome);
         jogador.setNif(nif);
-        jogador.setPosition(isGk); // setter correto
-        jogador.setDeleted(false); // novo utilizador
+        jogador.setPosition(isGk);
+        jogador.setDeleted(false);
 
         ApiClient.createJogador(jogador);
 
@@ -47,7 +47,7 @@ public class FormJogadorController {
 
     @FXML
     public void voltar(ActionEvent event) {
-        carregarFXML("/pt/ul/fc/di/css/javafxexample/view/login.fxml", event);
+        carregarFXML("/pt/ul/fc/di/css/javafxexample/view/main_menu.fxml", event);
     }
 
     private void carregarFXML(String caminho, ActionEvent event) {

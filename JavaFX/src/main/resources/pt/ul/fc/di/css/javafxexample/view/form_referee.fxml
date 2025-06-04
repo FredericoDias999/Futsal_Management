@@ -18,7 +18,7 @@
 
     <HBox spacing="10">
         <Label text="NIF:"/>
-        <TextField fx:id="nifField" promptText="NIF do jogador"/>
+        <TextField fx:id="nifField" promptText="NIF do árbitro"/>
     </HBox>
 
     <HBox spacing="10">
@@ -27,4 +27,5 @@
     </HBox>
 
     <Button text="Confirmar" onAction="#handleConfirmar"/>
+    <Button text="voltar" onAction="#voltar"/>
 </VBox>

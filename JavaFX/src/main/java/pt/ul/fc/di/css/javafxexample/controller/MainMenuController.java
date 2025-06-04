@@ -17,12 +17,12 @@ public class MainMenuController {
 
     @FXML
     private void handleEquipas(ActionEvent event) {
-        carregarFXML("/pt/ul/fc/di/css/javafxexample/view/team_management.fxml", event);
+        carregarFXML("/pt/ul/fc/di/css/javafxexample/view/equipa.fxml", event);
     }
 
     @FXML
     private void handleJogos(ActionEvent event) {
-        carregarFXML("/pt/ul/fc/di/css/javafxexample/view/match_management.fxml", event);
+        carregarFXML("/pt/ul/fc/di/css/javafxexample/view/jogo.fxml", event);
     }
 
     @FXML
@@ -30,10 +30,16 @@ public class MainMenuController {
         carregarFXML("/pt/ul/fc/di/css/javafxexample/view/championship_management.fxml", event);
     }
 
+    @FXML
+    public void voltar(ActionEvent event) {
+        carregarFXML("/pt/ul/fc/di/css/javafxexample/view/login.fxml", event);
+    }
+
     private void carregarFXML(String caminho, ActionEvent event) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource(caminho));
             Scene novaCena = new Scene(loader.load());
+
             Stage stage = (Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
             stage.setScene(novaCena);
         } catch (IOException e) {

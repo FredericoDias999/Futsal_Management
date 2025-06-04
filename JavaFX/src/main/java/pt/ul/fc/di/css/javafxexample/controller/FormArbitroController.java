@@ -47,7 +47,7 @@ public class FormArbitroController {
 
     @FXML
     public void voltar(ActionEvent event) {
-        carregarFXML("/pt/ul/fc/di/css/javafxexample/view/login.fxml", event);
+        carregarFXML("/pt/ul/fc/di/css/javafxexample/view/main_menu.fxml", event);
     }
 
     private void carregarFXML(String caminho, ActionEvent event) {
