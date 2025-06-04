@@ -1,13 +1,14 @@
 package pt.ul.fc.css.soccernow.dto;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 import pt.ul.fc.css.soccernow.entities.*;
 
 public class JogoDto {
 
   private Long id;
-  private LocalDate date;
+  private LocalDateTime date;
   private boolean isAmigavel;
   private Long titularCasaId;
   private Long titularForaId;
@@ -44,11 +45,11 @@ public class JogoDto {
     this.id = id;
   }
 
-  public LocalDate getDate() {
+  public LocalDateTime getDate() {
     return date;
   }
 
-  public void setDate(LocalDate date) {
+  public void setDate(LocalDateTime date) {
     this.date = date;
   }
 

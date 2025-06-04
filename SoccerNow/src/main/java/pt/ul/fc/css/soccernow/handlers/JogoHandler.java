@@ -123,4 +123,34 @@ public class JogoHandler extends BaseHandler<Jogo, JogoDto> {
     jogo.setTitularCasa(equipaCasa);
     jogo.setTitularFora(titularFora);
   }
+
+  public List<JogoDto> getJogosRealizados() {
+    List<Jogo> jogos = jogoRepository.findJogosRealizados();
+    return jogos == null ? null : jogos.stream().map(JogoDto::fromEntity).toList();
+  }
+
+  public List<JogoDto> getJogosFuturos() {
+  List<Jogo> jogos = jogoRepository.findJogosFuturos();
+  return jogos == null ? null : jogos.stream().map(JogoDto::fromEntity).toList();
+  }
+
+  public List<JogoDto> getJogosByMinimoGolos(int minGolos) {
+    List<Jogo> jogos = jogoRepository.findByTotalMinimoGolos(minGolos);
+    return jogos == null ? null : jogos.stream().map(JogoDto::fromEntity).toList();
+  }
+
+  public List<JogoDto> getJogosByGolosBetween(int min, int max) {
+    List<Jogo> jogos = jogoRepository.findByTotalGolosBetween(min, max);
+    return jogos == null ? null : jogos.stream().map(JogoDto::fromEntity).toList();
+  }
+
+  public List<JogoDto> getJogosByLocalizacao(String local) {
+    List<Jogo> jogos = jogoRepository.findByLocalizacaoContainingIgnoreCase(local);
+    return jogos == null ? null : jogos.stream().map(JogoDto::fromEntity).toList();
+  }
+
+  public List<JogoDto> getJogosByTurno(int startHour, int endHour) {
+    List<Jogo> jogos = jogoRepository.findByTurno(startHour, endHour);
+    return jogos == null ? null : jogos.stream().map(JogoDto::fromEntity).toList();
+  }
 }

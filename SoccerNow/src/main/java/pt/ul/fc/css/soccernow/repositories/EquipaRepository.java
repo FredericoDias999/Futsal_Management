@@ -2,14 +2,62 @@ package pt.ul.fc.css.soccernow.repositories;
 
 import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 import pt.ul.fc.css.soccernow.entities.Equipa;
-import pt.ul.fc.css.soccernow.entities.Jogador;
 
 @Repository
 public interface EquipaRepository extends JpaRepository<Equipa, Long> {
 
   public Equipa findByNome(String nome);
 
-  List<Equipa> findAllByJogadoresContaining(Jogador jogador);
+  List<Equipa> findByNomeContainingIgnoreCase(String nome);
+
+  @Query("SELECT e FROM Equipa e WHERE SIZE(e.jogadores) = :numJogadores")
+  List<Equipa> findByNumeroJogadores(@Param("numJogadores") int numJogadores);
+
+  @Query("SELECT e FROM Equipa e WHERE SIZE(e.conquistas) = :numConquistas")
+  List<Equipa> findByNumeroConquistas(@Param("numConquistas") int numConquistas);
+  @Query("""
+  SELECT e FROM Equipa e
+  WHERE (
+    SELECT COUNT(est)
+    FROM Estatisticas est
+    WHERE est.vencedor.equipa = e
+  ) = :numVitorias
+  """)
+  List<Equipa> findByNumeroVitorias(@Param("numVitorias") long numVitorias);
+
+  @Query("""
+  SELECT e FROM Equipa e
+  WHERE (
+    SELECT COUNT(est)
+    FROM Estatisticas est
+    WHERE est.vencedor IS NULL AND
+          (est.jogo.titularCasa.equipa = e OR est.jogo.titularFora.equipa = e)
+  ) = :numEmpates
+  """)
+  List<Equipa> findByNumeroEmpates(@Param("numEmpates") long numEmpates);
+
+    @Query("""
+    SELECT e FROM Equipa e
+    WHERE (
+      SELECT COUNT(est)
+      FROM Estatisticas est
+      WHERE (est.jogo.titularCasa.equipa = e OR est.jogo.titularFora.equipa = e)
+        AND est.vencedor IS NOT NULL
+        AND est.vencedor.equipa <> e
+    ) = :numDerrotas
+    """)
+  List<Equipa> findByNumeroDerrotas(@Param("numDerrotas") long numDerrotas);
+
+  @Query("""
+    SELECT e FROM Equipa e
+    WHERE NOT EXISTS (
+      SELECT j FROM Jogador j
+      WHERE j MEMBER OF e.jogadores AND j.isGk = :isGk
+    )
+  """)
+  List<Equipa> findByMissingPosition(@Param("isGk") boolean isGk);
 }

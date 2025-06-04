@@ -17,119 +17,134 @@ import pt.ul.fc.css.soccernow.repositories.JogoRepository;
 @Component
 public class CampeonatoPontosHandler extends BaseHandler<CampeonatoPontos, CampeonatoPontosDto> {
 
-  private final CampeonatoPontosRepository campeonatoPontosRepository;
+    private final CampeonatoPontosRepository campeonatoPontosRepository;
 
-  @Autowired private EquipaRepository equipaRepository;
+    @Autowired private EquipaRepository equipaRepository;
 
-  @Autowired private JogoRepository jogoRepository;
+    @Autowired private JogoRepository jogoRepository;
 
-  public CampeonatoPontosHandler(CampeonatoPontosRepository campeonatoPontosRepository) {
-    this.campeonatoPontosRepository = campeonatoPontosRepository;
-  }
-
-  @Override
-  protected CampeonatoPontosRepository getRepository() {
-    return campeonatoPontosRepository;
-  }
-
-  @Override
-  protected CampeonatoPontosDto toDto(CampeonatoPontos campeonato) {
-    return CampeonatoPontosDto.fromEntity(campeonato);
-  }
-
-  @Override
-  protected CampeonatoPontos toEntity(CampeonatoPontosDto dto) {
-    CampeonatoPontos campeonato = new CampeonatoPontos();
-
-    List<Equipa> equipas =
-        dto.getEquipasIds().stream()
-            .map(
-                id ->
-                    equipaRepository
-                        .findById(id)
-                        .orElseThrow(
-                            () ->
-                                new IllegalArgumentException(
-                                    "Equipa com ID " + id + " não encontrada")))
-            .toList();
-    campeonato.setEquipas(equipas);
-
-    List<Jogo> jogos =
-        dto.getJogosIds().stream()
-            .map(
-                id ->
-                    jogoRepository
-                        .findById(id)
-                        .orElseThrow(
-                            () ->
-                                new IllegalArgumentException(
-                                    "Jogo com ID " + id + " não encontrado")))
-            .toList();
-    campeonato.setJogos(jogos);
-
-    List<Pontuacao> pontuacoes = new ArrayList<>();
-    for (PontuacaoDto pDto : dto.getPontuacoes()) {
-      Equipa equipa =
-          equipaRepository
-              .findById(pDto.getEquipaId())
-              .orElseThrow(
-                  () ->
-                      new IllegalArgumentException(
-                          "Equipa com ID " + pDto.getEquipaId() + " não encontrada"));
-
-      Pontuacao p = new Pontuacao();
-      p.setEquipaId(equipa.getId());
-      p.setPontos(pDto.getPontos());
-      pontuacoes.add(p);
+    public CampeonatoPontosHandler(CampeonatoPontosRepository campeonatoPontosRepository) {
+        this.campeonatoPontosRepository = campeonatoPontosRepository;
     }
-    campeonato.setPontuacoes(pontuacoes);
 
-    return campeonato;
-  }
-
-  @Override
-  protected void updateEntityFields(CampeonatoPontos campeonato, CampeonatoPontosDto dto) {
-    List<Equipa> equipas =
-        dto.getEquipasIds().stream()
-            .map(
-                id ->
-                    equipaRepository
-                        .findById(id)
-                        .orElseThrow(
-                            () ->
-                                new IllegalArgumentException(
-                                    "Equipa com ID " + id + " não encontrada")))
-            .collect(Collectors.toCollection(ArrayList::new));
-    campeonato.setEquipas(equipas);
-
-    List<Jogo> jogos =
-        dto.getJogosIds().stream()
-            .map(
-                id ->
-                    jogoRepository
-                        .findById(id)
-                        .orElseThrow(
-                            () ->
-                                new IllegalArgumentException(
-                                    "Jogo com ID " + id + " não encontrado")))
-            .collect(Collectors.toCollection(ArrayList::new));
-    campeonato.setJogos(jogos);
-
-    List<Pontuacao> pontuacoes = new ArrayList<>();
-    for (PontuacaoDto pDto : dto.getPontuacoes()) {
-      Equipa equipa =
-          equipaRepository
-              .findById(pDto.getEquipaId())
-              .orElseThrow(
-                  () ->
-                      new IllegalArgumentException(
-                          "Equipa com ID " + pDto.getEquipaId() + " não encontrada"));
-
-      Pontuacao p = new Pontuacao();
-      p.setEquipaId(equipa.getId());
-      p.setPontos(pDto.getPontos());
-      pontuacoes.add(p);
+    @Override
+    protected CampeonatoPontosRepository getRepository() {
+        return campeonatoPontosRepository;
     }
-    campeonato.setPontuacoes(pontuacoes);
-  }
+
+    @Override
+    protected CampeonatoPontosDto toDto(CampeonatoPontos campeonato) {
+        return CampeonatoPontosDto.fromEntity(campeonato);
+    }
+
+    @Override
+    protected CampeonatoPontos toEntity(CampeonatoPontosDto dto) {
+        CampeonatoPontos campeonato = new CampeonatoPontos();
+
+        List<Equipa> equipas =
+            dto.getEquipasIds().stream()
+                .map(
+                    id ->
+                        equipaRepository
+                            .findById(id)
+                            .orElseThrow(
+                                () ->
+                                    new IllegalArgumentException(
+                                        "Equipa com ID " + id + " não encontrada")))
+                .toList();
+        campeonato.setEquipas(equipas);
+
+        List<Jogo> jogos =
+            dto.getJogosIds().stream()
+                .map(
+                    id ->
+                        jogoRepository
+                            .findById(id)
+                            .orElseThrow(
+                                () ->
+                                    new IllegalArgumentException(
+                                        "Jogo com ID " + id + " não encontrado")))
+                .toList();
+        campeonato.setJogos(jogos);
+
+        List<Pontuacao> pontuacoes = new ArrayList<>();
+        for (PontuacaoDto pDto : dto.getPontuacoes()) {
+        Equipa equipa =
+            equipaRepository
+                .findById(pDto.getEquipaId())
+                .orElseThrow(
+                    () ->
+                        new IllegalArgumentException(
+                            "Equipa com ID " + pDto.getEquipaId() + " não encontrada"));
+
+        Pontuacao p = new Pontuacao();
+        p.setEquipaId(equipa.getId());
+        p.setPontos(pDto.getPontos());
+        pontuacoes.add(p);
+        }
+        campeonato.setPontuacoes(pontuacoes);
+
+        return campeonato;
+    }
+
+    @Override
+    protected void updateEntityFields(CampeonatoPontos campeonato, CampeonatoPontosDto dto) {
+        List<Equipa> equipas =
+            dto.getEquipasIds().stream()
+                .map(
+                    id ->
+                        equipaRepository
+                            .findById(id)
+                            .orElseThrow(
+                                () ->
+                                    new IllegalArgumentException(
+                                        "Equipa com ID " + id + " não encontrada")))
+                .collect(Collectors.toCollection(ArrayList::new));
+        campeonato.setEquipas(equipas);
+
+        List<Jogo> jogos =
+            dto.getJogosIds().stream()
+                .map(
+                    id ->
+                        jogoRepository
+                            .findById(id)
+                            .orElseThrow(
+                                () ->
+                                    new IllegalArgumentException(
+                                        "Jogo com ID " + id + " não encontrado")))
+                .collect(Collectors.toCollection(ArrayList::new));
+        campeonato.setJogos(jogos);
+
+        List<Pontuacao> pontuacoes = new ArrayList<>();
+        for (PontuacaoDto pDto : dto.getPontuacoes()) {
+        Equipa equipa =
+            equipaRepository
+                .findById(pDto.getEquipaId())
+                .orElseThrow(
+                    () ->
+                        new IllegalArgumentException(
+                            "Equipa com ID " + pDto.getEquipaId() + " não encontrada"));
+
+        Pontuacao p = new Pontuacao();
+        p.setEquipaId(equipa.getId());
+        p.setPontos(pDto.getPontos());
+        pontuacoes.add(p);
+        }
+        campeonato.setPontuacoes(pontuacoes);
+    }
+
+    public List<CampeonatoPontosDto> filterByName(String nome){
+        List<CampeonatoPontos> campeonatoPontos = campeonatoPontosRepository.findByNomeContainingIgnoreCase(nome);
+        return campeonatoPontos == null ? null : campeonatoPontos.stream().map(CampeonatoPontosDto::fromEntity).toList();
+    }
+
+    public List<CampeonatoPontosDto> filterByEquipa(Long equipaId){
+        List<CampeonatoPontos> campeonatoPontos = campeonatoPontosRepository.findByEquipaId(equipaId);
+        return campeonatoPontos == null ? null : campeonatoPontos.stream().map(CampeonatoPontosDto::fromEntity).toList();
+    }
+    
+    public List<CampeonatoPontosDto> filterByGame(Integer numJogoRealizados, Integer numJogoPorRealizar){
+        List<CampeonatoPontos> campeonatoPontos = campeonatoPontosRepository.findByNumJogosRealizadosAndPorRealizar(numJogoRealizados, numJogoPorRealizar);
+        return campeonatoPontos == null ? null : campeonatoPontos.stream().map(CampeonatoPontosDto::fromEntity).toList();
+    }
 }

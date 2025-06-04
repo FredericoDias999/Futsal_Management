@@ -3,6 +3,8 @@ package pt.ul.fc.css.soccernow.dto;
 import java.util.ArrayList;
 import java.util.List;
 
+import pt.ul.fc.css.soccernow.entities.Equipa;
+
 public class EquipaDto {
   private Long id;
   private String nome;
@@ -68,4 +70,41 @@ public class EquipaDto {
   public void setConquistas(List<ConquistaDto> conquistas) {
     this.conquistas = conquistas;
   }
+
+  public static EquipaDto fromEntity(Equipa equipa) {
+    EquipaDto dto = new EquipaDto();
+    dto.setId(equipa.getId());
+    dto.setNome(equipa.getNome());
+
+    if (equipa.getJogadores() != null) {
+        dto.setJogadores(
+            equipa.getJogadores().stream()
+                .map(JogadorDto::fromEntity) // Make sure this method exists
+                .toList()
+        );
+    }
+
+    if (equipa.getEquipaInicial() != null) {
+        dto.setEquipaInicial(TitularDto.fromEntity(equipa.getEquipaInicial())); // Also ensure this exists
+    }
+
+    if (equipa.getHistoricoJogos() != null) {
+        dto.setHistoricoJogos(
+            equipa.getHistoricoJogos().stream()
+                .map(JogoDto::fromEntity)
+                .toList()
+        );
+    }
+
+    if (equipa.getConquistas() != null) {
+        dto.setConquistas(
+            equipa.getConquistas().stream()
+                .map(ConquistaDto::fromEntity)
+                .toList()
+        );
+    }
+
+    return dto;
+}
+
 }

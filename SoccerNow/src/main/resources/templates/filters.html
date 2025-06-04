@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html
+  th:replace="~{layout :: layout(~{::section})}"
+  xmlns:th="http://www.thymeleaf.org"
+>
+  <section>
+    <h2>Filtrar Jogadores por Nome</h2>
+
+    <form th:action="@{/web/utilizadores/filter/resultados}" method="get">
+      <label for="nome">Nome:</label>
+      <input type="text" id="nome" name="nome" />
+      <label for="isGk">É Guarda-Redes?</label>
+      <select id="isGk" name="isGk">
+        <option value="">Todos</option>
+        <option value="true">Sim</option>
+        <option value="false">Não</option>
+      </select>
+      <label for="numGolos">Número de Golos:</label>
+      <input type="number" id="numGolos" name="numGolos" min="0" />
+      <label for="numCartoes">Número de Cartões:</label>
+      <input type="number" id="numCartoes" name="numCartoes" min="0" />
+      <label for="numJogos">Número de Jogos Realizados:</label>
+      <input type="number" id="numJogos" name="numJogos" min="0" />
+      <button type="submit">Filtrar</button>
+    </form>
+  </section>
+</html>

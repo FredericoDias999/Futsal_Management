@@ -12,6 +12,8 @@ public abstract class Campeonato {
   @GeneratedValue(strategy = GenerationType.IDENTITY)
   private Long id;
 
+  private String nome;
+
   @OneToMany(mappedBy = "campeonato", cascade = CascadeType.ALL, orphanRemoval = true)
   private List<Conquista> conquistas = new ArrayList<>();
 
@@ -56,5 +58,13 @@ public abstract class Campeonato {
 
   public void setEquipas(List<Equipa> equipas) {
     this.equipas = equipas;
+  }
+
+  public String getNome() {
+    return nome;
+  }
+
+  public void setNome(String nome) {
+    this.nome = nome;
   }
 }

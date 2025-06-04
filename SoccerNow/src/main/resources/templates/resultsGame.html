@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html
+  th:replace="~{layout :: layout(~{::section})}"
+  xmlns:th="http://www.thymeleaf.org"
+>
+  <section>
+    <h1>Jogos Filtrados</h1>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Data</th>
+          <th>Localização</th>
+          <th>Equipa Casa</th>
+          <th>Equipa Visitante</th>
+          <th>Golos Casa</th>
+          <th>Golos Visitante</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr th:each="j : ${jogos}">
+          <td th:text="${j.id}">ID</td>
+          <td th:text="${#dates.format(j.dataHora, 'dd/MM/yyyy HH:mm')}">
+            Data
+          </td>
+          <td th:text="${j.localizacao}">Localização</td>
+          <td th:text="${j.equipaCasa.nome}">Equipa Casa</td>
+          <td th:text="${j.equipaVisitante.nome}">Equipa Visitante</td>
+          <td th:text="${j.golosCasa}">Golos Casa</td>
+          <td th:text="${j.golosVisitante}">Golos Visitante</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <br />
+    <a th:href="@{/utilizadores/filterGame}">Voltar ao Filtro</a>
+  </section>
+</html>
