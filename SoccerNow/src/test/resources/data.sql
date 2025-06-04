@@ -1,12 +1,12 @@
 -- -----------------------
 -- Utilizadores
 -- -----------------------
-INSERT INTO utilizador (nome, DTYPE, certificado, deleted) VALUES ('João Arbitro', 'ARBITRO', TRUE, FALSE);
+INSERT INTO utilizador (nome, nif, DTYPE, certificado, deleted) VALUES ('João Arbitro','111111111', 'ARBITRO', TRUE, FALSE);
 
-INSERT INTO utilizador (nome, DTYPE, is_gk, deleted) VALUES
-                                                ('Pedro GK', 'JOGADOR', TRUE, FALSE),
-                                                ('Carlos Jogador1', 'JOGADOR', FALSE, FALSE),
-                                                ('Rui Jogador2', 'JOGADOR', FALSE, FALSE);
+INSERT INTO utilizador (nome, nif, DTYPE, is_gk, deleted) VALUES
+                                                ('Pedro GK', '222222222', 'JOGADOR', TRUE, FALSE),
+                                                ('Carlos Jogador1', '333333333', 'JOGADOR', FALSE, FALSE),
+                                                ('Rui Jogador2', '444444444','JOGADOR', FALSE, FALSE);
 
 -- -----------------------
 -- Equipas
