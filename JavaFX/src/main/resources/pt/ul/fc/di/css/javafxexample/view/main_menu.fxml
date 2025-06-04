@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.geometry.Insets?>
+
+<StackPane xmlns:fx="http://javafx.com/fxml/1"
+           xmlns="http://javafx.com/javafx/23.0.1"
+           fx:controller="pt.ul.fc.di.css.javafxexample.controller.MainMenuController">
+
+    <VBox spacing="20" alignment="CENTER">
+        <padding>
+            <Insets top="30" left="30" right="30" bottom="30"/>
+        </padding>
+
+        <Button text="Utilizadores" onAction="#handleUtilizadores"/>
+        <Button text="Equipas" onAction="#handleEquipas"/>
+        <Button text="Jogos" onAction="#handleJogos"/>
+        <Button text="Campeonatos" onAction="#handleCampeonatos"/>
+    </VBox>
+</StackPane>
