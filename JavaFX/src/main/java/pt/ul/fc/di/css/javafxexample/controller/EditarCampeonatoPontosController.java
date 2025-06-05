@@ -71,7 +71,7 @@ public class EditarCampeonatoPontosController {
         campeonato.setPontuacoes(new ArrayList<>(listaPontuacoes.getItems()));
 
         try {
-            ApiClient.updateCampeonatoPontos(campeonato);
+            ApiClient.updateCampeonatoPontos(this.campeonato.getId(), campeonato);
             fecharJanela();
         } catch (Exception e) {
             mostrarErro("Erro ao atualizar campeonato: " + e.getMessage());

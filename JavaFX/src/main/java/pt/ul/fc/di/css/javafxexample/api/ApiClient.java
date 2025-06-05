@@ -330,11 +330,11 @@ public class ApiClient {
         }
     }
 
-    public static boolean updateCampeonatoPontos(CampeonatoPontosDto campeonato) throws Exception {
+    public static boolean updateCampeonatoPontos(Long id, CampeonatoPontosDto campeonato) throws Exception {
         String json = mapper.writeValueAsString(campeonato);
 
         HttpRequest request = HttpRequest.newBuilder()
-            .uri(URI.create(BASE_URL + "/campeonatoPontos/" + campeonato.getId()))
+            .uri(URI.create(BASE_URL + "/campeonatoPontos/" + id))
             .header("Content-Type", "application/json")
             .PUT(HttpRequest.BodyPublishers.ofString(json))
             .build();
