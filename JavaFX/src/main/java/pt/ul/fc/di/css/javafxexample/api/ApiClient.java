@@ -181,6 +181,21 @@ public class ApiClient {
     return mapper.readValue(response.body(), new TypeReference<List<EquipaDto>>() {});
   }
 
+  public static EquipaDto getEquipa(Long id) throws Exception {
+    HttpRequest request =
+        HttpRequest.newBuilder().uri(URI.create(BASE_URL + "/equipas/" + id)).GET().build();
+
+    HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+
+    if (response.statusCode() == 200) {
+      return mapper.readValue(response.body(), EquipaDto.class);
+    } else if (response.statusCode() == 404) {
+      return null;
+    } else {
+      throw new RuntimeException("Erro ao procurar equipa. Código HTTP: " + response.statusCode());
+    }
+  }
+
   public static boolean createEquipa(EquipaDto equipa) throws Exception {
     String json = mapper.writeValueAsString(equipa);
 
@@ -268,6 +283,49 @@ public class ApiClient {
       return false; // não encontrado
     } else {
       throw new RuntimeException("Erro ao apagar equipa. Código HTTP: " + response.statusCode());
+    }
+  }
+
+  public static boolean addJogadorToEquipa(Long id, Long jogadorId) throws Exception {
+    String json = mapper.writeValueAsString(jogadorId);
+    
+    HttpRequest request =
+        HttpRequest.newBuilder()
+            .uri(URI.create(BASE_URL + "/equipas/" + id + "/jogadores"))
+            .header("Content-Type", "application/json")
+            .POST(HttpRequest.BodyPublishers.ofString(json))
+            .build();
+
+    HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+
+    if (response.statusCode() == 200) {
+      return true; // sucesso
+    } else if (response.statusCode() == 404) {
+      return false; // não encontrado
+    } else {
+      throw new RuntimeException(
+          "Erro ao adicionar jogador a equipa. Código HTTP: " + response.statusCode());
+    }
+  }
+
+  public static boolean removeJogadorFromEquipa(Long EquipaId, Long jogadorId) throws Exception {
+    HttpRequest request =
+        HttpRequest.newBuilder()
+            .uri(URI.create(BASE_URL + "/equipas/" + EquipaId + "/jogadores/" + jogadorId))
+            .DELETE()
+            .build();
+
+    HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+
+    System.out.println("Response JSON: " + response.body());
+
+    if (response.statusCode() == 200) {
+      return true; // sucesso
+    } else if (response.statusCode() == 404) {
+      return false; // não encontrado
+    } else {
+      throw new RuntimeException(
+          "Erro ao remover jogador da equipa. Código HTTP: " + response.statusCode());
     }
   }
 

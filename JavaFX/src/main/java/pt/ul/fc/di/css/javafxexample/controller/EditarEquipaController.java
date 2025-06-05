@@ -2,6 +2,7 @@ package pt.ul.fc.di.css.javafxexample.controller;
 
 import java.util.ArrayList;
 import java.util.List;
+
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -69,30 +70,43 @@ public class EditarEquipaController {
   }
 
   @FXML
-  private void handleAdicionarJogador() {
+  private void handleAdicionarJogador() throws Exception {
     JogadorDto selecionado = jogadoresDisponiveisList.getSelectionModel().getSelectedItem();
     if (selecionado != null && !jogadoresEquipa.contains(selecionado)) {
-      jogadoresEquipa.add(selecionado);
-      // Atualiza lista jogadores equipa
-      jogadoresEquipaList.setItems(jogadoresEquipa);
+      boolean adicionado = ApiClient.addJogadorToEquipa(this.equipa.getId(), selecionado.getId());
+      if(adicionado) {
+        jogadoresEquipa.add(selecionado);
+        // Atualiza lista jogadores equipa
+        jogadoresEquipaList.setItems(jogadoresEquipa);
+      }
     }
   }
 
   @FXML
-  private void handleRemoverJogador() {
+  private void handleRemoverJogador() throws Exception {
     JogadorDto selecionado = jogadoresEquipaList.getSelectionModel().getSelectedItem();
+    System.out.println(selecionado.getId());
+    this.equipa = ApiClient.getEquipa(this.equipa.getId());
+    System.out.println("Jogadores Equipa: " + this.equipa.getJogadores());
+    System.out.println("Jogadores Equipa: " + this.equipa.getJogadores().get(0).getId());
+
     if (selecionado != null) {
-      jogadoresEquipa.remove(selecionado);
+      boolean removido = ApiClient.removeJogadorFromEquipa(this.equipa.getId(), selecionado.getId());
+      if(removido){
+        jogadoresEquipa.remove(selecionado);
 
-      // Remove da lista titulares também, se estiver lá
-      titulares.remove(selecionado);
+        // Remove da lista titulares também, se estiver lá
+        titulares.remove(selecionado);
 
-      // Se GK for esse jogador, limpa seleção
-      if (gkComboBox.getValue() != null && gkComboBox.getValue().equals(selecionado)) {
-        gkComboBox.setValue(null);
-      }
+        // Se GK for esse jogador, limpa seleção
+        if (gkComboBox.getValue() != null && gkComboBox.getValue().equals(selecionado)) {
+            gkComboBox.setValue(null);
+        }
 
-      atualizarGkComboBox();
+        atualizarGkComboBox();
+      }else{
+          System.err.println("Não foi possivel remover jogador");
+      } 
     }
   }
 
@@ -142,7 +156,6 @@ public class EditarEquipaController {
     }
 
     equipa.setNome(nomeEquipaField.getText());
-    equipa.setJogadores(new ArrayList<>(jogadoresEquipa));
 
     TitularDto titularDto = new TitularDto();
     titularDto.setNome(equipa.getNome() + "Titular");
