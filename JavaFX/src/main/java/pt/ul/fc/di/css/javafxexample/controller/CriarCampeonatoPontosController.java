@@ -13,6 +13,7 @@ import javafx.stage.Stage;
 import pt.ul.fc.di.css.javafxexample.api.ApiClient;
 import pt.ul.fc.di.css.javafxexample.dto.CampeonatoPontosDto;
 import pt.ul.fc.di.css.javafxexample.dto.EquipaDto;
+import pt.ul.fc.di.css.javafxexample.dto.PontuacaoDto;
 
 public class CriarCampeonatoPontosController {
 
@@ -46,7 +47,7 @@ public class CriarCampeonatoPontosController {
     @FXML
     private void handleSalvar() {
         String nome = nomeField.getText().trim();
-        var selecionadas = listaEquipasListView.getSelectionModel().getSelectedItems();
+        List<EquipaDto> selecionadas = listaEquipasListView.getSelectionModel().getSelectedItems();
 
         if (nome.isEmpty()) {
             mostrarErro("O nome do campeonato é obrigatório.");
@@ -65,7 +66,10 @@ public class CriarCampeonatoPontosController {
         CampeonatoPontosDto novoCampeonato = new CampeonatoPontosDto();
         novoCampeonato.setNome(nome);
         novoCampeonato.setEquipasIds(idsEquipas);
-        // restante init...
+        
+        for(EquipaDto equipa : selecionadas){
+            novoCampeonato.getPontuacoes().add(new PontuacaoDto(equipa.getId(),equipa.getNome(), 0));
+        }
 
         try {
             ApiClient.createCampeonatoPontos(novoCampeonato);

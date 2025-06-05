@@ -1,6 +1,5 @@
 package pt.ul.fc.di.css.javafxexample.dto;
 
-import java.time.LocalDate;
 import java.util.List;
 
 import pt.ul.fc.di.css.javafxexample.models.Campo;
@@ -9,7 +8,7 @@ import pt.ul.fc.di.css.javafxexample.models.Turno;
 public class JogoDto {
 
   private Long id;
-  private LocalDate date;
+  private String date;
   private boolean isAmigavel;
   private TitularDto titularCasa;
   private TitularDto titularFora;
@@ -32,11 +31,11 @@ public class JogoDto {
     this.id = id;
   }
 
-  public LocalDate getDate() {
+  public String getDate() {
     return date;
   }
 
-  public void setDate(LocalDate date) {
+  public void setDate(String date) {
     this.date = date;
   }
 

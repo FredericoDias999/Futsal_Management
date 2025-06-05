@@ -212,6 +212,8 @@ public class ApiClient {
     public static boolean updateEquipa(Long id, EquipaDto equipa) throws Exception {
         String json = mapper.writeValueAsString(equipa);
 
+        System.out.println(json);
+
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create(BASE_URL + "/equipas/" + id))
                 .header("Content-Type", "application/json")
@@ -225,7 +227,27 @@ public class ApiClient {
         } else if (response.statusCode() == 404) {
             return false; // não encontrado
         } else {
-            throw new RuntimeException("Erro ao atualizar jogador. Código HTTP: " + response.statusCode());
+            throw new RuntimeException("Erro ao atualizar equipa. Código HTTP: " + response.statusCode());
+        }
+    }
+
+    public static boolean addTitular(Long id, TitularDto titular) throws Exception {
+        String json = mapper.writeValueAsString(titular);
+
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create(BASE_URL + "/equipas/" + id + "/titulares"))
+                .header("Content-Type", "application/json")
+                .POST(HttpRequest.BodyPublishers.ofString(json))
+                .build();
+
+        HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+
+        if (response.statusCode() == 201) {
+            return true; // sucesso
+        } else if (response.statusCode() == 404) {
+            return false; // não encontrado
+        } else {
+            throw new RuntimeException("Erro ao adicionar titular. Código HTTP: " + response.statusCode());
         }
     }
 
@@ -265,6 +287,8 @@ public class ApiClient {
 
     public static boolean  createJogo(JogoDto jogo) throws Exception {
         String json = mapper.writeValueAsString(jogo);
+
+        System.out.println("JSON ENVIADO: " + json);
 
         HttpRequest request = HttpRequest.newBuilder()
             .uri(URI.create(BASE_URL + "/jogos"))

@@ -1,6 +1,6 @@
 package pt.ul.fc.di.css.javafxexample.controller;
 
-import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 import javafx.event.ActionEvent;
@@ -46,20 +46,23 @@ public class CriarJogoController {
     @FXML
     public void handleCriarJogo(ActionEvent event) {
         try {
-            LocalDate data = dataJogoPicker.getValue();
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+            String dataFormatada = dataJogoPicker.getValue().format(formatter);
+            System.out.println(dataFormatada);
+
             EquipaDto casa = equipaCasaComboBox.getValue();
             EquipaDto fora = equipaForaComboBox.getValue();
             Campo campo = campoComboBox.getValue();
             Turno turno = turnoComboBox.getValue();
             boolean amigavel = amigavelCheckBox.isSelected();
 
-            if (data == null || casa == null || fora == null || campo == null || turno == null) {
+            if (dataFormatada == null || casa == null || fora == null || campo == null || turno == null) {
                 mensagemLabel.setText("Todos os campos devem ser preenchidos.");
                 return;
             }
 
             JogoDto jogo = new JogoDto();
-            jogo.setDate(data);
+            jogo.setDate(dataFormatada);
             jogo.setTitularCasa(casa.getEquipaInicial());
             jogo.setTitularFora(fora.getEquipaInicial());
             jogo.setCampo(campo);

@@ -13,9 +13,9 @@ import javafx.scene.control.ListView;
 import javafx.scene.input.MouseEvent;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
-
 import pt.ul.fc.di.css.javafxexample.api.ApiClient;
-import pt.ul.fc.di.css.javafxexample.dto.*;
+import pt.ul.fc.di.css.javafxexample.dto.JogadorDto;
+import pt.ul.fc.di.css.javafxexample.dto.UtilizadorDto;
 
 
 public class UtilizadorController {
@@ -33,7 +33,7 @@ public class UtilizadorController {
             List<UtilizadorDto> utilizadores = ApiClient.getAllUtilizadores();
             utilizadorListView.getItems().setAll(utilizadores);
         } catch (Exception e) {
-            mostrarErro("Não foi possível carregar os utilizadores.");
+           System.out.println("Não há utilizadores para mostrar.");
         }
     }
 

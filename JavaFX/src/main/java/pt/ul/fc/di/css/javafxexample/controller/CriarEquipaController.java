@@ -28,7 +28,7 @@ public class CriarEquipaController {
             novaEquipa.setJogadores(new java.util.ArrayList<>());
 
             boolean criada = ApiClient.createEquipa(novaEquipa);
-
+            
             if (criada) {
                 fecharJanela();
             } else {

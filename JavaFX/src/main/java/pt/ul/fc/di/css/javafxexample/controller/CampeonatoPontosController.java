@@ -31,7 +31,7 @@ public class CampeonatoPontosController {
             List<CampeonatoPontosDto> campeonatos = ApiClient.getAllCampeonatosPontos();
             campeonatoListView.getItems().setAll(campeonatos);
         } catch (Exception e) {
-            mostrarErro("Não foi possível carregar os campeonatos.");
+            System.out.println("Não há campeonatos para mostrar.");
         }
     }
 

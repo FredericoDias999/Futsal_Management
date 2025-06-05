@@ -13,7 +13,6 @@ import javafx.scene.control.ListView;
 import javafx.scene.input.MouseEvent;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
-
 import pt.ul.fc.di.css.javafxexample.api.ApiClient;
 import pt.ul.fc.di.css.javafxexample.dto.EquipaDto;
 
@@ -32,7 +31,7 @@ public class EquipaController {
             List<EquipaDto> equipas = ApiClient.getAllEquipas();
             equipaListView.getItems().setAll(equipas);
         } catch (Exception e) {
-            mostrarErro("Não foi possível carregar as equipas.");
+            System.out.println("Não há Equipas para mostrar.");
         }
     }
 

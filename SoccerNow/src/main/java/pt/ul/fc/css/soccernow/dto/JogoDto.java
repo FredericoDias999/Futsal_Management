@@ -2,12 +2,18 @@ package pt.ul.fc.css.soccernow.dto;
 
 import java.time.LocalDate;
 import java.util.List;
-import pt.ul.fc.css.soccernow.entities.*;
+
+import com.fasterxml.jackson.annotation.JsonFormat;
+
+import pt.ul.fc.css.soccernow.entities.Campo;
+import pt.ul.fc.css.soccernow.entities.Jogo;
+import pt.ul.fc.css.soccernow.entities.Turno;
 import pt.ul.fc.css.soccernow.mappers.EstatisticasMapper;
 
 public class JogoDto {
 
   private Long id;
+  @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
   private LocalDate date;
   private boolean isAmigavel;
   private TitularDto titularCasa;

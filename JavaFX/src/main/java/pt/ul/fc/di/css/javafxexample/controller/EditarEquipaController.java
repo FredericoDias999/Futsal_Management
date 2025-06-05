@@ -148,11 +148,17 @@ public class EditarEquipaController {
         equipa.setJogadores(new ArrayList<>(jogadoresEquipa));
 
         TitularDto titularDto = new TitularDto();
+        titularDto.setNome(equipa.getNome() + "Titular");
         titularDto.setJogadores(new ArrayList<>(titulares));
         titularDto.setGk(gkComboBox.getValue());
         titularDto.setEquipaId(equipa.getId());
 
-        equipa.setEquipaInicial(titularDto);
+        try {
+            ApiClient.addTitular(equipa.getId(), titularDto);
+        } catch (Exception e) {
+            mostrarErro("Erro ao adicionar titular: " + e.getMessage());
+            return;
+        }
 
         try {
             ApiClient.updateEquipa(equipa.getId(), equipa);
