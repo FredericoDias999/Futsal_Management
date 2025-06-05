@@ -1,6 +1,5 @@
 package pt.ul.fc.css.soccernow.controllers;
 
-import java.time.LocalTime;
 import java.util.Collections;
 import java.util.List;
 
@@ -36,7 +35,7 @@ import pt.ul.fc.css.soccernow.handlers.JogoHandler;
 
 
 @Controller
-@RequestMapping("/web")
+@RequestMapping("/")
 public class WebController {
 
     Logger logger = LoggerFactory.getLogger(WebController.class);
@@ -66,20 +65,19 @@ public class WebController {
         super();
     }
 
-    @GetMapping("/")
+    @GetMapping
     public String paginaCliente(Model model) {
-        model.addAttribute("content", "fragments/customer :: content");
-        return "layout";
+        return "autentication";
     }
 
-    @GetMapping("/utilizadores")
+    @GetMapping("/web/utilizadores")
     public String index(final Model model) {
         ResponseEntity<List<UtilizadorDto>> user = utilizadorController.getAllUsers();
         model.addAttribute("utilizadores", user.getBody());
         return "customer_list";
     }
 
-    @GetMapping("/utilizadores/{id}")
+    @GetMapping("/web/utilizadores/{id}")
     public String getUser(final Model model, @PathVariable Long id) {
         ResponseEntity<UtilizadorDto> c = utilizadorController.getUser(id);
         if (c != null) {
@@ -90,19 +88,19 @@ public class WebController {
         }
     }
 
-    @GetMapping("/utilizadores/{id}/delete")
+    @GetMapping("/web/utilizadores/{id}/delete")
     public String deleteUser(@PathVariable Long id) {
         ResponseEntity<UtilizadorDto> deletedUser = utilizadorController.deleteUser(id);
         return deletedUser != null ? "redirect:/web/utilizadores" : "error/404";
     }
 
-    @GetMapping("/utilizadores/createPlayer")
+    @GetMapping("/web/utilizadores/createPlayer")
     public String showCreatePlayerForm(Model model) {
         model.addAttribute("jogador", new JogadorDto());
         return "customer_add";
     }
 
-    @PostMapping("/utilizadores/createPlayer")
+    @PostMapping("/web/utilizadores/createPlayer")
     public String createUser(@ModelAttribute("jogador") JogadorDto dto, Model model) {
         JogadorDto jDto = jogadorHandler.add(dto);
         if (jDto != null) {
@@ -114,7 +112,7 @@ public class WebController {
         }
     }
 
-    @PostMapping("/jogos/{jogoId}/resultado")
+    @PostMapping("/web/jogos/{jogoId}/resultado")
     public String updateResultadoJogo(
             @PathVariable Long jogoId,
             @RequestParam("resultadoJogo") ResultadoJogo resultadoJogo,
@@ -132,37 +130,37 @@ public class WebController {
         return "resultsGameUpdate"; 
     }
 
-    @GetMapping("/jogos")
+    @GetMapping("/web/jogos")
     public String showRegisterGame() {
         return "registerGame"; 
     }
 
-    @GetMapping("/utilizadores/filterPlayer")
+    @GetMapping("/web/utilizadores/filterPlayer")
     public String showFilterForm() {
         return "filters"; 
     }
 
-    @GetMapping("/utilizadores/filterRef")
+    @GetMapping("/web/utilizadores/filterRef")
     public String showFilterFormRef() {
         return "filtersRef"; 
     }
 
-    @GetMapping("/utilizadores/filterTeam")
+    @GetMapping("/web/utilizadores/filterTeam")
     public String showFilterFormTeams() {
         return "filtersTeam"; 
     }
 
-    @GetMapping("/utilizadores/filterGame")
+    @GetMapping("/web/utilizadores/filterGame")
     public String showFilterFormGames() {
         return "filtersGame"; 
     }
 
-    @GetMapping("/utilizadores/filterCampeonato")
+    @GetMapping("/web/utilizadores/filterCampeonato")
     public String showFilterFormCampeonatos() {
         return "filtersCamp"; 
     }
 
-    @GetMapping("/utilizadores/filterRef/resultados")
+    @GetMapping("/web/utilizadores/filterRef/resultados")
     public String filtrarArbitros(
             @RequestParam(required = false) String nome,
             @RequestParam(required = false) Boolean certificate,
@@ -185,7 +183,7 @@ public class WebController {
         return "resultsRef"; 
     }
 
-    @GetMapping("/utilizadores/filterPlayer/resultados")
+    @GetMapping("/web/utilizadores/filterPlayer/resultados")
     public String filtrarJogadores(
             @RequestParam(required = false) String nome,
             @RequestParam(required = false) Boolean isGk,
@@ -212,7 +210,7 @@ public class WebController {
         return "results"; 
     }
 
-    @GetMapping("/utilizadores/filterTeam/resultados")
+    @GetMapping("/web/utilizadores/filterTeam/resultados")
     public String filtrarEquipas(
             @RequestParam(required = false) String nome,
             @RequestParam(required = false) Integer numJogadores,
@@ -251,7 +249,7 @@ public class WebController {
         return "resultsTeam"; 
     }
 
-    @GetMapping("/utilizadores/filterGame/resultados")
+    @GetMapping("/web/utilizadores/filterGame/resultados")
     public String filtrarJogos(
             @RequestParam(required = false) Boolean realizados,
             @RequestParam(required = false) Integer numGolos,
@@ -283,7 +281,7 @@ public class WebController {
         return "resultsGames";
     }
 
-    @GetMapping("/utilizadores/filterCampeonato/resultados")
+    @GetMapping("/web/utilizadores/filterCampeonato/resultados")
     public String filtrarCampeonatos(
             @RequestParam(required = false) String nome,
             @RequestParam(required = false) Integer jogosPorRealizar,
