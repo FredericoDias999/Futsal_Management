@@ -8,7 +8,9 @@ module pt.ul.fc.di.css.javafxexample {
 
     opens pt.ul.fc.di.css.javafxexample to javafx.fxml, javafx.web;
     opens pt.ul.fc.di.css.javafxexample.controller to javafx.fxml;
+    
 
     exports pt.ul.fc.di.css.javafxexample;
     exports pt.ul.fc.di.css.javafxexample.dto;
+    exports pt.ul.fc.di.css.javafxexample.models;
 }

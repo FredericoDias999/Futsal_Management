@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="pt.ul.fc.di.css.javafxexample.controller.EquipaController"
+      spacing="15">
+
+    <!-- Padding explícito -->
+    <padding>
+        <Insets top="10.0" right="10.0" bottom="10.0" left="10.0"/>
+    </padding>
+
+    <!-- Título -->
+    <Label text="Gestão de Equipas"
+           style="-fx-font-size: 20px; -fx-font-weight: bold;"
+           alignment="CENTER"/>
+
+    <!-- Lista de equipas -->
+    <ListView fx:id="equipaListView"
+              prefHeight="400"
+              onMouseClicked="#handleEditarEquipa"/>
+
+    <!-- Botões -->
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Criar Equipa" onAction="#handleCriarEquipa"/>
+        <Button text="Remover Equipa" onAction="#handleRemoverEquipa"/>
+        <Button text="Voltar" onAction="#voltar"/>
+    </HBox>
+
+</VBox>

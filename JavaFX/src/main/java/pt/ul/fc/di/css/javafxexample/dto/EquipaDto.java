@@ -68,4 +68,9 @@ public class EquipaDto {
   public void setConquistas(List<ConquistaDto> conquistas) {
     this.conquistas = conquistas;
   }
+
+  @Override
+  public String toString() {
+      return this.nome;  // ou o campo que representa o nome da equipa
+  }
 }

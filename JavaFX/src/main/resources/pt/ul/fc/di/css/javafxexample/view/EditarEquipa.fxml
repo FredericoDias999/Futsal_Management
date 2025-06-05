@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" 
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="pt.ul.fc.di.css.javafxexample.controller.EditarEquipaController">
+
+    <top>
+        <Label text="Editar Equipa" style="-fx-font-size: 18px; -fx-font-weight: bold;" BorderPane.alignment="CENTER"/>
+    </top>
+
+    <center>
+        <GridPane hgap="10" vgap="10">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <Label text="Nome da Equipa:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="nomeEquipaField" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <Label text="Jogadores disponíveis:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <ListView fx:id="jogadoresDisponiveisList" prefHeight="150" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+            <Button text="Adicionar à Equipa" onAction="#handleAdicionarJogador" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+            <Label text="Jogadores na Equipa:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+            <ListView fx:id="jogadoresEquipaList" prefHeight="150" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+            <Button text="Remover da Equipa" onAction="#handleRemoverJogador" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+            <Label text="Titulares:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+            <ListView fx:id="titularesList" prefHeight="100" editable="false" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+            <Button text="Definir como Titular" onAction="#handleDefinirTitular" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+            <Button text="Remover dos Titulares" onAction="#handleRemoverTitular" GridPane.rowIndex="6" GridPane.columnIndex="2"/>
+
+            <Label text="Guarda-Redes (GR):" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="gkComboBox" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+        </GridPane>
+    </center>
+
+    <bottom>
+        <HBox spacing="10" alignment="CENTER">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            <Button text="Guardar" onAction="#handleGuardar"/>
+            <Button text="Cancelar" onAction="#handleCancelar"/>
+        </HBox>
+    </bottom>
+</BorderPane>

@@ -8,13 +8,8 @@ public enum Campo {
 
 
   @Override
-  public String toString() {
-    return switch (this) {
-      case CAMPO_A -> "Campo A";
-      case CAMPO_B -> "Campo B";
-      case CAMPO_C -> "Campo C";
-      case CAMPO_D -> "Campo D";
-    };
-  }
+    public String toString() {
+        return name().replace("_", " ").toLowerCase();
+    }
 
 }

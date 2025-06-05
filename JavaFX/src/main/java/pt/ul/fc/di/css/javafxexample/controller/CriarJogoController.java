@@ -9,6 +9,7 @@ import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
+import javafx.stage.Stage;
 import pt.ul.fc.di.css.javafxexample.api.ApiClient;
 import pt.ul.fc.di.css.javafxexample.dto.EquipaDto;
 import pt.ul.fc.di.css.javafxexample.dto.JogoDto;
@@ -34,10 +35,13 @@ public class CriarJogoController {
 
             campoComboBox.getItems().addAll(Campo.values());
             turnoComboBox.getItems().addAll(Turno.values());
+
         } catch (Exception e) {
             mensagemLabel.setText("Erro ao carregar dados: " + e.getMessage());
+            e.printStackTrace(); // Adiciona isto para ver o erro real
         }
     }
+
 
     @FXML
     public void handleCriarJogo(ActionEvent event) {
@@ -62,10 +66,22 @@ public class CriarJogoController {
             jogo.setTurno(turno);
             jogo.setAmigavel(amigavel);
 
-            ApiClient.createJogo(jogo);
-            mensagemLabel.setText("Jogo criado com sucesso!");
+            boolean success = ApiClient.createJogo(jogo);
+            if (success) {
+                fecharJanela();
+                mensagemLabel.setText("Jogo criado com sucesso!");
+            } else {
+                mensagemLabel.setText("Erro ao criar jogo no servidor.");
+            }
+            
         } catch (Exception e) {
             mensagemLabel.setText("Erro ao criar jogo: " + e.getMessage());
         }
     }
+
+    private void fecharJanela() {
+        Stage stage = (Stage) mensagemLabel.getScene().getWindow();
+        stage.close();
+    }
+
 }
