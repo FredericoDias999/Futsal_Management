@@ -6,7 +6,11 @@ Este trabalho foi realizado por:
 - Manuel Leitão nº59809 (Conjunto de Casos C2)
 - Tiago Gamboa nº59838 (Conjunto de Casos C3)
 
-A segunda fase do trabalho foi realizado por: - Frederico Dias nº59807 (TymeLeaf e página Web.) - Manuel Leitão nº59809 (JavaFx e ficheiros .fxml) - Miguel Simões nº60451 (Backend para Web e JavaFx. Filtros para Web)
+A segunda fase do trabalho foi realizado por:
+
+- Frederico Dias nº59807 (TymeLeaf e página Web.)
+- Manuel Leitão nº59809 (JavaFx e ficheiros .fxml)
+- Miguel Simões nº60451 (Backend para Web e JavaFx. Filtros para Web)
 
 Para correr o projeto:
 Ter a aplicação do DockerDesktop ligada
