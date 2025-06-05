@@ -57,7 +57,6 @@ public class JogadorIntegrationTest {
   void testPostJogador() throws Exception {
     JogadorDto jogadorDto = new JogadorDto();
     jogadorDto.setNome("Cristiano Ronaldo");
-    jogadorDto.setNif("987654321");
     jogadorDto.setPosition(false);
 
     mockMvc

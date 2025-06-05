@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17.0.1"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="pt.ul.fc.di.css.javafxexample.controller.EditarUtilizadorController"
+      spacing="10" alignment="CENTER" prefWidth="350" prefHeight="250">
+
+    <padding>
+        <Insets top="15" right="15" bottom="15" left="15" />
+    </padding>
+
+    <fx:define>
+        <ToggleGroup fx:id="tipoToggleGroup" />
+    </fx:define>
+
+    <Label text="Editar Utilizador" style="-fx-font-size: 16px; -fx-font-weight: bold;" />
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Nome:" prefWidth="70" />
+        <TextField fx:id="nomeField" promptText="Nome do utilizador" />
+    </HBox>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Tipo:" prefWidth="70" />
+        <RadioButton fx:id="rbJogador" text="Jogador" toggleGroup="$tipoToggleGroup" />
+        <RadioButton fx:id="rbArbitro" text="Árbitro" toggleGroup="$tipoToggleGroup" />
+    </HBox>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="É Guarda-Redes?" prefWidth="120" />
+        <CheckBox fx:id="chkGk" />
+    </HBox>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Certificado?" prefWidth="120" />
+        <CheckBox fx:id="chkCertificado" />
+    </HBox>
+
+    <HBox spacing="15" alignment="CENTER" style="-fx-padding: 10 0 0 0;">
+        <Button text="Salvar" onAction="#handleSalvar" prefWidth="90" />
+        <Button text="Cancelar" onAction="#handleCancelar" prefWidth="90" />
+    </HBox>
+
+</VBox>

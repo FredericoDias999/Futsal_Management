@@ -29,11 +29,6 @@ public class UtilizadorHandler {
     return userOpt.isEmpty() ? null : mapToDto(userOpt.get());
   }
 
-  public UtilizadorDto searchUtilizadorNif(String nif) {
-    Optional<Utilizador> userOpt = utilizadorRepository.findByNif(nif);
-    return userOpt.isEmpty() ? null : mapToDto(userOpt.get());
-  }
-
   public UtilizadorDto mapToDto(Utilizador utilizador) {
     UtilizadorDto utilizadorDto = new UtilizadorDto();
     utilizadorDto.setId(utilizador.getId());

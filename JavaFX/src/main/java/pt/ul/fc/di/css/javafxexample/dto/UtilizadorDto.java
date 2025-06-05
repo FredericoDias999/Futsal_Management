@@ -6,8 +6,6 @@ public class UtilizadorDto {
 
   private String nome;
 
-  private String nif;
-
   private boolean deleted;
 
   public UtilizadorDto(Long id, String nome) {
@@ -33,19 +31,16 @@ public class UtilizadorDto {
     this.id = id;
   }
 
-  public String getNif() {
-    return nif;
-  }
-
-  public void setNif(String nif) {
-    this.nif = nif;
-  }
-
   public boolean isDeleted() {
     return deleted;
   }
 
   public void setDeleted(boolean deleted) {
     this.deleted = deleted;
+  }
+
+  @Override
+  public String toString() {
+      return this.nome;  // ou o campo que representa o nome da equipa
   }
 }

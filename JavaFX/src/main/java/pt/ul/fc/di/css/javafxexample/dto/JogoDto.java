@@ -111,4 +111,9 @@ public class JogoDto {
   public void setTurno(Turno turno) {
     this.turno = turno;
   }
+
+  @Override
+  public String toString() {
+      return this.titularCasa.getNome() + " x " + this.titularFora.getNome();  // ou o campo que representa o nome da equipa
+  }
 }

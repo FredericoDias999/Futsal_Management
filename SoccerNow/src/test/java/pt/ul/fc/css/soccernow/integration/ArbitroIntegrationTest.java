@@ -63,7 +63,6 @@ public class ArbitroIntegrationTest {
   void testPostArbitro() throws Exception {
     ArbitroDto arbitroDto = new ArbitroDto();
     arbitroDto.setNome("Pedro Proença");
-    arbitroDto.setNif("123456789");
     arbitroDto.setCertificado(true);
 
     mockMvc

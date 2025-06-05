@@ -27,7 +27,7 @@ public class MainMenuController {
 
     @FXML
     private void handleCampeonatos(ActionEvent event) {
-        carregarFXML("/pt/ul/fc/di/css/javafxexample/view/championship_management.fxml", event);
+        carregarFXML("/pt/ul/fc/di/css/javafxexample/view/CampeonatoPontos.fxml", event);
     }
 
     @FXML

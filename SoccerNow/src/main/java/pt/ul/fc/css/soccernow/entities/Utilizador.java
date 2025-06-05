@@ -27,9 +27,6 @@ public abstract class Utilizador implements U_Utilizador {
   @Column(nullable = false)
   private String nome;
 
-  @Column
-  private String nif;
-
   @Column(nullable = false)
   private boolean deleted = false;
 
@@ -53,14 +50,6 @@ public abstract class Utilizador implements U_Utilizador {
 
   public void setId(Long id) {
     this.id = id;
-  }
-
-  public String getNif() {
-    return nif;
-  }
-
-  public void setNif(String nif) {
-    this.nif = nif;
   }
 
   public boolean isDeleted() {

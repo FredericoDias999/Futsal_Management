@@ -9,11 +9,7 @@ import java.util.List;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-import pt.ul.fc.di.css.javafxexample.dto.ArbitroDto;
-import pt.ul.fc.di.css.javafxexample.dto.EquipaDto;
-import pt.ul.fc.di.css.javafxexample.dto.JogadorDto;
-import pt.ul.fc.di.css.javafxexample.dto.JogoDto;
-import pt.ul.fc.di.css.javafxexample.dto.UtilizadorDto;
+import pt.ul.fc.di.css.javafxexample.dto.*;
 import pt.ul.fc.di.css.javafxexample.models.ResultadoJogo;
 
 
@@ -26,7 +22,7 @@ public class ApiClient {
 
     //UTILIZADOR
 
-    public static void createJogador(JogadorDto jogador) throws Exception {
+    public static boolean  createJogador(JogadorDto jogador) throws Exception {
         String json = mapper.writeValueAsString(jogador);
 
         HttpRequest request = HttpRequest.newBuilder()
@@ -37,12 +33,16 @@ public class ApiClient {
 
         HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
 
-        if (response.statusCode() != 201) {
-            throw new RuntimeException("Falha ao criar jogador. Código HTTP: " + response.statusCode());
+        if (response.statusCode() == 201) {
+            return true; // sucesso
+        } else if (response.statusCode() == 404) {
+            return false; // não encontrado
+        } else {
+            throw new RuntimeException("Erro ao criar jogador. Código HTTP: " + response.statusCode());
         }
     }
 
-    public static void createArbitro(ArbitroDto arbitro) throws Exception {
+    public static boolean  createArbitro(ArbitroDto arbitro) throws Exception {
         String json = mapper.writeValueAsString(arbitro);
 
         HttpRequest request = HttpRequest.newBuilder()
@@ -53,26 +53,29 @@ public class ApiClient {
 
         HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
 
-        if (response.statusCode() != 201) {
-            throw new RuntimeException("Falha ao criar árbitro. Código HTTP: " + response.statusCode());
+        if (response.statusCode() == 201) {
+            return true; // sucesso
+        } else if (response.statusCode() == 404) {
+            return false; // não encontrado
+        } else {
+            throw new RuntimeException("Erro ao criar jogador. Código HTTP: " + response.statusCode());
         }
     }
 
-
-    public static UtilizadorDto getUtilizadorByNif(String nif) throws Exception {
+    public static List<UtilizadorDto> getAllUtilizadores() throws Exception {
         HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create(BASE_URL + "/utilizadores/nif/" + nif))
+                .uri(URI.create(BASE_URL + "/utilizadores"))
                 .GET()
                 .build();
 
         HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
 
         if (response.statusCode() == 200) {
-            return mapper.readValue(response.body(), UtilizadorDto.class);
+            return mapper.readValue(response.body(), new TypeReference<List<UtilizadorDto>>() {});
         } else if (response.statusCode() == 404) {
             return null;
         } else {
-            throw new RuntimeException("Erro ao procurar utilizador. Código HTTP: " + response.statusCode());
+            throw new RuntimeException("Erro ao procurar utilizadores. Código HTTP: " + response.statusCode());
         }
     }
 
@@ -93,22 +96,6 @@ public class ApiClient {
         }
     }
 
-    public static JogadorDto getJogadorById(Long id) throws Exception {
-        HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create(BASE_URL + "/jogadores/" + id))
-                .GET()
-                .build();
-
-        HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
-
-        if (response.statusCode() == 200) {
-            return mapper.readValue(response.body(), JogadorDto.class);
-        } else if (response.statusCode() == 404) {
-            return null;
-        } else {
-            throw new RuntimeException("Erro ao procurar jogador. Código HTTP: " + response.statusCode());
-        }
-    }
 
     public static boolean updateJogador(Long id, JogadorDto jogador) throws Exception {
         String json = mapper.writeValueAsString(jogador);
@@ -138,7 +125,7 @@ public class ApiClient {
 
         HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
 
-        if (response.statusCode() == 200) {
+        if (response.statusCode() == 204) {
             return true; // sucesso
         } else if (response.statusCode() == 404) {
             return false; // não encontrado
@@ -147,23 +134,6 @@ public class ApiClient {
         }
     }
 
-
-    public static ArbitroDto getArbitroById(Long id) throws Exception {
-        HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create(BASE_URL + "/arbitros/" + id))
-                .GET()
-                .build();
-
-        HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
-
-        if (response.statusCode() == 200) {
-            return mapper.readValue(response.body(), ArbitroDto.class);
-        } else if (response.statusCode() == 404) {
-            return null;
-        } else {
-            throw new RuntimeException("Erro ao procurar arbitro. Código HTTP: " + response.statusCode());
-        }
-    }
 
     public static boolean updateArbitro(Long id, ArbitroDto arbitro) throws Exception {
         String json = mapper.writeValueAsString(arbitro);
@@ -193,7 +163,7 @@ public class ApiClient {
 
         HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
 
-        if (response.statusCode() == 200) {
+        if (response.statusCode() == 204) {
             return true; // sucesso
         } else if (response.statusCode() == 404) {
             return false; // não encontrado
@@ -325,4 +295,75 @@ public class ApiClient {
 
     //CAMPEONATO
 
+    public static List<CampeonatoPontosDto> getAllCampeonatosPontos() throws Exception {
+        HttpRequest request = HttpRequest.newBuilder()
+            .uri(URI.create(BASE_URL + "/campeonatoPontos"))
+            .GET()
+            .build();
+
+        HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+
+        if (response.statusCode() != 200) {
+            throw new RuntimeException("Erro ao buscar campeonatos.");
+        }
+
+        return mapper.readValue(response.body(), new TypeReference<List<CampeonatoPontosDto>>() {});
+    }
+
+    public static boolean createCampeonatoPontos(CampeonatoPontosDto campeonato) throws Exception {
+        String json = mapper.writeValueAsString(campeonato);
+
+        HttpRequest request = HttpRequest.newBuilder()
+            .uri(URI.create(BASE_URL + "/campeonatoPontos"))
+            .header("Content-Type", "application/json")
+            .POST(HttpRequest.BodyPublishers.ofString(json))
+            .build();
+
+        HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+
+        if (response.statusCode() == 201) {
+            return true; // sucesso
+        } else if (response.statusCode() == 404) {
+            return false; // não encontrado
+        } else {
+            throw new RuntimeException("Erro ao criar campeonato. Código HTTP: " + response.statusCode());
+        }
+    }
+
+    public static boolean updateCampeonatoPontos(CampeonatoPontosDto campeonato) throws Exception {
+        String json = mapper.writeValueAsString(campeonato);
+
+        HttpRequest request = HttpRequest.newBuilder()
+            .uri(URI.create(BASE_URL + "/campeonatoPontos/" + campeonato.getId()))
+            .header("Content-Type", "application/json")
+            .PUT(HttpRequest.BodyPublishers.ofString(json))
+            .build();
+
+        HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+
+        if (response.statusCode() == 200) {
+            return true; // sucesso
+        } else if (response.statusCode() == 404) {
+            return false; // não encontrado
+        } else {
+            throw new RuntimeException("Erro ao atualizar campeonato. Código HTTP: " + response.statusCode());
+        }
+    }
+
+    public static boolean deleteCampeonatoPontos(Long id) throws Exception {
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create(BASE_URL + "/campeonatoPontos/" + id))
+                .DELETE()
+                .build();
+
+        HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+
+        if (response.statusCode() == 204) {
+            return true; // sucesso
+        } else if (response.statusCode() == 404) {
+            return false; // não encontrado
+        } else {
+            throw new RuntimeException("Erro ao apagar campeonato. Código HTTP: " + response.statusCode());
+        }
+    }
 }

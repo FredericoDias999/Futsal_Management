@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="pt.ul.fc.di.css.javafxexample.controller.CriarCampeonatoPontosController"
+      spacing="15" alignment="CENTER" prefWidth="350" prefHeight="200" >
+
+    <Label text="Criar Campeonato de Pontos" style="-fx-font-size: 16px; -fx-font-weight: bold;" />
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Nome:" prefWidth="80" />
+        <TextField fx:id="nomeField" promptText="Nome do campeonato" prefWidth="200" />
+    </HBox>
+
+    <HBox spacing="20" alignment="CENTER">
+        <Button text="Salvar" onAction="#handleSalvar" prefWidth="100" />
+        <Button text="Cancelar" onAction="#handleCancelar" prefWidth="100" />
+    </HBox>
+
+</VBox>

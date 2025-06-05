@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="pt.ul.fc.di.css.javafxexample.controller.CriarUtilizadorController"
+      spacing="15" alignment="CENTER" prefWidth="400" prefHeight="350" >
+
+    <GridPane hgap="10" vgap="10">
+        <padding>
+            <Insets top="20" right="20" bottom="20" left="20"/>
+        </padding>
+        <Label text="Nome:" GridPane.rowIndex="0" GridPane.columnIndex="0" />
+        <TextField fx:id="nomeField" GridPane.rowIndex="0" GridPane.columnIndex="1" />
+
+        <Label text="Tipo de Utilizador:" GridPane.rowIndex="1" GridPane.columnIndex="0" />
+        <HBox spacing="15" GridPane.rowIndex="1" GridPane.columnIndex="1">
+            <RadioButton fx:id="rbJogador" text="Jogador" toggleGroup="$tipoGroup" />
+            <RadioButton fx:id="rbArbitro" text="Árbitro" toggleGroup="$tipoGroup" />
+        </HBox>
+
+        <!-- Campos específicos Jogador -->
+        <Label text="Guarda-Redes?" GridPane.rowIndex="2" GridPane.columnIndex="0" />
+        <CheckBox fx:id="chkGk" GridPane.rowIndex="2" GridPane.columnIndex="1" />
+
+        <!-- Campos específicos Árbitro -->
+        <Label text="Certificado?" GridPane.rowIndex="3" GridPane.columnIndex="0" />
+        <CheckBox fx:id="chkCertificado" GridPane.rowIndex="3" GridPane.columnIndex="1" />
+    </GridPane>
+
+    <HBox spacing="15" alignment="CENTER">
+        <Button text="Salvar" onAction="#handleSalvar" />
+        <Button text="Cancelar" onAction="#handleCancelar" />
+    </HBox>
+</VBox>

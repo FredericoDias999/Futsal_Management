@@ -28,11 +28,6 @@
                         text="Entrar"
                         onAction="#handleLogin"
                         prefWidth="150" />
-
-                <Button fx:id="registerButton"
-                        text="Novo Utilizador"
-                        onAction="#handleNovoUtilizador"
-                        prefWidth="150" />
             </children>
         </VBox>
     </children>

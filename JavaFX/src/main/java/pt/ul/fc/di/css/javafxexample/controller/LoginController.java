@@ -35,22 +35,6 @@ public class LoginController {
         carregarPaginaInicial();
     }
 
-    @FXML
-    public void handleNovoUtilizador(ActionEvent event) {
-        carregarEscolhaTipoUtilizador();
-    }
-
-    private void carregarEscolhaTipoUtilizador() {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/pt/ul/fc/di/css/javafxexample/view/user_type.fxml"));
-            Scene scene = new Scene(loader.load());
-            Stage stage = (Stage) loginButton.getScene().getWindow();
-            stage.setScene(scene);
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-
     private void carregarPaginaInicial() {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/pt/ul/fc/di/css/javafxexample/view/main_menu.fxml"));
