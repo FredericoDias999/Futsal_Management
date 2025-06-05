@@ -44,6 +44,12 @@ public class WebController {
     private UtilizadorController utilizadorController;
 
     @Autowired
+    private EquipaController equipaController;
+
+    @Autowired
+    private CampeonatoPontosController campeonatoPontosController;
+
+    @Autowired
     private JogadorHandler jogadorHandler;
 
     @Autowired
@@ -77,6 +83,8 @@ public class WebController {
         return "customer_list";
     }
 
+    
+
     @GetMapping("/web/utilizadores/{id}")
     public String getUser(final Model model, @PathVariable Long id) {
         ResponseEntity<UtilizadorDto> c = utilizadorController.getUser(id);
@@ -88,6 +96,42 @@ public class WebController {
         }
     }
 
+    @GetMapping("/web/equipas")
+    public String equipas(final Model model) {
+        ResponseEntity<List<EquipaDto>> user = equipaController.getAllEquipas();
+        model.addAttribute("equipas", user.getBody());
+        return "equipas_list";
+    }
+
+    @GetMapping("/web/equipas/{id}")
+    public String getEquipa(final Model model, @PathVariable Long id) {
+        ResponseEntity<EquipaDto> e = equipaController.procurarEquipaPorId(id);
+        if (e != null) {
+            model.addAttribute("equipa", e.getBody());
+            return "equipa_detail";
+        } else{
+            return "error/404";
+        }
+    }
+
+    @GetMapping("/web/campeonatos")
+    public String campeonatos(final Model model) {
+        ResponseEntity<List<CampeonatoPontosDto>> user = campeonatoPontosController.getAllCampeonatos();
+        model.addAttribute("campeonatos", user.getBody());
+        return "campeonatos_list";
+    }
+
+    @GetMapping("/web/campeonatos/{id}")
+    public String getCampeonato(final Model model, @PathVariable Long id) {
+        ResponseEntity<CampeonatoPontosDto> e = campeonatoPontosController.getCampeonatoById(id);
+        if (e != null) {
+            model.addAttribute("campeonato", e.getBody());
+            return "campeonato_detail";
+        } else{
+            return "error/404";
+        }
+    }
+    
     @GetMapping("/web/utilizadores/{id}/delete")
     public String deleteUser(@PathVariable Long id) {
         ResponseEntity<UtilizadorDto> deletedUser = utilizadorController.deleteUser(id);
