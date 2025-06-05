@@ -8,7 +8,7 @@
       xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="pt.ul.fc.di.css.javafxexample.controller.EditarCampeonatoPontosController"
       spacing="10" alignment="CENTER" prefWidth="600" prefHeight="700">
-    
+
     <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
 
     <Label text="Editar Campeonato de Pontos" style="-fx-font-size: 20px;"/>

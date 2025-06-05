@@ -2,7 +2,6 @@ package pt.ul.fc.di.css.javafxexample.dto;
 
 import java.util.ArrayList;
 import java.util.List;
-
 import pt.ul.fc.di.css.javafxexample.models.ResultadoJogo;
 
 public class EstatisticasDto {

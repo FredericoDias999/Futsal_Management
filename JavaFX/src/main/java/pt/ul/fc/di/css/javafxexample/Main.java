@@ -7,17 +7,18 @@ import javafx.stage.Stage;
 
 public class Main extends Application {
 
-    @Override
-    public void start(Stage primaryStage) throws Exception {
+  @Override
+  public void start(Stage primaryStage) throws Exception {
 
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/pt/ul/fc/di/css/javafxexample/view/login.fxml"));
-        Scene scene = new Scene(loader.load(), 400, 300);
-        primaryStage.setTitle("SoccerNow");
-        primaryStage.setScene(scene);
-        primaryStage.show();
-    }
+    FXMLLoader loader =
+        new FXMLLoader(getClass().getResource("/pt/ul/fc/di/css/javafxexample/view/login.fxml"));
+    Scene scene = new Scene(loader.load(), 400, 300);
+    primaryStage.setTitle("SoccerNow");
+    primaryStage.setScene(scene);
+    primaryStage.show();
+  }
 
-    public static void main(String[] args) {
-        launch(args);
-    }
+  public static void main(String[] args) {
+    launch(args);
+  }
 }

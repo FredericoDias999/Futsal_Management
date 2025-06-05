@@ -6,10 +6,8 @@ public enum Campo {
   CAMPO_C,
   CAMPO_D;
 
-
   @Override
-    public String toString() {
-        return name().replace("_", " ").toLowerCase();
-    }
-
+  public String toString() {
+    return name().replace("_", " ").toLowerCase();
+  }
 }

@@ -48,5 +48,4 @@ public class PontuacaoDto {
   public String toString() {
     return this.equipaName + ": " + this.pontos;
   }
-
 }

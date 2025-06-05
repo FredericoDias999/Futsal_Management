@@ -9,111 +9,109 @@ import pt.ul.fc.di.css.javafxexample.dto.JogadorDto;
 
 public class CriarUtilizadorController {
 
-    @FXML
-    private TextField nomeField;
+  @FXML private TextField nomeField;
 
-    @FXML
-    private RadioButton rbJogador;
+  @FXML private RadioButton rbJogador;
 
-    @FXML
-    private RadioButton rbArbitro;
+  @FXML private RadioButton rbArbitro;
 
-    @FXML
-    private CheckBox chkGk;
+  @FXML private CheckBox chkGk;
 
-    @FXML
-    private CheckBox chkCertificado;
+  @FXML private CheckBox chkCertificado;
 
-    private ToggleGroup tipoGroup;
+  private ToggleGroup tipoGroup;
 
-    @FXML
-    public void initialize() {
-        // Cria ToggleGroup e associa aos RadioButtons
-        tipoGroup = new ToggleGroup();
-        rbJogador.setToggleGroup(tipoGroup);
-        rbArbitro.setToggleGroup(tipoGroup);
+  @FXML
+  public void initialize() {
+    // Cria ToggleGroup e associa aos RadioButtons
+    tipoGroup = new ToggleGroup();
+    rbJogador.setToggleGroup(tipoGroup);
+    rbArbitro.setToggleGroup(tipoGroup);
 
-        // Por padrão, esconde os campos específicos
-        atualizarCamposEspecificos();
+    // Por padrão, esconde os campos específicos
+    atualizarCamposEspecificos();
 
-        // Escuta mudanças na seleção para atualizar UI
-        tipoGroup.selectedToggleProperty().addListener((obs, oldToggle, newToggle) -> {
-            atualizarCamposEspecificos();
-        });
+    // Escuta mudanças na seleção para atualizar UI
+    tipoGroup
+        .selectedToggleProperty()
+        .addListener(
+            (obs, oldToggle, newToggle) -> {
+              atualizarCamposEspecificos();
+            });
+  }
+
+  private void atualizarCamposEspecificos() {
+    boolean isJogador = rbJogador.isSelected();
+    boolean isArbitro = rbArbitro.isSelected();
+
+    chkGk.setDisable(!isJogador);
+    chkGk.setVisible(isJogador);
+
+    chkCertificado.setDisable(!isArbitro);
+    chkCertificado.setVisible(isArbitro);
+  }
+
+  @FXML
+  private void handleSalvar() {
+    String nome = nomeField.getText().trim();
+
+    if (nome.isEmpty()) {
+      mostrarErro("O nome não pode estar vazio.");
+      return;
     }
 
-    private void atualizarCamposEspecificos() {
-        boolean isJogador = rbJogador.isSelected();
-        boolean isArbitro = rbArbitro.isSelected();
-
-        chkGk.setDisable(!isJogador);
-        chkGk.setVisible(isJogador);
-
-        chkCertificado.setDisable(!isArbitro);
-        chkCertificado.setVisible(isArbitro);
+    if (tipoGroup.getSelectedToggle() == null) {
+      mostrarErro("Selecione o tipo de utilizador (Jogador ou Árbitro).");
+      return;
     }
 
-    @FXML
-    private void handleSalvar() {
-        String nome = nomeField.getText().trim();
+    try {
+      if (rbJogador.isSelected()) {
+        boolean isGk = chkGk.isSelected();
+        JogadorDto jogador = new JogadorDto();
+        jogador.setNome(nome);
+        jogador.setPosition(isGk);
 
-        if (nome.isEmpty()) {
-            mostrarErro("O nome não pode estar vazio.");
-            return;
+        boolean sucesso = ApiClient.createJogador(jogador);
+        if (!sucesso) {
+          mostrarErro("Erro ao criar Jogador.");
+          return;
         }
+      } else if (rbArbitro.isSelected()) {
+        boolean certificado = chkCertificado.isSelected();
+        ArbitroDto arbitro = new ArbitroDto();
+        arbitro.setNome(nome);
+        arbitro.setCertificado(certificado);
 
-        if (tipoGroup.getSelectedToggle() == null) {
-            mostrarErro("Selecione o tipo de utilizador (Jogador ou Árbitro).");
-            return;
+        boolean sucesso = ApiClient.createArbitro(arbitro);
+        if (!sucesso) {
+          mostrarErro("Erro ao criar Árbitro.");
+          return;
         }
+      }
 
-        try {
-            if (rbJogador.isSelected()) {
-                boolean isGk = chkGk.isSelected();
-                JogadorDto jogador = new JogadorDto();
-                jogador.setNome(nome);
-                jogador.setPosition(isGk);
+      fecharJanela();
 
-                boolean sucesso = ApiClient.createJogador(jogador);
-                if (!sucesso) {
-                    mostrarErro("Erro ao criar Jogador.");
-                    return;
-                }
-            } else if (rbArbitro.isSelected()) {
-                boolean certificado = chkCertificado.isSelected();
-                ArbitroDto arbitro = new ArbitroDto();
-                arbitro.setNome(nome);
-                arbitro.setCertificado(certificado);
-
-                boolean sucesso = ApiClient.createArbitro(arbitro);
-                if (!sucesso) {
-                    mostrarErro("Erro ao criar Árbitro.");
-                    return;
-                }
-            }
-
-            fecharJanela();
-
-        } catch (Exception e) {
-            mostrarErro("Erro ao criar utilizador: " + e.getMessage());
-        }
+    } catch (Exception e) {
+      mostrarErro("Erro ao criar utilizador: " + e.getMessage());
     }
+  }
 
-    @FXML
-    private void handleCancelar() {
-        fecharJanela();
-    }
+  @FXML
+  private void handleCancelar() {
+    fecharJanela();
+  }
 
-    private void mostrarErro(String mensagem) {
-        Alert alert = new Alert(Alert.AlertType.ERROR);
-        alert.setTitle("Erro");
-        alert.setHeaderText(null);
-        alert.setContentText(mensagem);
-        alert.showAndWait();
-    }
+  private void mostrarErro(String mensagem) {
+    Alert alert = new Alert(Alert.AlertType.ERROR);
+    alert.setTitle("Erro");
+    alert.setHeaderText(null);
+    alert.setContentText(mensagem);
+    alert.showAndWait();
+  }
 
-    private void fecharJanela() {
-        Stage stage = (Stage) nomeField.getScene().getWindow();
-        stage.close();
-    }
+  private void fecharJanela() {
+    Stage stage = (Stage) nomeField.getScene().getWindow();
+    stage.close();
+  }
 }

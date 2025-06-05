@@ -123,6 +123,16 @@ public class EquipaController {
   public ResponseEntity<EquipaDto> adicionarJogadoresAEquipa(
       @PathVariable Long id, @RequestBody TitularDto titular) {
 
+    System.out.println("== TITULAR DTO RECEIVED ==");
+    System.out.println("Nome: " + titular.getNome());
+    System.out.println("GK: " + (titular.getGk() != null ? titular.getGk().getId() : "null"));
+    System.out.println("Jogadores:");
+    if (titular.getJogadores() != null) {
+      for (JogadorDto j : titular.getJogadores()) {
+        System.out.println(" - " + j.getId() + " " + j.getNome());
+      }
+    }
+
     EquipaDto equipaAtualizada = equipaHandler.adicionarTitular(id, titular);
 
     return equipaAtualizada != null

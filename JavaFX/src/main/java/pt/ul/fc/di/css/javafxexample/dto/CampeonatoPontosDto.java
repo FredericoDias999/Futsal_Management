@@ -68,6 +68,6 @@ public class CampeonatoPontosDto {
   // toString
   @Override
   public String toString() {
-    return "CampeonatoPontos: " + this.nome; 
+    return "CampeonatoPontos: " + this.nome;
   }
 }

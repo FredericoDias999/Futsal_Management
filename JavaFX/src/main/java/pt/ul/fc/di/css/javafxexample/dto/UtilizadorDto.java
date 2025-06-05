@@ -41,6 +41,6 @@ public class UtilizadorDto {
 
   @Override
   public String toString() {
-      return this.nome;  // ou o campo que representa o nome da equipa
+    return this.nome; // ou o campo que representa o nome da equipa
   }
 }

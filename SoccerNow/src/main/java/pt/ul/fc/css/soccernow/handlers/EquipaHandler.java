@@ -14,6 +14,7 @@ import pt.ul.fc.css.soccernow.entities.Equipa;
 import pt.ul.fc.css.soccernow.entities.Jogador;
 import pt.ul.fc.css.soccernow.entities.Titular;
 import pt.ul.fc.css.soccernow.mappers.EquipaMapper;
+import pt.ul.fc.css.soccernow.mappers.JogadorMapper;
 import pt.ul.fc.css.soccernow.mappers.TitularMapper;
 import pt.ul.fc.css.soccernow.repositories.EquipaRepository;
 import pt.ul.fc.css.soccernow.repositories.JogadorRepository;
@@ -71,6 +72,7 @@ public class EquipaHandler {
   // Atualizar nome e jogadores da equipa
   public EquipaDto atualizarEquipa(Long id, String novoNome, List<JogadorDto> novosJogadores) {
     Optional<Equipa> optionalEquipa = equipaRepository.findById(id);
+
     if (optionalEquipa.isPresent()) {
       Equipa equipa = optionalEquipa.get();
       equipa.setNome(novoNome);
@@ -78,7 +80,7 @@ public class EquipaHandler {
       // Convertendo JogadorDto para Jogador e mantendo a referência correta
       List<Jogador> jogadoresParaAtualizar =
           novosJogadores.stream()
-              .map(this::toEntity) // Convertendo JogadorDto para Jogador
+              .map(JogadorMapper::toEntity) // Convertendo JogadorDto para Jogador
               .collect(Collectors.toList());
 
       // Limpar a lista de jogadores antigos, se necessário
@@ -86,7 +88,7 @@ public class EquipaHandler {
       equipa.getJogadores().addAll(jogadoresParaAtualizar);
       Equipa updatedEquipa = equipaRepository.save(equipa);
 
-      return toDto(updatedEquipa); // Converte a entidade Equipa para DTO
+      return EquipaMapper.toDto(updatedEquipa); // Converte a entidade Equipa para DTO
     }
     return null;
   }

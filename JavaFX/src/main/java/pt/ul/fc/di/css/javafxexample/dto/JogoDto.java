@@ -1,7 +1,6 @@
 package pt.ul.fc.di.css.javafxexample.dto;
 
 import java.util.List;
-
 import pt.ul.fc.di.css.javafxexample.models.Campo;
 import pt.ul.fc.di.css.javafxexample.models.Turno;
 
@@ -113,6 +112,8 @@ public class JogoDto {
 
   @Override
   public String toString() {
-      return this.titularCasa.getNome() + " x " + this.titularFora.getNome();  // ou o campo que representa o nome da equipa
+    return this.titularCasa.getNome()
+        + " x "
+        + this.titularFora.getNome(); // ou o campo que representa o nome da equipa
   }
 }

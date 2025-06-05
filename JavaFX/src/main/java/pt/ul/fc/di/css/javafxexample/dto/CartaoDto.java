@@ -52,5 +52,4 @@ public class CartaoDto {
   public void setArbitroId(Long arbitroId) {
     this.arbitroId = arbitroId;
   }
-
 }
