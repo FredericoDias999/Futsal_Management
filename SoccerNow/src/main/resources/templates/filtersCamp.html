@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html
+  th:replace="~{layout :: layout(~{::section})}"
+  xmlns:th="http://www.thymeleaf.org"
+>
+  <section>
+    <h2>Filtrar Campeonatos</h2>
+
+    <form
+      th:action="@{/web/utilizadores/filterCampeonato/resultados}"
+      method="get"
+    >
+      <label for="nome">Nome do Campeonato:</label>
+      <input type="text" id="nome" name="nome" /><br /><br />
+
+      <label for="equipa">Nome da Equipa:</label>
+      <input type="text" id="equipaName" name="equipaName" /><br /><br />
+
+      <label for="minRealizados">Mínimo de Jogos Realizados:</label>
+      <input
+        type="number"
+        id="jogosRealizados"
+        name="jogosRealizados"
+      /><br /><br />
+
+      <label for="minPorRealizar">Mínimo de Jogos a Realizar:</label>
+      <input
+        type="number"
+        id="jogosPorRealizar"
+        name="jogosPorRealizar"
+      /><br /><br />
+
+      <button type="submit">Filtrar</button>
+    </form>
+  </section>
+</html>

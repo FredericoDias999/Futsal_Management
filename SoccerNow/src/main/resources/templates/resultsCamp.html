@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html
+  th:replace="~{layout :: layout(~{::section})}"
+  xmlns:th="http://www.thymeleaf.org"
+>
+  <section>
+    <h1>Campeonatos Filtrados</h1>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nome</th>
+          <th>Equipas</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr th:each="c : ${campeonatos}">
+          <td th:text="${c.id}">ID</td>
+          <td th:text="${c.nome}">Nome</td>
+          <td>
+            <ul>
+              <li th:each="id : ${c.equipasIds}" th:text="'Equipa #' + ${id}">
+                Equipa
+              </li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <br />
+    <a th:href="@{/web/utilizadores/filterCampeonato}">Voltar ao Filtro</a>
+  </section>
+</html>

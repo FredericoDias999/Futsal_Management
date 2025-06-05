@@ -29,6 +29,17 @@ public class UtilizadorHandler {
     return userOpt.isEmpty() ? null : mapToDto(userOpt.get());
   }
 
+  public UtilizadorDto removeUtilizador(Long id) {
+    Utilizador user = utilizadorRepository.findById(id).orElse(null);
+    if (user == null) return null;
+
+    utilizadorRepository.deleteById(id);
+    UtilizadorDto dto = new UtilizadorDto(user.getId(), user.getNome());
+    dto.setDeleted(true);
+    return dto; 
+  }
+  
+
   public UtilizadorDto mapToDto(Utilizador utilizador) {
     UtilizadorDto utilizadorDto = new UtilizadorDto();
     utilizadorDto.setId(utilizador.getId());

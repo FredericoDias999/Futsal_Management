@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html th:replace="~{layout :: layout(~{::section})}">
+  <body>
+    <section>
+      <h2>Customers:</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Id</th>
+            <th>Nome</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="u : ${utilizadores}">
+            <td th:text="${u.id}">...</td>
+            <td>
+              <a
+                th:href="@{/web/utilizadores/{id}(id=${u.id})}"
+                th:text="${u.nome}"
+                >...</a
+              >
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </body>
+</html>

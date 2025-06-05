@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html
+  th:replace="~{layout :: layout(~{::section})}"
+  xmlns:th="http://www.thymeleaf.org"
+>
+  <section>
+    <h2>Filtrar Jogos</h2>
+
+    <form th:action="@{/web/utilizadores/filterGame/resultados}" method="get">
+      <!-- Número de Golos -->
+      <label for="numGolos">Número Total de Golos:</label>
+      <input type="number" id="numGolos" name="numGolos" /><br /><br />
+
+      <!-- Campo -->
+      <label for="campo">Campo:</label>
+      <select id="campo" name="campo">
+        <option value="">-- Escolher Campo --</option>
+        <option value="CAMPO_A">Campo A</option>
+        <option value="CAMPO_B">Campo B</option>
+        <option value="CAMPO_C">Campo C</option>
+        <option value="CAMPO_D">Campo D</option></select
+      ><br /><br />
+
+      <!-- Turno -->
+      <label for="turno">Turno:</label>
+      <select id="turno" name="turno">
+        <option value="">-- Escolher Turno --</option>
+        <option value="DIA">Dia</option>
+        <option value="TARDE">Tarde</option>
+        <option value="NOITE">Noite</option></select
+      ><br /><br />
+
+      <!-- Jogos realizados -->
+      <label for="realizados">Somente Realizados?</label>
+      <select id="realizados" name="realizados">
+        <option value="">-- Qualquer --</option>
+        <option value="true">Sim</option>
+        <option value="false">Não</option></select
+      ><br /><br />
+
+      <button type="submit">Filtrar</button>
+    </form>
+  </section>
+</html>

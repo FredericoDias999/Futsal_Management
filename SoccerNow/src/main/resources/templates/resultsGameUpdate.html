@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html
+  xmlns:th="http://www.thymeleaf.org"
+  th:replace="~{layout :: layout(~{::section})}"
+>
+  <head>
+    <title>Resultado do Jogo</title>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <h1>Resultado do Jogo</h1>
+
+    <div th:if="${success}" style="color: green">
+      <p th:text="${success}"></p>
+    </div>
+
+    <div th:if="${error}" style="color: red">
+      <p th:text="${error}"></p>
+    </div>
+
+    <div th:if="${estatisticas}">
+      <h2>Estatísticas do Jogo</h2>
+      <p>
+        <strong>Golos Casa:</strong>
+        <span th:text="${estatisticas.golosCasa}">0</span>
+      </p>
+      <p>
+        <strong>Golos Fora:</strong>
+        <span th:text="${estatisticas.golosFora}">0</span>
+      </p>
+    </div>
+
+    <a th:href="@{/jogos}">Voltar ao registo de Jogos</a>
+  </body>
+</html>

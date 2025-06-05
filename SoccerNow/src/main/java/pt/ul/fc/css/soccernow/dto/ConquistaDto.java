@@ -1,5 +1,6 @@
 package pt.ul.fc.css.soccernow.dto;
 
+import pt.ul.fc.css.soccernow.entities.Conquista;
 import pt.ul.fc.css.soccernow.entities.Conquista.PosicaoPodio;
 
 public class ConquistaDto {
@@ -51,4 +52,17 @@ public class ConquistaDto {
   public void setCampeonatoId(Long campeonatoId) {
     this.campeonatoId = campeonatoId;
   }
+  public static ConquistaDto fromEntity(Conquista conquista) {
+  if (conquista == null) return null;
+
+  ConquistaDto dto = new ConquistaDto();
+  dto.setId(conquista.getId());
+  dto.setPosicao(conquista.getPosicao());
+  
+  if (conquista.getCampeonato() != null) {
+    dto.setCampeonatoId(conquista.getCampeonato().getId());
+  }
+
+  return dto;
+}
 }

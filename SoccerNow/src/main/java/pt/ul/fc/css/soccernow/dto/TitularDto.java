@@ -2,6 +2,9 @@ package pt.ul.fc.css.soccernow.dto;
 
 import java.util.List;
 
+import pt.ul.fc.css.soccernow.entities.Titular;
+import pt.ul.fc.css.soccernow.mappers.JogadorMapper;
+
 public class TitularDto {
   private Long id;
 
@@ -50,4 +53,29 @@ public class TitularDto {
   public void setEquipaId(Long equipaId) {
     this.equipaId = equipaId;
   }
+
+  public static TitularDto fromEntity(Titular titular) {
+    TitularDto dto = new TitularDto();
+
+    dto.setId(titular.getId());
+    dto.setNome(titular.getNome());
+    dto.setEquipaId(titular.getEquipa().getId()); // Assuming getEquipa() is not null
+
+    // Convert GK
+    if (titular.getGk() != null) {
+        dto.setGk(JogadorMapper.toDto(titular.getGk())); // or JogadorDto.fromEntity()
+    }
+
+    // Convert jogadores list
+    if (titular.getJogadores() != null) {
+        dto.setJogadores(
+            titular.getJogadores().stream()
+                .map(JogadorMapper::toDto) // or JogadorDto::fromEntity if static
+                .toList()
+        );
+    }
+
+    return dto;
+}
+
 }

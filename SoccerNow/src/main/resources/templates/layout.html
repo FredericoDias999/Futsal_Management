@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html th:fragment="layout (content)" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <title>CSS</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@picocss/pico@1/css/pico.min.css"
+    />
+    <style>
+      #container {
+        margin: auto;
+        max-width: 500px;
+      }
+
+      th {
+        font-weight: bold;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <div layout:fragment="header">
+        <h1>CSS</h1>
+
+        <li><a th:href="@{/web/utilizadores}">Listar utilizadores</a></li>
+        <li>
+          <a th:href="@{/web/utilizadores/createPlayer}"
+            >Adicionar novo Jogador</a
+          >
+        </li>
+        <li>
+          <a th:href="@{/web/utilizadores/filterPlayer}"> Filtrar Jogadores</a>
+        </li>
+        <li>
+          <a th:href="@{/web/utilizadores/filterRef}"> Filtrar Árbitros</a>
+        </li>
+        <li>
+          <a th:href="@{/web/utilizadores/filterTeam}"> Filtrar Equipas</a>
+        </li>
+        <li>
+          <a th:href="@{/web/utilizadores/filterGame}"> Filtrar Jogos</a>
+        </li>
+        <li>
+          <a th:href="@{/web/utilizadores/filterCampeonato}">
+            Filtrar Campeonatos</a
+          >
+        </li>
+        <li>
+          <a th:href="@{/web/jogos}">Registar Jogo</a>
+        </li>
+      </div>
+
+      <!-- This will be replaced by the content passed to the layout -->
+      <div th:replace="${content}">
+        <!-- Optional fallback content if no content is passed -->
+        <h2>Static content for prototyping purposes only</h2>
+        <p>
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent
+          scelerisque neque neque, ac elementum quam dignissim interdum.
+          Phasellus et placerat elit.
+        </p>
+      </div>
+    </div>
+  </body>
+</html>

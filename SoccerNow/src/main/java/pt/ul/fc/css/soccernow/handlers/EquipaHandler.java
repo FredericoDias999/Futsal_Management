@@ -2,11 +2,13 @@ package pt.ul.fc.css.soccernow.handlers;
 
 import jakarta.persistence.EntityNotFoundException;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
 import pt.ul.fc.css.soccernow.dto.EquipaDto;
 import pt.ul.fc.css.soccernow.dto.JogadorDto;
 import pt.ul.fc.css.soccernow.dto.TitularDto;
@@ -22,7 +24,7 @@ import pt.ul.fc.css.soccernow.repositories.JogoRepository;
 import pt.ul.fc.css.soccernow.repositories.TitularRepository;
 
 @Service
-public class EquipaHandler {
+public class EquipaHandler{
 
   @Autowired private EquipaRepository equipaRepository;
 
@@ -236,4 +238,46 @@ public class EquipaHandler {
 
     return null;
   }
+
+    public List<EquipaDto> filterByName(String nome){
+    List<Equipa> equipas = equipaRepository.findByNomeContainingIgnoreCase(nome);
+    return equipas == null ? null : equipas.stream().map(EquipaDto::fromEntity).toList();
+  }
+  public List<EquipaDto> filterByNumJogadores(int numJogadores){
+    List<Equipa> equipas = equipaRepository.findByNumeroJogadores(numJogadores);
+    return equipas == null ? null : equipas.stream().map(EquipaDto::fromEntity).toList(); 
+  }
+
+  public List<EquipaDto> filterByNumeroConquistas(int numConquistas){
+    List<Equipa> equipas = equipaRepository.findByNumeroConquistas(numConquistas);
+    return equipas == null ? null : equipas.stream().map(EquipaDto::fromEntity).toList(); 
+  }
+
+  public List<EquipaDto> filterByNumeroVitorias(long numVitorias){
+    List<Equipa> equipas = equipaRepository.findByNumeroVitorias(numVitorias);
+    return equipas == null ? null : equipas.stream().map(EquipaDto::fromEntity).toList(); 
+  }
+
+  public List<EquipaDto> filterByNumeroEmpates(long numEmpates){
+    List<Equipa> equipas = equipaRepository.findByNumeroEmpates(numEmpates);
+    return equipas == null ? null : equipas.stream().map(EquipaDto::fromEntity).toList(); 
+  }
+
+  public List<EquipaDto> filterByNumeroDerrotas(long numDerrotas){
+    List<Equipa> equipas = equipaRepository.findByNumeroDerrotas(numDerrotas);
+    return equipas == null ? null : equipas.stream().map(EquipaDto::fromEntity).toList(); 
+  }
+
+  public List<EquipaDto> filterByMissingPosition(){
+    List<Equipa> equipas = equipaRepository.findTeamsMissingGoalkeeper();
+    return equipas == null ? Collections.emptyList() : 
+           equipas.stream().map(EquipaDto::fromEntity).toList();
+  }
+
+  public List<EquipaDto> filterByGoalkeeper(){
+    List<Equipa> equipas = equipaRepository.findTeamsWithGoalkeeper();
+    return equipas == null ? Collections.emptyList() : 
+           equipas.stream().map(EquipaDto::fromEntity).toList();
+  }
+
 }

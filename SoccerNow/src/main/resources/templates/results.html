@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html
+  th:replace="~{layout :: layout(~{::section})}"
+  xmlns:th="http://www.thymeleaf.org"
+>
+  <section>
+    <h1>Jogadores Filtrados</h1>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nome</th>
+          <th>Posição</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr th:each="j : ${jogadores}">
+          <td th:text="${j.id}">ID</td>
+          <td th:text="${j.nome}">Nome</td>
+          <td th:text="${j.position ? 'GK' : 'Outro'}">Posição</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <br />
+    <a th:href="@{/web/utilizadores/filterPlayer}">Voltar ao Filtro</a>
+  </section>
+</html>

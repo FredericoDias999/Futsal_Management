@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html
+  th:replace="~{layout :: layout(~{::section})}"
+  xmlns:th="http://www.thymeleaf.org"
+>
+  <section>
+    <h1>Árbitros Filtrados</h1>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nome</th>
+          <th>Certificado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr th:each="a : ${arbitros}">
+          <td th:text="${a.id}">ID</td>
+          <td th:text="${a.nome}">Nome</td>
+          <td th:text="${a.isCertificado ? 'Sim' : 'Não'}">Certificado</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <br />
+    <a th:href="@{/web/utilizadores/filterRef}">Voltar ao Filtro</a>
+  </section>
+</html>

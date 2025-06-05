@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html
+  th:replace="~{layout :: layout(~{::section})}"
+  xmlns:th="http://www.thymeleaf.org"
+>
+  <section>
+    <h1>Jogos Filtrados</h1>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Data</th>
+          <th>Amigável</th>
+          <th>Concluído</th>
+          <th>Equipa Casa</th>
+          <th>Equipa Visitante</th>
+          <th>Árbitro Principal</th>
+          <th>Árbitros Assistentes</th>
+          <th>Campo</th>
+          <th>Turno</th>
+          <th>Golos Casa</th>
+          <th>Golos Visitante</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr th:each="j : ${jogos}">
+          <td th:text="${j.id}">ID</td>
+          <td th:text="${j.date}">Data</td>
+          <td th:text="${j.amigavel ? 'Sim' : 'Não'}">Amigável</td>
+          <td th:text="${j.concluido ? 'Sim' : 'Não'}">Concluído</td>
+
+          <td th:text="${j.titularCasa != null ? j.titularCasa.nome : 'N/A'}">
+            Equipa Casa
+          </td>
+          <td th:text="${j.titularFora != null ? j.titularFora.nome : 'N/A'}">
+            Equipa Visitante
+          </td>
+
+          <td
+            th:text="${j.arbitroPrincipal != null ? j.arbitroPrincipal.nome : 'N/A'}"
+          >
+            Árbitro Principal
+          </td>
+
+          <td>
+            <ul>
+              <li th:each="a : ${j.arbitros}" th:text="${a.nome}">
+                Árbitro Assistente
+              </li>
+            </ul>
+          </td>
+
+          <td th:text="${j.campo != null ? j.campo : 'N/A'}">Campo</td>
+          <td th:text="${j.turno != null ? j.turno : 'N/A'}">Turno</td>
+
+          <td
+            th:text="${j.estatisticas != null ? j.estatisticas.golosCasa : 'N/A'}"
+          >
+            Golos Casa
+          </td>
+          <td
+            th:text="${j.estatisticas != null ? j.estatisticas.golosFora : 'N/A'}"
+          >
+            Golos Visitante
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <br />
+    <a th:href="@{/web/utilizadores/filterGame}">Voltar ao Filtro</a>
+  </section>
+</html>
