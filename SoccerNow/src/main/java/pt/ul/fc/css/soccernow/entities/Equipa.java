@@ -1,100 +1,94 @@
 package pt.ul.fc.css.soccernow.entities;
 
+import jakarta.persistence.*;
 import java.util.ArrayList;
 import java.util.List;
-
-import jakarta.persistence.CascadeType;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.JoinTable;
-import jakarta.persistence.ManyToMany;
-import jakarta.persistence.OneToMany;
-import jakarta.persistence.OneToOne;
 import pt.ul.fc.css.soccernow.entities.Interfaces.IEquipa;
 
 @Entity
 public class Equipa implements IEquipa {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long pkId;
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  private Long id;
 
+  private String nome;
 
-    private String nome;
+  @ManyToMany
+  @JoinTable(
+      name = "equipa_jogador",
+      joinColumns = @JoinColumn(name = "equipa_id"),
+      inverseJoinColumns = @JoinColumn(name = "jogador_id"))
+  private List<Jogador> jogadores = new ArrayList<>();
 
-    @ManyToMany
-    @JoinTable(
-        name = "equipa_jogador",
-        joinColumns = @JoinColumn(name = "equipa_id"),
-        inverseJoinColumns = @JoinColumn(name = "jogador_id")
-    )
-    private List<Jogador> jogadores = new ArrayList<>();
+  @OneToOne(mappedBy = "equipa", cascade = CascadeType.ALL, orphanRemoval = true)
+  private Titular equipaInicial;
 
+  @OneToMany() private List<Jogo> historicoJogos = new ArrayList<>();
 
+  @OneToMany(mappedBy = "equipa")
+  private List<Conquista> conquistas = new ArrayList<>();
 
-    @OneToOne(cascade = CascadeType.ALL)
-    private Titular equipaInicial;
+  public Equipa() {}
 
-    /*
-    @OneToMany(mappedBy = "equipa", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Jogo> historicoJogos;
+  public Equipa(String nome, List<Jogador> jogadores) {
+    this.nome = nome;
+    this.jogadores = jogadores;
+  }
 
-    @OneToMany(mappedBy = "equipa", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Conquista> conquistas;
-    */
-    public Equipa() {}
+  public Long getId() {
+    return id;
+  }
 
-    public Equipa(String nome, List<Jogador> jogadores) {
-        this.nome = nome;
-        this.jogadores = jogadores;
-    }
+  public void setId(Long id) {
+    this.id = id;
+  }
 
-    public Long getPkId() {
-        return pkId;
-    }
+  public String getNome() {
+    return nome;
+  }
 
-    public String getNome() {
-        return nome;
-    }
+  public void setNome(String nome) {
+    this.nome = nome;
+  }
 
-    public void setNome(String nome) {
-        this.nome = nome;
-    }
+  public List<Jogador> getJogadores() {
+    return jogadores;
+  }
 
-    public List<Jogador> getJogadores() {
-        return jogadores;
-    }
+  public void setJogadores(List<Jogador> jogadores) {
+    this.jogadores = jogadores;
+  }
 
-    public void setJogadores(List<Jogador> jogadores) {
-        this.jogadores = jogadores;
-    }
+  public Titular getEquipaInicial() {
+    return equipaInicial;
+  }
 
-    public Titular getEquipaInicial() {
-        return equipaInicial;
-    }
+  public void setEquipaInicial(Titular equipaInicial) {
+    this.equipaInicial = equipaInicial;
+  }
 
-    public void setEquipaInicial(Titular equipaInicial) {
-        this.equipaInicial = equipaInicial;
-    }
+  public List<Jogo> getHistoricoJogos() {
+    return historicoJogos;
+  }
 
-    /*
-    public List<Jogo> getHistoricoJogos() {
-        return historicoJogos;
-    }
+  public void setHistoricoJogos(List<Jogo> historicoJogos) {
+    this.historicoJogos = historicoJogos;
+  }
 
-    public void setHistoricoJogos(List<Jogo> historicoJogos) {
-        this.historicoJogos = historicoJogos;
-    }
+  public List<Conquista> getConquistas() {
+    return conquistas;
+  }
 
-    public List<Conquista> getConquistas() {
-        return conquistas;
-    }
+  public void setConquistas(List<Conquista> conquistas) {
+    this.conquistas = conquistas;
+  }
 
-    public void setConquistas(List<Conquista> conquistas) {
-        this.conquistas = conquistas;
-    }
-    */
+  public void addJogador(Jogador jogador) {
+    this.jogadores.add(jogador);
+  }
+
+  public void removeJogador(Jogador jogador) {
+    this.jogadores.remove(jogador);
+  }
 }

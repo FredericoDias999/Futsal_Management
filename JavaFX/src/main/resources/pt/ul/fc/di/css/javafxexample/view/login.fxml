@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/23.0.1"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="pt.ul.fc.di.css.javafxexample.controller.LoginController">
+
+    <children>
+        <VBox spacing="10.0" alignment="CENTER">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <children>
+                <Label text="Login"
+                       style="-fx-font-size: 20px; -fx-font-weight: bold;" />
+
+                <TextField fx:id="usernameField"
+                           promptText="Nome de utilizador" />
+
+                <PasswordField fx:id="passwordField"
+                               promptText="Palavra-passe" />
+
+                <Button fx:id="loginButton"
+                        text="Entrar"
+                        onAction="#handleLogin"
+                        prefWidth="150" />
+            </children>
+        </VBox>
+    </children>
+</StackPane>

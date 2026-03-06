@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html
+  th:replace="~{layout :: layout(~{::section})}"
+  xmlns:th="http://www.thymeleaf.org"
+>
+  <section>
+    <h2>Filtrar Árbitros por Nome</h2>
+
+    <form th:action="@{/web/utilizadores/filterRef/resultados}" method="get">
+      <label for="nome">Nome:</label>
+      <input type="text" id="nome" name="nome" />
+      <label for="numJogos">Número de Jogos:</label>
+      <input type="number" id="numJogos" name="numJogos" min="0" />
+      <label for="numCartoes">Número de Cartões Mostrados:</label>
+      <input type="number" id="numCartoes" name="numCartoes" min="0" />
+      <button type="submit">Filtrar</button>
+    </form>
+  </section>
+</html>

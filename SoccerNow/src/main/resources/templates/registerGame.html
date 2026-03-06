@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html
+  xmlns:th="http://www.thymeleaf.org"
+  th:replace="~{layout :: layout(~{::section})}"
+>
+  <section>
+    <head>
+      <title>Atualizar Resultado do Jogo</title>
+      <meta charset="UTF-8" />
+    </head>
+    <body>
+      <h1>Atualizar Resultado do Jogo</h1>
+      <div th:if="${success}" style="color: green">
+        <p th:text="${success}"></p>
+      </div>
+      <div th:if="${error}" style="color: red">
+        <p th:text="${error}"></p>
+      </div>
+      <form th:action="@{web/jogos/${jogoId}/resultado|}" method="post">
+        <label for="resultadoJogo">Resultado:</label>
+        <select name="resultadoJogo" id="resultadoJogo">
+          <option value="VITORIA_CASA">Vitória Casa</option>
+          <option value="VITORIA_FORA">Vitória Fora</option>
+          <option value="EMPATE">Empate</option>
+        </select>
+        <button type="submit">Atualizar</button>
+      </form>
+    </body>
+  </section>
+</html>

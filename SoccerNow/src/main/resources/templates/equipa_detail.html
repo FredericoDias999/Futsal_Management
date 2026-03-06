@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html th:replace="~{layout :: layout(~{::section})}">
+  <body>
+    <section>
+      <h2>Equipa:</h2>
+
+      <table>
+        <tr>
+          <th>Nome:</th>
+          <td th:text="${equipa.nome}"></td>
+        </tr>
+      </table>
+    </section>
+  </body>
+</html>

@@ -1,23 +1,21 @@
 package pt.ul.fc.css.soccernow.dto;
 
+public class JogadorDto extends UtilizadorDto {
 
-public class JogadorDto extends UtilizadorDto{
-     
-    boolean is_Gk;
-    
-    public JogadorDto(String nome, boolean is_Gk) {
-        super(nome);
-        this.is_Gk = is_Gk;
-    }
+  boolean is_Gk;
 
-    public JogadorDto() {}
-    
+  public JogadorDto(Long id, String nome, boolean is_Gk) {
+    super(id, nome);
+    this.is_Gk = is_Gk;
+  }
 
-    public boolean getPosition() {
-        return is_Gk;
-    }
+  public JogadorDto() {}
 
-    public void setPosition(boolean is_Gk) {
-        this.is_Gk = is_Gk;
-    }
+  public boolean getPosition() {
+    return is_Gk;
+  }
+
+  public void setPosition(boolean is_Gk) {
+    this.is_Gk = is_Gk;
+  }
 }

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="pt.ul.fc.di.css.javafxexample.controller.ResultadoJogoController">
+    <children>
+        <VBox spacing="15" alignment="CENTER" layoutX="100" layoutY="50" prefWidth="400">
+            <Label text="Seleciona o Resultado do Jogo" style="-fx-font-size: 16px;"/>
+
+            <Label text="Resultado:"/>
+            <ComboBox fx:id="resultadoComboBox"/>
+
+            <Button text="Submeter Resultado" onAction="#handleSubmeterResultado"/>
+            <Button text="voltar" onAction="#voltar"/>
+        </VBox>
+    </children>
+</AnchorPane>

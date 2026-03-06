@@ -3,7 +3,11 @@ package pt.ul.fc.css.soccernow;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.autoconfigure.jackson.Jackson2ObjectMapperBuilderCustomizer;
 import org.springframework.context.annotation.Bean;
+
+import com.fasterxml.jackson.databind.SerializationFeature;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 
 import jakarta.transaction.Transactional;
 
@@ -18,7 +22,26 @@ public class SoccerNowApplication {
     @Transactional
     public CommandLineRunner demo() {
         return (args) -> {
-            System.out.println("do some sanity tests here");
+            try {
+            System.out.println("Executando sanity tests");
+
+            // Código de teste aqui
+            // Por exemplo: int x = 1 / 0;
+
+        } catch (Exception e) {
+            // Mostra o stacktrace completo no console
+            e.printStackTrace();
+        }
         };
     }
+
+    @Bean
+    public Jackson2ObjectMapperBuilderCustomizer jacksonCustomizer() {
+    return builder -> {
+        builder.modules(new JavaTimeModule());
+        builder.featuresToDisable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
+    };
+}
+
+
 }

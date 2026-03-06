@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.geometry.Pos?>
+
+<AnchorPane xmlns:fx="http://javafx.com/fxml/1"
+            xmlns="http://javafx.com/javafx/23.0.1"
+            fx:controller="pt.ul.fc.di.css.javafxexample.controller.CriarJogoController">
+
+    <VBox spacing="10" alignment="CENTER" prefWidth="400"
+        maxWidth="500" AnchorPane.leftAnchor="20" AnchorPane.rightAnchor="20"
+        AnchorPane.topAnchor="20" AnchorPane.bottomAnchor="20">
+
+
+        <Label text="Criar Novo Jogo" style="-fx-font-size: 18px; -fx-font-weight: bold;" />
+
+        <DatePicker fx:id="dataJogoPicker" promptText="Data do Jogo" maxWidth="300"/>
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Equipa Casa:" minWidth="100"/>
+            <ComboBox fx:id="equipaCasaComboBox" maxWidth="200" prefWidth="200"/>
+        </HBox>
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Equipa Fora:" minWidth="100"/>
+            <ComboBox fx:id="equipaForaComboBox" maxWidth="200" prefWidth="200"/>
+        </HBox>
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Campo:" minWidth="100"/>
+            <ComboBox fx:id="campoComboBox" maxWidth="200" prefWidth="200"/>
+        </HBox>
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Turno:" minWidth="100"/>
+            <ComboBox fx:id="turnoComboBox" maxWidth="200" prefWidth="200"/>
+        </HBox>
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Amigável:" minWidth="100"/>
+            <CheckBox fx:id="amigavelCheckBox" />
+        </HBox>
+
+        <HBox spacing="15" alignment="CENTER">
+            <Button text="Criar Jogo" onAction="#handleCriarJogo"/>
+        </HBox>
+
+        <Label fx:id="mensagemLabel" textFill="green" />
+    </VBox>
+</AnchorPane>

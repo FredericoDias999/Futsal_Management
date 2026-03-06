@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="pt.ul.fc.di.css.javafxexample.controller.JogoController"
+      spacing="15" alignment="CENTER">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label text="Lista de Jogos" style="-fx-font-size: 18px;"/>
+
+    <ListView fx:id="jogoListView" prefHeight="300" prefWidth="400" onMouseClicked="#handleSelecionarJogo" />
+
+    <Button text="Criar Novo Jogo" onAction="#handleCriarJogo"/>
+    <Button text="voltar" onAction="#voltar"/>
+</VBox>

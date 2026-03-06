@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="pt.ul.fc.di.css.javafxexample.controller.EditarCampeonatoPontosController"
+      spacing="10" alignment="CENTER" prefWidth="600" prefHeight="700">
+
+    <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
+
+    <Label text="Editar Campeonato de Pontos" style="-fx-font-size: 20px;"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Nome:"/>
+        <TextField fx:id="nomeField" prefWidth="400"/>
+    </HBox>
+
+    <!-- Lista de Equipas -->
+    <Label text="Equipas Participantes:" style="-fx-font-weight: bold"/>
+    <HBox spacing="10">
+        <ListView fx:id="listaEquipas" prefHeight="120" prefWidth="400"/>
+        <VBox spacing="5">
+            <Button text="Adicionar Equipa" onAction="#handleAdicionarEquipa"/>
+            <Button text="Remover Equipa" onAction="#handleRemoverEquipa"/>
+        </VBox>
+    </HBox>
+
+    <!-- Lista de Jogos -->
+    <Label text="Jogos do Campeonato:" style="-fx-font-weight: bold"/>
+    <HBox spacing="10">
+        <ListView fx:id="listaJogos" prefHeight="120" prefWidth="400"/>
+        <VBox spacing="5">
+            <Button text="Adicionar Jogo" onAction="#handleAdicionarJogo"/>
+            <Button text="Remover Jogo" onAction="#handleRemoverJogo"/>
+        </VBox>
+    </HBox>
+
+    <!-- Lista de Pontuações -->
+    <Label text="Pontuações:" style="-fx-font-weight: bold"/>
+    <HBox spacing="10">
+        <ListView fx:id="listaPontuacoes" prefHeight="120" prefWidth="400"/>
+        <VBox spacing="5">
+            <Button text="Editar Pontuação" onAction="#handleEditarPontuacao"/>
+        </VBox>
+    </HBox>
+
+    <!-- Botões finais -->
+    <HBox spacing="20" alignment="CENTER">
+        <Button text="Salvar" onAction="#handleSalvar"/>
+        <Button text="Cancelar" onAction="#handleCancelar"/>
+    </HBox>
+
+</VBox>

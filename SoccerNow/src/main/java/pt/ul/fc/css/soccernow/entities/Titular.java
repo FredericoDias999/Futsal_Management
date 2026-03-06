@@ -1,53 +1,82 @@
 package pt.ul.fc.css.soccernow.entities;
 
-
-
 import jakarta.persistence.*;
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
 public class Titular {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long pkId;
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  private Long id;
 
-    @ManyToMany
-    @JoinTable(
-        name = "titular_jogadores",
-        joinColumns = @JoinColumn(name = "titular_id"),
-        inverseJoinColumns = @JoinColumn(name = "jogador_id")
-    )
-    private List<Jogador> titulares;
+  private String nome;
 
-    @OneToOne
-    private Jogador gk;
+  @ManyToMany
+  @JoinTable(
+      name = "titular_jogadores",
+      joinColumns = @JoinColumn(name = "titular_id"),
+      inverseJoinColumns = @JoinColumn(name = "jogador_id"))
+  private List<Jogador> jogadores;
 
-    public Titular() {}
+  @OneToOne
+  @JoinColumn(name = "id_Equipa")
+  private Equipa equipa;
 
-    public Titular(List<Jogador> titulares, Jogador gk) {
-        this.titulares = titulares;
-        this.gk = gk;
-    }
+  @OneToOne private Jogador gk;
 
-    public Long getPkId() {
-        return pkId;
-    }
+  public Titular() {
+    this.jogadores = new ArrayList<>();
+  }
 
-    public List<Jogador> getTitulares() {
-        return titulares;
-    }
+  public Titular(List<Jogador> jogadores, Jogador gk) {
+    this.jogadores = jogadores;
+    this.gk = gk;
+  }
 
-    public void setTitulares(List<Jogador> titulares) {
-        this.titulares = titulares;
-    }
+  public Long getId() {
+    return id;
+  }
 
-    public Jogador getGk() {
-        return gk;
-    }
+  public void setId(Long id) {
+    this.id = id;
+  }
 
-    public void setGk(Jogador gk) {
-        this.gk = gk;
-    }
+  public String getNome() {
+    return nome;
+  }
 
+  public void setNome(String nome) {
+    this.nome = nome;
+  }
+
+  public List<Jogador> getJogadores() {
+    return jogadores;
+  }
+
+  public void setJogadores(List<Jogador> jogadores) {
+    this.jogadores = jogadores;
+  }
+
+  public Jogador getGk() {
+    return gk;
+  }
+
+  public void setGk(Jogador gk) {
+    this.gk = gk;
+  }
+
+  public Equipa getEquipa() {
+    return equipa;
+  }
+
+  public void setEquipa(Equipa equipa) {
+    this.equipa = equipa;
+  }
+
+  public boolean addJogador(Jogador jogador) {
+    if (jogadores.size() < 4) return jogadores.add(jogador);
+    else return false;
+  }
 }
